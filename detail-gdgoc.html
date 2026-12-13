@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDGoC BINUS Online University - Khairunnisa Najla</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='48%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='38' font-weight='800' fill='%231e3a8a'%3EN%3C/text%3E%3Ctext x='50' y='19' text-anchor='middle' font-size='13' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom Barbie Font (bartex-regular.ttf) */
+    @font-face {
+      font-family: "Bartex";
+      src: url("bartex-regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-400: #f472b6;
+      --pink-500: #e11d8a;
+      --purple-500: #7c3aed;
+      --sky-400: #38bdf8;
+      --gold: #f59e0b;
+      --plum: #2e1065;
+      --slate: #4b3b6b;
+      --muted: #6d5a8e;
+      --white: #ffffff;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --castle-dark: radial-gradient(360px 220px at 14% 18%, rgba(56, 189, 248, 0.30), transparent 65%), radial-gradient(380px 240px at 88% 82%, rgba(244, 63, 151, 0.36), transparent 65%), linear-gradient(135deg, #1e1b4b 0%, #581c87 52%, #9d174d 100%);
+      --shadow-jewel: 0 14px 36px -14px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(225, 29, 138, 0.12);
+      --shadow-hover: 0 22px 46px -16px rgba(225, 29, 138, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    /* EXACT Dashboard Background (overflow-x: clip preserves position: sticky for Scroll Stack!) */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--plum);
+      background:
+        radial-gradient(880px 520px at 8% -4%, rgba(56, 189, 248, 0.28), transparent 56%),
+        radial-gradient(860px 520px at 92% 10%, rgba(225, 29, 138, 0.25), transparent 56%),
+        radial-gradient(760px 500px at 50% 62%, rgba(124, 58, 237, 0.2), transparent 64%),
+        linear-gradient(180deg, #eff8ff 0%, #fdf2f8 46%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #e11d8a, #fbbf24);
+      z-index: 1100; transition: width 0.08s linear;
+    }
+
+    #diamond-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .castle-backdrop {
+      position: fixed; top: 48px; right: -12px; width: min(540px, 88vw); height: 420px;
+      pointer-events: none; z-index: 0; opacity: 0.56;
+      filter: drop-shadow(0 0 32px rgba(225, 29, 138, 0.28));
+    }
+    @keyframes twinkleStar { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    .spire-star { transform-origin: center; transform-box: fill-box; animation: twinkleStar 2.4s ease-in-out infinite; }
+
+    .container { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Fixed Floating Mobile-Safe Navbar */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 999; padding: 0 16px; pointer-events: none; }
+    .detail-nav {
+      pointer-events: auto; max-width: 1120px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24); box-shadow: var(--shadow-jewel);
+      border-radius: 999px; padding: 9px 14px 9px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; }
+    .breadcrumb a { flex-shrink: 0; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--pink-500); }
+    .breadcrumb .divider { color: var(--pink-400); flex-shrink: 0; }
+    .breadcrumb .current { color: var(--pink-500); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      transition: all 0.22s ease; cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-pill-outline { background: rgba(255, 255, 255, 0.92); color: var(--plum); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-pill-outline:hover { border-color: var(--pink-500); color: var(--pink-500); }
+    .btn-pill-castle { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55); }
+    .btn-pill-castle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sound-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(239, 248, 255, 0.95), rgba(253, 242, 248, 0.95));
+      color: var(--plum); cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .sound-toggle-btn.is-on {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(124, 58, 237, 0.14));
+      color: var(--pink-500); box-shadow: 0 0 12px rgba(225, 29, 138, 0.24);
+    }
+
+    main { padding: 96px 0 64px; position: relative; z-index: 2; }
+
+    /* Bartex Display Headings */
+    .hero-title, .hero-title span, .sec-head h2, .sec-head h2 span, #pageTransition > span:first-child {
+      font-family: "Bartex", "Poppins", cursive;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+    }
+    .hero-title, .hero-title span { line-height: 1.18; padding-right: 4px; }
+    #pageTransition > span:first-child { font-family: "Bartex", "Poppins", cursive !important; font-weight: 400 !important; font-size: 2.45rem !important; letter-spacing: 0.02em; }
+
+    /* Scroll Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       1. OPEN-AIR EDITORIAL HERO (DYNAMIC & NON-MONOTONOUS)
+       ============================================================ */
+    .gdgoc-hero {
+      position: relative;
+      padding: 12px 0 38px;
+    }
+    .hero-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .org-logo-orb {
+      width: 66px; height: 66px; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 28px -12px rgba(225, 29, 138, 0.32), 0 0 0 1.5px rgba(225, 29, 138, 0.2);
+      padding: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .org-logo-orb:hover { transform: rotate(-5deg) scale(1.07); }
+    .org-logo-orb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .badge-active {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      background: var(--castle-dark); color: #fde68a;
+      box-shadow: 0 10px 22px -10px rgba(88, 28, 135, 0.55);
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulseLive 1.8s infinite;
+    }
+    @keyframes pulseLive { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); } 70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink-500); }
+
+    .hero-editorial-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      color: var(--plum);
+      margin-top: 6px;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 0.94rem; color: var(--slate); line-height: 1.75; margin-top: 12px; max-width: 60ch;
+    }
+
+    /* Compact Crystal KPI Cluster */
+    .hero-kpi-cluster {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kpi-glass {
+      position: relative;
+      border-radius: 20px;
+      padding: 15px 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(253, 242, 248, 0.52));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 26px -16px rgba(124, 58, 237, 0.26), 0 0 0 1px rgba(225, 29, 138, 0.12);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .kpi-glass:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--pink-500);
+      box-shadow: var(--shadow-hover);
+    }
+    .kpi-glass.dark {
+      background: var(--castle-dark);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .kpi-val { font-size: 1.48rem; font-weight: 800; line-height: 1.1; color: var(--pink-500); }
+    .kpi-glass.dark .kpi-val { color: #fde68a; }
+    .kpi-val.purple { color: var(--purple-500); }
+    .kpi-val.sky { color: #0284c7; }
+    .kpi-label { font-size: 0.71rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .kpi-glass.dark .kpi-label { color: rgba(255, 255, 255, 0.85); }
+
+    /* Flowing Scope Ribbon */
+    .scope-ribbon {
+      margin-top: 24px;
+      border-radius: 999px;
+      padding: 10px 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.52), rgba(253, 242, 248, 0.62), rgba(239, 248, 255, 0.52));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 24px -16px rgba(124, 58, 237, 0.22);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+    .scope-track {
+      display: flex; align-items: center; gap: 22px; width: max-content;
+      animation: ribbonSlide 24s linear infinite;
+    }
+    .scope-ribbon:hover .scope-track { animation-play-state: paused; }
+    @keyframes ribbonSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .scope-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--plum); white-space: nowrap;
+    }
+    .scope-star { color: var(--pink-500); font-size: 0.82rem; }
+
+    /* Section Headings */
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--plum); line-height: 1.2; }
+    .sec-head h2 span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ============================================================
+       2. INTERACTIVE 4-PILLAR SPOTLIGHT EXPLORER (SPLIT RAIL + GLASS STAGE)
+       ============================================================ */
+    .studio-section { margin-bottom: 52px; }
+    .pillar-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .pillar-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pillar-btn {
+      font-family: inherit; text-align: left; cursor: pointer;
+      padding: 15px 16px; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 20px -14px rgba(124, 58, 237, 0.22);
+      color: var(--plum);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pillar-btn:hover {
+      border-color: rgba(225, 29, 138, 0.45);
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.86);
+    }
+    .pillar-btn.active {
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 16px 30px -14px rgba(225, 29, 138, 0.6);
+      transform: translateX(6px);
+    }
+    .pillar-btn-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .pillar-num-pill {
+      width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 0.74rem; font-weight: 800; flex-shrink: 0;
+      background: rgba(225, 29, 138, 0.12); color: var(--pink-500);
+    }
+    .pillar-btn.active .pillar-num-pill { background: rgba(255, 255, 255, 0.22); color: #fde68a; }
+    .pillar-btn small { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+    .pillar-btn strong { display: block; font-size: 0.85rem; font-weight: 700; line-height: 1.25; }
+    .pillar-arrow { font-size: 0.9rem; opacity: 0.45; transition: transform 0.25s ease, opacity 0.25s ease; flex-shrink: 0; }
+    .pillar-btn.active .pillar-arrow { opacity: 1; transform: translateX(2px); }
+
+    /* Crystal Spotlight Panel */
+    .spotlight-panel {
+      position: relative;
+      border-radius: 28px;
+      padding: 28px 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(253, 242, 248, 0.56) 55%, rgba(239, 248, 255, 0.62));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow-jewel), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .spotlight-panel::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 80%) var(--my, 20%), rgba(244, 114, 182, 0.18), rgba(56, 189, 248, 0.08) 45%, transparent 70%);
+      transition: opacity 0.3s ease;
+    }
+    .spotlight-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; gap: 18px;
+      animation: panelFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .stage-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(225, 29, 138, 0.1); color: var(--pink-500);
+      border: 1px solid rgba(225, 29, 138, 0.24); width: fit-content;
+    }
+    .stage-title { font-size: clamp(1.28rem, 2.2vw, 1.65rem); font-weight: 800; color: var(--plum); margin-top: 8px; line-height: 1.25; }
+    .stage-lead { font-size: 0.88rem; color: var(--slate); line-height: 1.7; margin-top: 6px; }
+
+    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .focus-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid rgba(124, 58, 237, 0.16);
+      border-radius: 18px; padding: 15px 16px;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .focus-card:hover { transform: translateY(-4px); border-color: var(--pink-500); box-shadow: 0 12px 24px -14px rgba(225, 29, 138, 0.32); }
+    .focus-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--plum); }
+    .focus-card p { font-size: 0.77rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+
+    .playbook-strip {
+      border-radius: 20px; padding: 16px 18px;
+      background: var(--castle-dark); color: #fff;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .playbook-strip-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .playbook-strip-head strong { font-size: 0.84rem; font-weight: 700; color: #fde68a; letter-spacing: 0.04em; }
+    .playbook-points {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      list-style: none;
+    }
+    .playbook-points li {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px; padding: 10px 12px;
+      font-size: 0.75rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92);
+      display: flex; gap: 7px; align-items: flex-start;
+    }
+    .playbook-points li span:first-child { color: #fde68a; font-weight: 800; flex-shrink: 0; }
+    .stage-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stage-tag { padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: rgba(255, 255, 255, 0.14); color: #bae6fd; border: 1px solid rgba(186, 230, 253, 0.3); }
+
+    /* ============================================================
+       3. INTERACTIVE FLOWING PIPELINE STEPPER
+       ============================================================ */
+    .pipeline-section { margin-bottom: 58px; }
+    .flow-wrap {
+      position: relative;
+      padding-top: 8px;
+    }
+    .flow-track-line {
+      position: absolute;
+      top: 34px; left: 48px; right: 48px; height: 3px;
+      background: rgba(124, 58, 237, 0.16);
+      border-radius: 999px;
+      z-index: 0;
+    }
+    .flow-track-fill {
+      height: 100%; width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky-400), var(--pink-500), var(--purple-500));
+      transition: width 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .flow-node {
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 18px 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 24px -16px rgba(124, 58, 237, 0.2);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .flow-node:hover,
+    .flow-node.is-active {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.9);
+      border-color: var(--pink-500);
+      box-shadow: var(--shadow-hover);
+    }
+    .flow-dot {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800;
+      background: #fff; color: var(--purple-500);
+      border: 2px solid rgba(124, 58, 237, 0.28);
+      box-shadow: 0 6px 14px -6px rgba(124, 58, 237, 0.35);
+      transition: all 0.28s ease;
+    }
+    .flow-node.is-passed .flow-dot,
+    .flow-node.is-active .flow-dot {
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 138, 0.6);
+    }
+    .flow-node h3 { font-size: 0.9rem; font-weight: 700; color: var(--plum); line-height: 1.25; }
+    .flow-node p { font-size: 0.77rem; color: var(--muted); line-height: 1.58; }
+
+    /* ============================================================
+       4. REACT BITS CIRCULAR GALLERY — PURE PHOTO DOCUMENTATION
+       ============================================================ */
+    .circ-section {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 18px;
+    }
+    .circ-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .circ-top-actions {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .circ-viewport {
+      position: relative;
+      width: 100%;
+      height: 336px;
+      margin-top: 8px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+    }
+    .circ-viewport.is-dragging { cursor: grabbing; }
+
+    .circ-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .circ-card {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 0;
+      border: 3px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(135deg, #fce7f3, #f3e8ff, #e0f2fe);
+      box-shadow: 0 18px 38px -16px rgba(46, 16, 101, 0.3), 0 4px 14px -6px rgba(225, 29, 138, 0.16);
+      cursor: pointer;
+      outline: none;
+      will-change: transform, opacity;
+      transform-origin: center center;
+      transition: border-color 0.24s ease, box-shadow 0.26s ease;
+    }
+    .circ-card:hover,
+    .circ-card.is-center {
+      border-color: var(--pink-500);
+      box-shadow: 0 24px 46px -16px rgba(225, 29, 138, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+    }
+    .circ-card:focus-visible {
+      box-shadow: 0 0 0 3px rgba(225, 29, 138, 0.5), 0 20px 38px -14px rgba(88, 28, 135, 0.35);
+    }
+    .circ-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .circ-card:hover img {
+      transform: scale(1.05);
+    }
+    .circ-zoom-dot {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(46, 16, 101, 0.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      opacity: 0;
+      transform: scale(0.86);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+    .circ-card:hover .circ-zoom-dot,
+    .circ-card.is-center .circ-zoom-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .circ-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .circ-nav-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(124, 58, 237, 0.25);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--plum);
+      font-size: 1.05rem; font-weight: 700;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .circ-nav-btn:hover {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .circ-dots {
+      display: flex; align-items: center; gap: 7px;
+    }
+    .circ-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(124, 58, 237, 0.25);
+      cursor: pointer;
+      transition: width 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease;
+    }
+    .circ-dot:hover { background: var(--pink-400); }
+    .circ-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--pink-500), var(--purple-500));
+    }
+
+    /* Fullscreen Lightbox (Clean photo-only view with prev/next) */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 1600; background: rgba(20, 14, 48, 0.92); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .lightbox-backdrop.open { opacity: 1; pointer-events: auto; }
+    .lightbox-box {
+      position: relative;
+      width: 100%; max-width: 900px;
+      border-radius: 24px; overflow: hidden;
+      background: #140e30;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 30px 64px -20px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-top {
+      background: var(--castle-dark); color: #fff;
+      padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .close-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+      font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
+    }
+    .lightbox-img-wrap {
+      position: relative; background: #140e30;
+      display: flex; align-items: center; justify-content: center;
+      max-height: 76vh;
+    }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 76vh; object-fit: contain; display: block; }
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(46, 16, 101, 0.72); color: #fff;
+      font-size: 1.25rem; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.2s ease;
+    }
+    .lb-arrow:hover { background: var(--pink-500); border-color: #fff; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+
+    #backToTop {
+      position: fixed; right: 18px; bottom: 20px; z-index: 950;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(225, 29, 138, 0.38);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    footer { border-top: 1px solid rgba(225, 29, 138, 0.22); padding: 24px 0 10px; margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    footer strong { color: var(--pink-500); }
+
+    /* OPSI 1 Barbie Curtain */
+    #pageTransition {
+      position: fixed; inset: 0; z-index: 2000; background: var(--castle-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      transition: transform 0.65s cubic-bezier(.77,0,.18,1);
+    }
+    #pageTransition.hide { transform: translateY(-100%); pointer-events: none; }
+    .pt-bar-track { width: 150px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 4px; }
+    .pt-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fde68a, #38bdf8); background-size: 200% 100%; animation: ptShimmer 1.3s linear infinite; }
+    @keyframes ptShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    @media (max-width: 960px) {
+      .hero-editorial-grid { grid-template-columns: 1fr; gap: 20px; }
+      .pillar-shell { grid-template-columns: 1fr; }
+      .pillar-rail { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .pillar-btn:hover, .pillar-btn.active { transform: translateY(-2px); }
+      .playbook-points { grid-template-columns: 1fr; }
+      .flow-track-line { display: none; }
+      .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .nav-wrap { padding: 0 10px; top: 8px; }
+      .detail-nav { padding: 8px 10px 8px 13px; gap: 6px; }
+      .breadcrumb { font-size: 0.75rem; }
+      .btn-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .sound-toggle-btn { padding: 6px 8px; font-size: 0.72rem; }
+      main { padding: 84px 0 48px; }
+      .org-logo-orb { width: 54px; height: 54px; border-radius: 16px; }
+      .hero-title { font-size: 1.95rem; }
+      .hero-desc { font-size: 0.86rem; }
+      .pillar-rail { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .pillar-btn { padding: 11px 12px; border-radius: 16px; }
+      .pillar-num-pill { width: 28px; height: 28px; border-radius: 9px; font-size: 0.68rem; }
+      .pillar-btn strong { font-size: 0.76rem; }
+      .pillar-arrow { display: none; }
+      .spotlight-panel { padding: 20px 18px; border-radius: 22px; }
+      .focus-grid, .flow-steps { grid-template-columns: 1fr; }
+      .circ-viewport { height: 248px; }
+      .circ-card { border-radius: 17px; border-width: 2.5px; }
+      .circ-zoom-dot { width: 26px; height: 26px; right: 8px; bottom: 8px; font-size: 0.68rem; }
+      .circ-nav-btn { width: 30px; height: 30px; font-size: 0.95rem; }
+      .lb-arrow { width: 34px; height: 34px; font-size: 1rem; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- OPSI 1 BARBIE CURTAIN -->
+  <div id="pageTransition">
+    <span style="color:#fff;">Nisa<span style="color:#f472b6;">✦</span></span>
+    <span id="ptLabel" style="font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#fde68a;">GDGoC BINUS Online</span>
+    <div class="pt-bar-track"><div class="pt-bar-fill"></div></div>
+  </div>
+
+  <!-- EXACT DASHBOARD BACKGROUND -->
+  <canvas id="diamond-canvas"></canvas>
+  <svg class="castle-backdrop" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="castleBody" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.94"/>
+        <stop offset="45%" stop-color="#fbcfe8" stop-opacity="0.88"/>
+        <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.64"/>
+        <stop offset="100%" stop-color="#fdf2f8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e11d8a" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.72"/>
+      </linearGradient>
+      <radialGradient id="castleAura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+        <stop offset="52%" stop-color="#f472b6" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="315" cy="195" r="195" fill="url(#castleAura)"/>
+    <ellipse cx="185" cy="378" rx="95" ry="26" fill="#ffffff" fill-opacity="0.72"/>
+    <ellipse cx="320" cy="388" rx="135" ry="30" fill="#ffffff" fill-opacity="0.82"/>
+    <ellipse cx="445" cy="375" rx="85" ry="24" fill="#ffffff" fill-opacity="0.72"/>
+    <polygon points="155,148 142,202 168,202" fill="url(#castleRoof)"/>
+    <rect x="145" y="202" width="20" height="170" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <polygon points="222,94 202,166 242,166" fill="url(#castleRoof)"/>
+    <rect x="206" y="166" width="32" height="210" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M217 205 C217 195, 227 195, 227 205 L227 224 L217 224 Z" fill="#ffffff" fill-opacity="0.85"/>
+    <line x1="312" y1="18" x2="312" y2="42" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="312,34 282,132 342,132" fill="url(#castleRoof)"/>
+    <rect x="286" y="132" width="52" height="250" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.88"/>
+    <path d="M303 176 C303 162, 321 162, 321 176 L321 206 L303 206 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M298 242 C298 224, 326 224, 326 242 L326 286 L298 286 Z" fill="#f472b6" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.75"/>
+    <path d="M296 318 C296 298, 328 298, 328 318 L328 372 L296 372 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#ffffff" stroke-opacity="0.7"/>
+    <rect x="238" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <rect x="338" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <polygon points="402,98 382,168 422,168" fill="url(#castleRoof)"/>
+    <rect x="386" y="168" width="32" height="208" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <polygon points="468,154 454,206 482,206" fill="url(#castleRoof)"/>
+    <rect x="457" y="206" width="22" height="166" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <text x="305" y="24" fill="#fbbf24" font-size="16" class="spire-star">✦</text>
+    <text x="216" y="88" fill="#e11d8a" font-size="14" class="spire-star" style="animation-delay:-0.9s;">✦</text>
+    <text x="396" y="92" fill="#38bdf8" font-size="15" class="spire-star" style="animation-delay:-1.6s;">✦</text>
+    <text x="148" y="140" fill="#a855f7" font-size="12" class="spire-star" style="animation-delay:-0.4s;">✦</text>
+    <text x="462" y="146" fill="#fbbf24" font-size="13" class="spire-star" style="animation-delay:-2.1s;">✦</text>
+  </svg>
+
+  <!-- FIXED FLOATING TOP NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="detail-nav">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="divider">/</span>
+        <a href="detail-organization.html" class="hide-sm">Organization</a>
+        <span class="divider hide-sm">/</span>
+        <span class="current">GDGoC BiOn</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle-btn is-on" id="soundToggleBtn" aria-label="Toggle Castle Music">🔊 ON</button>
+        <a href="detail-organization.html" class="btn-pill btn-pill-outline">&larr; Back</a>
+        <a href="index.html#contact" class="btn-pill btn-pill-castle">Contact<span class="hide-sm"> Me</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <div class="container">
+      <!-- 1. OPEN-AIR EDITORIAL HERO -->
+      <section class="gdgoc-hero reveal-up">
+        <div class="hero-top-meta">
+          <div class="org-logo-orb">
+            <img src="foto-logo-gdgoc.jfif" alt="GDGoC BINUS Online University Logo" />
+          </div>
+          <div>
+            <span class="badge-active"><span class="pulse-dot"></span> ACTIVE ROLE &bull; OCT 2026 – PRESENT</span>
+            <p class="eyebrow" style="margin-top:6px;">Google Developer Group on Campus &bull; BINUS Online University</p>
+          </div>
+        </div>
+
+        <div class="hero-editorial-grid">
+          <div>
+            <h1 class="hero-title">Public Relations &amp; <span>Marketing</span></h1>
+            <p class="hero-desc">
+              Driving brand voice, digital growth, and external partnerships for <strong>GDGoC BiOn (BINUS Online University)</strong> from crafting &amp; scheduling strategic <strong>TikTok &amp; Instagram</strong> content, bridging <strong>media partners &amp; sponsors</strong>, to marketing <strong>official community merchandise</strong>.
+            </p>
+          </div>
+
+          <div class="hero-kpi-cluster">
+            <div class="kpi-glass dark">
+              <div class="kpi-val">04</div>
+              <div class="kpi-label">Core PR &amp; Marketing Pillars</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val">02</div>
+              <div class="kpi-label">Platforms (TikTok &amp; IG)</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val sky">360°</div>
+              <div class="kpi-label">Content-to-Sponsor Flow</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val purple">2026</div>
+              <div class="kpi-label">Oct – Present</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-ribbon" aria-hidden="true">
+          <div class="scope-track">
+            <span class="scope-item"><span class="scope-star">✦</span> TikTok &amp; Instagram Strategy</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Scriptwriting &amp; Editorial Calendar</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Media Partner Liaison</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Sponsorship Pitching</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Official Merchandise Promo</span>
+            <span class="scope-item"><span class="scope-star">✦</span> TikTok &amp; Instagram Strategy</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Scriptwriting &amp; Editorial Calendar</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Media Partner Liaison</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Sponsorship Pitching</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Official Merchandise Promo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE 4-PILLAR SPOTLIGHT EXPLORER -->
+      <section class="studio-section reveal-up">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Interactive Role Explorer</p>
+            <h2>4 Strategic <span>Marketing Pillars</span></h2>
+          </div>
+        </div>
+
+        <div class="pillar-shell">
+          <div class="pillar-rail" id="pillarRail"></div>
+          <div class="spotlight-panel" id="spotlightPanel"></div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE FLOWING PIPELINE STEPPER -->
+      <section class="pipeline-section reveal-up">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">How I Work</p>
+            <h2>End-to-End <span>Content &amp; Public Relations Flow</span></h2>
+          </div>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-track-line" aria-hidden="true">
+            <div class="flow-track-fill" id="flowTrackFill"></div>
+          </div>
+          <div class="flow-steps" id="flowSteps">
+            <article class="flow-node is-active is-passed" data-step="0">
+              <span class="flow-dot">01</span>
+              <h3>Strategy &amp; Ideation</h3>
+              <p>Researching developer community trends and mapping monthly content pillars aligned with GDGoC BiOn's calendar.</p>
+            </article>
+            <article class="flow-node" data-step="1">
+              <span class="flow-dot">02</span>
+              <h3>Scripting &amp; Planning</h3>
+              <p>Writing engaging hooks, storyboards, and captions tailored to both TikTok short-form energy and Instagram aesthetics.</p>
+            </article>
+            <article class="flow-node" data-step="2">
+              <span class="flow-dot">03</span>
+              <h3>Smart Scheduling</h3>
+              <p>Managing publishing timelines across TikTok &amp; Instagram to maintain consistent visibility and audience engagement.</p>
+            </article>
+            <article class="flow-node" data-step="3">
+              <span class="flow-dot">04</span>
+              <h3>Partner &amp; Merch Push</h3>
+              <p>Amplifying campaigns through media partner collaborations, sponsor deliverables, and official merchandise promos.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. REACT BITS CIRCULAR GALLERY — PURE PHOTO DOCUMENTATION -->
+      <section class="circ-section reveal-up" id="docCircSection">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Visual Highlights</p>
+            <h2>GDGoC BiOn <span>Documentation</span></h2>
+            <p class="circ-sub">Geser atau drag ke samping untuk memutar galeri • Klik foto untuk zoom layar penuh</p>
+          </div>
+          <div class="circ-top-actions">
+            <button type="button" class="btn-pill btn-pill-outline" id="btnToggleCirc">⏸ Pause</button>
+          </div>
+        </div>
+
+        <div class="circ-viewport" id="circViewport" aria-label="Interactive circular documentation gallery">
+          <div class="circ-track" id="circTrack"></div>
+        </div>
+
+        <div class="circ-controls">
+          <button type="button" class="circ-nav-btn" id="btnCircPrev" aria-label="Previous photo">&lsaquo;</button>
+          <div class="circ-dots" id="circDots" role="tablist" aria-label="Choose documentation photo"></div>
+          <button type="button" class="circ-nav-btn" id="btnCircNext" aria-label="Next photo">&rsaquo;</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Khairunnisa Najla. Designed with passion.</p>
+        <p><strong>GDGoC BINUS Online University</strong> &bull; Public Relations &amp; Marketing</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- CLEAN FULLSCREEN LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <small id="lbCounter" style="color:#fde68a;font-weight:700;letter-spacing:0.14em;">01 / 04</small>
+        <button class="close-circle" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous photo">&lsaquo;</button>
+        <img id="lbImg" src="" alt="GDGoC BiOn Documentation" />
+        <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next photo">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // 0. Opsi 1 Page Curtain Transition
+    (function initPageTransition() {
+      const pt = document.getElementById("pageTransition");
+      const ptLabel = document.getElementById("ptLabel");
+      if (!pt) return;
+      window.addEventListener("load", () => setTimeout(() => pt.classList.add("hide"), 520));
+      setTimeout(() => pt.classList.add("hide"), 900);
+      document.addEventListener("click", e => {
+        const link = e.target.closest('a[href*=".html"]');
+        if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        const href = link.getAttribute("href");
+        if (ptLabel) ptLabel.textContent = "Opening " + (link.textContent.trim().replace(/[←→]/g, "").trim() || "Page") + "...";
+        pt.style.transition = "none"; pt.style.transform = "translateY(100%)";
+        void pt.offsetWidth; pt.style.transition = "";
+        pt.classList.remove("hide"); pt.style.transform = "translateY(0%)";
+        setTimeout(() => { window.location.href = href; }, 440);
+      });
+    })();
+
+    // 1. Auto-Start Upbeat Royal Castle Waltz + Crystal Click Sound
+    (function initSound() {
+      const btn = document.getElementById("soundToggleBtn");
+      let ctx = null, isPlaying = false, userMuted = localStorage.getItem("nisa_barbie_sound") === "off", timer = null, step = 0;
+      const melody = [783.99,987.77,1174.66,1318.51,1174.66,987.77,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1318.51,1567.98,1479.98,1318.51,1174.66,1046.50,1174.66,987.77,880.00,783.99,987.77];
+      const bass = [196,293.66,392,261.63,329.63,392,220,329.63,440,196,293.66,392,293.66,369.99,440,246.94,369.99,493.88,261.63,329.63,392,293.66,220,196];
+      function ensureCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(f, d, t, v) {
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d + 0.03);
+      }
+      function clickSfx() {
+        const c = ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1480, now); o.frequency.exponentialRampToValueAtTime(2200, now + 0.045);
+        g.gain.setValueAtTime(0.055, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.07);
+      }
+      function syncBtn() { btn.classList.toggle("is-on", isPlaying); btn.textContent = isPlaying ? "🔊 ON" : "🔇 OFF"; }
+      function start() {
+        const c = ensureCtx(); if (!c || isPlaying) return;
+        isPlaying = true; userMuted = false; localStorage.setItem("nisa_barbie_sound", "on"); syncBtn();
+        (function loop() {
+          if (!isPlaying) return;
+          const i = step % melody.length;
+          tone(melody[i], 0.36, "triangle", 0.03);
+          if (i % 3 === 0) { tone(melody[i] * 2, 0.24, "sine", 0.011); tone(bass[i], 0.4, "sine", 0.028); }
+          else tone(bass[i], 0.22, "triangle", 0.015);
+          step++; timer = setTimeout(loop, 310);
+        })();
+      }
+      function stop() { isPlaying = false; userMuted = true; clearTimeout(timer); localStorage.setItem("nisa_barbie_sound", "off"); syncBtn(); }
+      btn.addEventListener("click", () => { clickSfx(); isPlaying ? stop() : start(); });
+      document.addEventListener("click", e => { if (e.target.closest("button, a") && !e.target.closest("#soundToggleBtn")) clickSfx(); });
+      if (!userMuted) {
+        start();
+        const unlock = () => {
+          if (!userMuted && ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          else if (!userMuted && !isPlaying) start();
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+      } else { syncBtn(); }
+    })();
+
+    // 2. Scroll Reveal for Top Sections
+    (function initReveal() {
+      const els = document.querySelectorAll(".reveal-up");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in-view");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    // 3. Interactive 4-Pillar Spotlight Explorer
+    const PILLARS = [
+      {
+        num: "01",
+        tab: "Content & Scheduling",
+        badge: "TikTok & Instagram Growth",
+        title: "Content Creation, Scripting & Scheduling",
+        lead: "Owning the creative pipeline for <strong>GDGoC BiOn's TikTok &amp; Instagram</strong> — turning tech community stories, events, and developer insights into scroll-stopping content.",
+        cards: [
+          { title: "Scriptwriting & Concept", detail: "Drafting crisp video scripts, hooks, and content briefs tailored for student developers." },
+          { title: "Content Strategy & Calendar", detail: "Planning and scheduling consistent posts across TikTok & Instagram to maximize reach." }
+        ],
+        playbookTitle: "Channel Execution Playbook",
+        playbook: [
+          "End-to-end content planning from ideation to publishing schedule",
+          "Platform-native storytelling for TikTok short-form & Instagram Reels/Feeds",
+          "Consistent brand tone aligned with Google Developer Group standards"
+        ],
+        tags: ["TikTok Strategy", "Instagram Growth", "Scriptwriting", "Editorial Calendar"]
+      },
+      {
+        num: "02",
+        tab: "Media Partners",
+        badge: "External Communications",
+        title: "Media Partner Outreach & Liaison",
+        lead: "Acting as the <strong>official bridge</strong> between GDGoC BiOn and campus media, student organizations, and tech communities to expand event visibility.",
+        cards: [
+          { title: "Partner Acquisition", detail: "Identifying and reaching out to relevant media partners for mutual publication support." },
+          { title: "Cross-Promo Coordination", detail: "Managing publication timelines, asset sharing, and reciprocal exposure commitments." }
+        ],
+        playbookTitle: "Media Relations Playbook",
+        playbook: [
+          "Curating targeted campus & tech community media partner lists",
+          "Handling formal outreach, MoU/agreement confirmation, and follow-ups",
+          "Ensuring smooth brand mentions and reciprocal promotional deliverables"
+        ],
+        tags: ["Media Relations", "Community Outreach", "Cross-Promotion", "PR Liaison"]
+      },
+      {
+        num: "03",
+        tab: "Sponsorship",
+        badge: "Brand Partnerships",
+        title: "Sponsorship Acquisition & Pitching",
+        lead: "Building <strong>win-win brand partnerships</strong> by connecting GDGoC BiOn's tech-savvy audience with supportive companies and sponsors.",
+        cards: [
+          { title: "Prospect Mapping & Outreach", detail: "Researching aligned tech/lifestyle brands and initiating professional partnership pitches." },
+          { title: "Relationship Stewardship", detail: "Coordinating sponsor benefits, visibility placements, and post-event appreciation." }
+        ],
+        playbookTitle: "Sponsorship Playbook",
+        playbook: [
+          "Tailoring sponsorship pitches around GDGoC BiOn's event impact & reach",
+          "Maintaining responsive, professional communication with brand PICs",
+          "Aligning digital exposure on TikTok & IG with sponsor deliverables"
+        ],
+        tags: ["Sponsorship Pitching", "B2B Outreach", "Partnership Deck", "Negotiation"]
+      },
+      {
+        num: "04",
+        tab: "Merchandise",
+        badge: "Community Revenue",
+        title: "Official Merchandise Sales & Promo",
+        lead: "Driving excitement and conversions for <strong>GDGoC BiOn's official merchandise</strong> — turning community pride into tangible member identity.",
+        cards: [
+          { title: "Merch Launch Campaigns", detail: "Creating promotional content & announcements that spark pre-order enthusiasm." },
+          { title: "Sales & Order Support", detail: "Guiding interested buyers, answering inquiries, and boosting conversion momentum." }
+        ],
+        playbookTitle: "Merchandise Marketing Playbook",
+        playbook: [
+          "Designing hype-building countdowns & showcase posts on TikTok & IG",
+          "Crafting persuasive product copy highlighting exclusivity & community pride",
+          "Driving smooth pre-order conversion and buyer communication"
+        ],
+        tags: ["Merchandise Sales", "Campaign Copy", "Community Branding", "Conversion"]
+      }
+    ];
+
+    const railEl = document.getElementById("pillarRail");
+    const spotlightEl = document.getElementById("spotlightPanel");
+    let activePillar = 0;
+
+    function renderStudio() {
+      railEl.innerHTML = PILLARS.map((p, i) => `
+        <button type="button" class="pillar-btn ${i === activePillar ? "active" : ""}" data-pillar="${i}">
+          <span class="pillar-btn-left">
+            <span class="pillar-num-pill">${p.num}</span>
+            <span>
+              <small>Pillar ${p.num}</small>
+              <strong>${p.tab}</strong>
+            </span>
+          </span>
+          <span class="pillar-arrow">&rarr;</span>
+        </button>
+      `).join("");
+
+      const p = PILLARS[activePillar];
+      spotlightEl.innerHTML = `
+        <div class="spotlight-content">
+          <div>
+            <span class="stage-badge">✦ ${p.badge}</span>
+            <h3 class="stage-title">${p.title}</h3>
+            <p class="stage-lead">${p.lead}</p>
+          </div>
+
+          <div class="focus-grid">
+            ${p.cards.map(c => `
+              <div class="focus-card">
+                <h4>${c.title}</h4>
+                <p>${c.detail}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="playbook-strip">
+            <div class="playbook-strip-head">
+              <strong>✦ ${p.playbookTitle}</strong>
+              <div class="stage-tags">
+                ${p.tags.map(t => `<span class="stage-tag">${t}</span>`).join("")}
+              </div>
+            </div>
+            <ul class="playbook-points">
+              ${p.playbook.map(item => `<li><span>✦</span><span>${item}</span></li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    railEl.addEventListener("click", e => {
+      const btn = e.target.closest("[data-pillar]");
+      if (!btn) return;
+      activePillar = parseInt(btn.dataset.pillar, 10);
+      renderStudio();
+    });
+
+    spotlightEl.addEventListener("pointermove", e => {
+      const r = spotlightEl.getBoundingClientRect();
+      spotlightEl.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      spotlightEl.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+
+    renderStudio();
+
+    // 4. Interactive Flowing Pipeline Stepper
+    (function initPipeline() {
+      const nodes = Array.from(document.querySelectorAll(".flow-node"));
+      const fill = document.getElementById("flowTrackFill");
+      function setStep(idx) {
+        nodes.forEach((n, i) => {
+          n.classList.toggle("is-active", i === idx);
+          n.classList.toggle("is-passed", i <= idx);
+        });
+        if (fill) fill.style.width = ((idx / Math.max(1, nodes.length - 1)) * 100) + "%";
+      }
+      nodes.forEach((n, i) => {
+        n.addEventListener("mouseenter", () => setStep(i));
+        n.addEventListener("click", () => setStep(i));
+      });
+      setStep(0);
+    })();
+
+    // 5. REACT BITS CIRCULAR GALLERY — PURE PHOTO DOCUMENTATION (Curved Infinite Arc + Drag/Swipe + Snap + Auto-Drift + Lightbox)
+    const GDGOC_PHOTOS = [
+      "foto-gdgoc-1.jpeg",
+      "foto-gdgoc2.png",
+      "foto-gdgoc-3.jpeg",
+      "foto-gdgoc4.png"
+    ];
+
+    function makeDocFallback(src, idx) {
+      const colors = [
+        ["#fce7f3", "#e11d8a"],
+        ["#e0f2fe", "#7c3aed"],
+        ["#f3e8ff", "#e11d8a"],
+        ["#fdf2f8", "#7c3aed"]
+      ];
+      const [bg, fg] = colors[idx % colors.length];
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="440"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="Poppins,sans-serif" font-size="24" font-weight="800">GDGoC BiOn #${idx + 1}</text><text x="50%" y="59%" dominant-baseline="middle" text-anchor="middle" fill="#6d5a8e" font-family="Poppins,sans-serif" font-size="13" font-weight="600">${src}</text></svg>`
+      );
+    }
+
+    let currentLbIdx = 0;
+    let isLightboxOpen = false;
+
+    function openLightboxAt(idx) {
+      const n = GDGOC_PHOTOS.length;
+      currentLbIdx = ((idx % n) + n) % n;
+      const imgEl = document.querySelector(`.circ-card[data-photo="${currentLbIdx}"] img`);
+      document.getElementById("lbCounter").textContent = `${String(currentLbIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      document.getElementById("lbImg").src = imgEl ? imgEl.src : GDGOC_PHOTOS[currentLbIdx];
+      document.getElementById("lightbox").classList.add("open");
+      isLightboxOpen = true;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      isLightboxOpen = false;
+    }
+    document.getElementById("lbPrev").addEventListener("click", () => openLightboxAt(currentLbIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightboxAt(currentLbIdx + 1));
+    document.addEventListener("keydown", e => {
+      if (!isLightboxOpen) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") openLightboxAt(currentLbIdx - 1);
+      else if (e.key === "ArrowRight") openLightboxAt(currentLbIdx + 1);
+    });
+
+    (function initCircularGallery() {
+      const viewport = document.getElementById("circViewport");
+      const track = document.getElementById("circTrack");
+      const dotsWrap = document.getElementById("circDots");
+      const btnPrev = document.getElementById("btnCircPrev");
+      const btnNext = document.getElementById("btnCircNext");
+      const btnPause = document.getElementById("btnToggleCirc");
+
+      const N = GDGOC_PHOTOS.length;
+      const COPIES = 3; // 12 virtual cards for seamless infinite circular arc
+      const TOTAL = N * COPIES;
+
+      track.innerHTML = Array.from({ length: TOTAL }, (_, slot) => {
+        const photoIdx = slot % N;
+        const src = GDGOC_PHOTOS[photoIdx];
+        return `
+          <button type="button" class="circ-card" data-slot="${slot}" data-photo="${photoIdx}" aria-label="Zoom documentation photo ${photoIdx + 1}">
+            <img src="${src}" alt="GDGoC BiOn Documentation ${photoIdx + 1}" loading="lazy" />
+            <span class="circ-zoom-dot" aria-hidden="true">🔍</span>
+          </button>
+        `;
+      }).join("");
+
+      const cardEls = Array.from(track.querySelectorAll(".circ-card"));
+      cardEls.forEach(el => {
+        const photoIdx = parseInt(el.dataset.photo, 10);
+        const img = el.querySelector("img");
+        img.addEventListener("error", () => { img.src = makeDocFallback(GDGOC_PHOTOS[photoIdx], photoIdx); }, { once: true });
+      });
+
+      dotsWrap.innerHTML = GDGOC_PHOTOS.map((_, i) => `
+        <button type="button" class="circ-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="Focus photo ${i + 1}"></button>
+      `).join("");
+      const dotEls = Array.from(dotsWrap.querySelectorAll(".circ-dot"));
+
+      // Responsive geometry
+      let cfg = { cardW: 296, cardH: 214, step: 332, arcR: 1380 };
+      function updateMetrics() {
+        const w = viewport.clientWidth || 960;
+        if (w >= 760) {
+          cfg = { cardW: 296, cardH: 214, step: 332, arcR: 1380 };
+        } else if (w >= 500) {
+          cfg = { cardW: 244, cardH: 178, step: 274, arcR: 980 };
+        } else {
+          const cw = Math.min(208, Math.max(176, Math.round(w * 0.62)));
+          cfg = { cardW: cw, cardH: Math.round(cw * 0.74), step: cw + 22, arcR: 680 };
+        }
+        cardEls.forEach(el => {
+          el.style.width = cfg.cardW + "px";
+          el.style.height = cfg.cardH + "px";
+        });
+      }
+
+      // Smooth eased scroll state (in item units)
+      let currentPos = 0;
+      let targetPos = 0;
+      let isHovered = false;
+      let isPaused = false;
+      let pointerActive = false;
+      let isHorizDrag = false;
+      let didDrag = false;
+      let startX = 0, startY = 0, lastX = 0;
+      let lastInputTime = 0;
+      let activePhotoIdx = 0;
+
+      function snapToNearest() {
+        targetPos = Math.round(targetPos);
+      }
+
+      // Hover pause
+      viewport.addEventListener("mouseenter", () => { isHovered = true; });
+      viewport.addEventListener("mouseleave", () => { isHovered = false; });
+
+      // Drag / swipe (preserving vertical touch scroll)
+      viewport.addEventListener("pointerdown", e => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        pointerActive = true;
+        isHorizDrag = false;
+        didDrag = false;
+        startX = lastX = e.clientX;
+        startY = e.clientY;
+        lastInputTime = performance.now();
+      });
+
+      window.addEventListener("pointermove", e => {
+        if (!pointerActive) return;
+        const dxTotal = e.clientX - startX;
+        const dyTotal = e.clientY - startY;
+        if (!isHorizDrag) {
+          if (Math.abs(dxTotal) > 6 && Math.abs(dxTotal) > Math.abs(dyTotal)) {
+            isHorizDrag = true;
+            didDrag = true;
+            viewport.classList.add("is-dragging");
+          } else if (Math.abs(dyTotal) > 10 && Math.abs(dyTotal) > Math.abs(dxTotal)) {
+            pointerActive = false;
+            return;
+          } else {
+            return;
+          }
+        }
+        const dx = e.clientX - lastX;
+        targetPos -= (dx / cfg.step) * 1.35;
+        lastX = e.clientX;
+        lastInputTime = performance.now();
+      }, { passive: true });
+
+      function endDrag() {
+        if (!pointerActive) return;
+        pointerActive = false;
+        if (isHorizDrag) {
+          isHorizDrag = false;
+          viewport.classList.remove("is-dragging");
+          snapToNearest();
+          setTimeout(() => { didDrag = false; }, 60);
+        }
+      }
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      // Horizontal trackpad / shift-wheel support
+      let wheelTimer = null;
+      viewport.addEventListener("wheel", e => {
+        const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+        if (!horiz) return;
+        e.preventDefault();
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        targetPos += delta / (cfg.step * 1.2);
+        lastInputTime = performance.now();
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(snapToNearest, 180);
+      }, { passive: false });
+
+      // Click card -> Lightbox
+      cardEls.forEach(el => {
+        el.addEventListener("click", () => {
+          if (didDrag) return;
+          openLightboxAt(parseInt(el.dataset.photo, 10));
+        });
+      });
+
+      // Controls
+      btnPrev.addEventListener("click", () => {
+        targetPos = Math.round(targetPos) - 1;
+        lastInputTime = performance.now();
+      });
+      btnNext.addEventListener("click", () => {
+        targetPos = Math.round(targetPos) + 1;
+        lastInputTime = performance.now();
+      });
+      btnPause.addEventListener("click", () => {
+        isPaused = !isPaused;
+        btnPause.textContent = isPaused ? "▶ Play" : "⏸ Pause";
+      });
+      dotEls.forEach((dot, targetIdx) => {
+        dot.addEventListener("click", () => {
+          const curMod = ((Math.round(targetPos) % N) + N) % N;
+          let diff = targetIdx - curMod;
+          if (diff > N / 2) diff -= N;
+          if (diff < -N / 2) diff += N;
+          targetPos = Math.round(targetPos) + diff;
+          lastInputTime = performance.now();
+        });
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(updateMetrics).observe(viewport);
+      } else {
+        window.addEventListener("resize", updateMetrics);
+      }
+      updateMetrics();
+
+      // Main 60fps curved arc loop
+      let prevTs = performance.now();
+      function tick(ts) {
+        const dt = Math.min(0.05, (ts - prevTs) / 1000);
+        prevTs = ts;
+
+        // Gentle auto-drift when idle
+        if (!isPaused && !isHovered && !pointerActive && !isLightboxOpen && ts - lastInputTime > 1200) {
+          targetPos += dt * 0.24;
+        }
+
+        // Smooth ease catch-up
+        const ease = 1 - Math.pow(0.0012, dt);
+        const prevPos = currentPos;
+        currentPos += (targetPos - currentPos) * ease;
+        const speed = (currentPos - prevPos) / Math.max(0.008, dt);
+
+        const viewW = viewport.clientWidth || 960;
+        const halfSpan = TOTAL / 2;
+        let closestSlot = 0;
+        let closestDist = Infinity;
+
+        for (let i = 0; i < TOTAL; i++) {
+          // Wrap each slot smoothly into [-TOTAL/2, +TOTAL/2]
+          let rel = (i - currentPos) % TOTAL;
+          if (rel > halfSpan) rel -= TOTAL;
+          if (rel < -halfSpan) rel += TOTAL;
+
+          const absRel = Math.abs(rel);
+          if (absRel < closestDist) {
+            closestDist = absRel;
+            closestSlot = i;
+          }
+
+          const dx = rel * cfg.step;
+          // Circular arc bend (positive bend arches edges downward)
+          const clampedAngle = Math.max(-1.15, Math.min(1.15, dx / cfg.arcR));
+          const arcY = (1 - Math.cos(clampedAngle)) * cfg.arcR * 0.72;
+          const rotDeg = (clampedAngle * 180 / Math.PI) * 0.92;
+          const waveY = Math.sin(rel * 1.4 + currentPos * 2.2) * Math.min(10, Math.abs(speed) * 4.5);
+
+          const centerProximity = Math.max(0, 1 - absRel * 0.55);
+          const scale = 0.92 + centerProximity * 0.11;
+          const edgeRatio = Math.abs(dx) / (viewW * 0.5 + cfg.cardW * 0.6);
+          const opacity = Math.max(0, Math.min(1, 1.18 - edgeRatio * 0.9));
+
+          const el = cardEls[i];
+          el.style.transform = `translate(-50%, -50%) translate3d(${dx.toFixed(1)}px, ${(arcY + waveY).toFixed(1)}px, 0) rotate(${rotDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          el.style.opacity = opacity.toFixed(3);
+          el.style.zIndex = String(20 - Math.round(absRel * 4));
+          el.style.pointerEvents = opacity > 0.15 ? "auto" : "none";
+          el.classList.toggle("is-center", absRel < 0.42);
+        }
+
+        const newPhotoIdx = closestSlot % N;
+        if (newPhotoIdx !== activePhotoIdx) {
+          activePhotoIdx = newPhotoIdx;
+          dotEls.forEach((d, idx) => d.classList.toggle("active", idx === activePhotoIdx));
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // 6. Scroll Progress + Back to Top
+    const topBtn = document.getElementById("backToTop");
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
+      topBtn.classList.toggle("visible", h.scrollTop > 260);
+    }, { passive: true });
+
+    // 7. EXACT Dashboard Twinkling Diamond Canvas
+    (function initDiamondCanvas() {
+      const canvas = document.getElementById("diamond-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+      const mouse = { x: null, y: null, radius: 155 };
+      const COLORS = ["#e11d8a", "#9333ea", "#38bdf8", "#f59e0b"];
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      function create() { const count = Math.min(58, Math.max(26, Math.floor((w*h)/23000))); stars = Array.from({length: count}, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, r: Math.random()*2.6+1.8, phase: Math.random()*Math.PI*2, sparkle: Math.random()>0.55, color: COLORS[Math.floor(Math.random()*COLORS.length)] })); }
+      function drawFourPointStar(x, y, size, color, alpha) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.beginPath(); for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.moveTo(0,-size*1.9); ctx.quadraticCurveTo(size*0.28,-size*0.28,size*1.9,0); } ctx.fill(); ctx.restore(); }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<stars.length;i++) {
+          const p = stars[i]; p.x += p.vx; p.y += p.vy; p.phase += 0.035;
+          if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+          const tw = 0.28 + 0.38*(0.5+0.5*Math.sin(p.phase));
+          if(p.sparkle) drawFourPointStar(p.x, p.y, p.r, p.color, tw);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.globalAlpha = tw; ctx.fill(); }
+          for (let j=i+1;j<stars.length;j++) {
+            const q = stars[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+            if(d<135){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="#c084fc"; ctx.globalAlpha=(1-d/135)*0.22; ctx.lineWidth=1; ctx.stroke(); }
+          }
+          if(mouse.x!==null&&mouse.y!==null){ const d=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(d<mouse.radius){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.strokeStyle="#e11d8a"; ctx.globalAlpha=(1-d/mouse.radius)*0.55; ctx.lineWidth=1.2; ctx.stroke(); } }
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
+      addEventListener("resize", () => { resize(); create(); });
+      resize(); create(); draw();
+    })();
+  </script>
+</body>
+</html>

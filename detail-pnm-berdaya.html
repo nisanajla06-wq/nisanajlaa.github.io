@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambivers x PNM Berdaya | Project Case Study - Khairunnisa Najla</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='48%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='38' font-weight='800' fill='%231e3a8a'%3EN%3C/text%3E%3Ctext x='50' y='19' text-anchor='middle' font-size='13' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom Barbie Font (bartex-regular.ttf) */
+    @font-face {
+      font-family: "Bartex";
+      src: url("bartex-regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-400: #f472b6;
+      --pink-500: #e11d8a;
+      --purple-500: #7c3aed;
+      --sky-400: #38bdf8;
+      --gold: #f59e0b;
+      --plum: #2e1065;
+      --slate: #4b3b6b;
+      --muted: #6d5a8e;
+      --white: #ffffff;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --castle-dark: radial-gradient(360px 220px at 14% 18%, rgba(56, 189, 248, 0.30), transparent 65%), radial-gradient(380px 240px at 88% 82%, rgba(244, 63, 151, 0.36), transparent 65%), linear-gradient(135deg, #1e1b4b 0%, #581c87 52%, #9d174d 100%);
+      --shadow-jewel: 0 14px 36px -14px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(225, 29, 138, 0.12);
+      --shadow-hover: 0 22px 46px -16px rgba(225, 29, 138, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    /* EXACT Dashboard Background */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--plum);
+      background:
+        radial-gradient(880px 520px at 8% -4%, rgba(56, 189, 248, 0.28), transparent 56%),
+        radial-gradient(860px 520px at 92% 10%, rgba(225, 29, 138, 0.25), transparent 56%),
+        radial-gradient(760px 500px at 50% 62%, rgba(124, 58, 237, 0.2), transparent 64%),
+        linear-gradient(180deg, #eff8ff 0%, #fdf2f8 46%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #e11d8a, #fbbf24);
+      z-index: 1100; transition: width 0.08s linear;
+    }
+
+    #diamond-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .castle-backdrop {
+      position: fixed; top: 48px; right: -12px; width: min(540px, 88vw); height: 420px;
+      pointer-events: none; z-index: 0; opacity: 0.56;
+      filter: drop-shadow(0 0 32px rgba(225, 29, 138, 0.28));
+    }
+    @keyframes twinkleStar { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    .spire-star { transform-origin: center; transform-box: fill-box; animation: twinkleStar 2.4s ease-in-out infinite; }
+
+    .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Fixed Floating Mobile-Safe Navbar */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 999; padding: 0 16px; pointer-events: none; }
+    .detail-nav {
+      pointer-events: auto; max-width: 1140px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24); box-shadow: var(--shadow-jewel);
+      border-radius: 999px; padding: 9px 14px 9px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; }
+    .breadcrumb a { flex-shrink: 0; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--pink-500); }
+    .breadcrumb .divider { color: var(--pink-400); flex-shrink: 0; }
+    .breadcrumb .current { color: var(--pink-500); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      transition: all 0.22s ease; cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-pill-outline { background: rgba(255, 255, 255, 0.92); color: var(--plum); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-pill-outline:hover { border-color: var(--pink-500); color: var(--pink-500); }
+    .btn-pill-castle { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55); }
+    .btn-pill-castle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sound-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(239, 248, 255, 0.95), rgba(253, 242, 248, 0.95));
+      color: var(--plum); cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .sound-toggle-btn.is-on {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(124, 58, 237, 0.14));
+      color: var(--pink-500); box-shadow: 0 0 12px rgba(225, 29, 138, 0.24);
+    }
+
+    main { padding: 96px 0 64px; position: relative; z-index: 2; }
+
+    /* Bartex Display Headings */
+    .hero-title, .hero-title span, .sec-head h2, .sec-head h2 span {
+      font-family: "Bartex", "Poppins", cursive;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+    }
+    .hero-title, .hero-title span { line-height: 1.18; padding-right: 4px; }
+    #pageTransition > span:first-child {
+      font-family: "Bartex", "Poppins", cursive !important;
+      font-weight: 400 !important;
+      font-size: 2.45rem !important;
+      letter-spacing: 0.02em;
+    }
+
+    /* Scroll Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       1. OPEN-AIR EDITORIAL HERO + CRYSTAL KPI CLUSTER
+       ============================================================ */
+    .pnm-hero { padding: 10px 0 42px; }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .badge-royal {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      background: var(--castle-dark); color: #fde68a;
+      box-shadow: 0 10px 22px -10px rgba(88, 28, 135, 0.5);
+    }
+    .badge-soft {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(8px);
+      color: #0369a1; border: 1.5px solid rgba(56, 189, 248, 0.36);
+    }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink-500); }
+
+    .hero-editorial-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .hero-title { font-size: clamp(2.1rem, 4.2vw, 3.15rem); color: var(--plum); margin-top: 6px; }
+    .hero-title span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { font-size: 0.93rem; color: var(--slate); line-height: 1.75; margin-top: 12px; max-width: 58ch; }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+    .btn-deck-royal {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; color: #fff; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      box-shadow: 0 12px 26px -10px rgba(225, 29, 138, 0.58);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-deck-royal:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); }
+
+    .kpi-cluster {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .kpi-glass {
+      border-radius: 20px; padding: 15px 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(253, 242, 248, 0.52));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: 0 12px 26px -16px rgba(124, 58, 237, 0.24), 0 0 0 1px rgba(225, 29, 138, 0.12);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .kpi-glass:hover { transform: translateY(-4px) scale(1.03); border-color: var(--pink-500); box-shadow: var(--shadow-hover); }
+    .kpi-glass.dark { background: var(--castle-dark); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .kpi-val { font-size: 1.52rem; font-weight: 800; line-height: 1.1; color: var(--pink-500); }
+    .kpi-glass.dark .kpi-val { color: #fde68a; }
+    .kpi-val.sky { color: #0284c7; }
+    .kpi-val.purple { color: var(--purple-500); }
+    .kpi-label { font-size: 0.71rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .kpi-glass.dark .kpi-label { color: rgba(255, 255, 255, 0.86); }
+
+    /* Flowing Scope Ribbon */
+    .scope-ribbon {
+      margin-top: 24px;
+      border-radius: 999px;
+      padding: 10px 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.54), rgba(253, 242, 248, 0.62), rgba(239, 248, 255, 0.54));
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+    .scope-track { display: flex; align-items: center; gap: 24px; width: max-content; animation: ribbonSlide 22s linear infinite; }
+    .scope-ribbon:hover .scope-track { animation-play-state: paused; }
+    @keyframes ribbonSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .scope-item { display: inline-flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--plum); white-space: nowrap; }
+    .scope-star { color: var(--pink-500); }
+
+    /* Section Head */
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--plum); line-height: 1.2; }
+    .sec-head h2 span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ============================================================
+       2. INTERACTIVE 3-PHASE EXECUTION BLUEPRINT (CONNECTED STEPPER + SPOTLIGHT STAGE)
+       ============================================================ */
+    .lifecycle-section { margin-bottom: 54px; }
+    .stepper-wrap { position: relative; margin-bottom: 18px; }
+    .stepper-beam-bg {
+      position: absolute; top: 50%; left: 60px; right: 60px; height: 3px;
+      transform: translateY(-50%);
+      background: rgba(124, 58, 237, 0.16); border-radius: 999px; z-index: 0;
+    }
+    .stepper-beam-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky-400), var(--pink-500), var(--purple-500));
+      transition: width 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+    .phase-tabs {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .phase-tab {
+      font-family: inherit; text-align: left; cursor: pointer;
+      padding: 15px 18px; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      box-shadow: 0 10px 24px -16px rgba(124, 58, 237, 0.24);
+      color: var(--plum); display: flex; align-items: center; gap: 12px;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .phase-tab:hover { border-color: rgba(225, 29, 138, 0.45); transform: translateY(-3px); background: rgba(255, 255, 255, 0.9); }
+    .phase-tab.active {
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 16px 30px -14px rgba(225, 29, 138, 0.6);
+      transform: translateY(-4px);
+    }
+    .phase-num {
+      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800; flex-shrink: 0;
+      background: rgba(225, 29, 138, 0.12); color: var(--pink-500);
+    }
+    .phase-tab.active .phase-num { background: rgba(255, 255, 255, 0.22); color: #fde68a; }
+    .phase-tab small { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.78; display: block; }
+    .phase-tab strong { font-size: 0.86rem; font-weight: 700; line-height: 1.25; }
+
+    .phase-stage {
+      position: relative; overflow: hidden;
+      border-radius: 28px; padding: 28px 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(253, 242, 248, 0.56) 55%, rgba(239, 248, 255, 0.6));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow-jewel), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+    }
+    .phase-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 80%) var(--my, 20%), rgba(244, 114, 182, 0.18), rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+    }
+    .phase-stage-inner {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; gap: 18px;
+      animation: fadeSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .focus-card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(124, 58, 237, 0.16);
+      border-radius: 18px; padding: 15px 16px;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .focus-card:hover { transform: translateY(-4px); border-color: var(--pink-500); box-shadow: 0 12px 24px -14px rgba(225, 29, 138, 0.32); }
+    .focus-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--plum); }
+    .focus-card p { font-size: 0.77rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+
+    .output-strip {
+      border-radius: 20px; padding: 16px 18px;
+      background: var(--castle-dark); color: #fff;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .output-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .output-strip-head strong { font-size: 0.84rem; font-weight: 700; color: #fde68a; }
+    .deliv-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .deliv-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: rgba(255, 255, 255, 0.14); color: #bae6fd; border: 1px solid rgba(186, 230, 253, 0.32); }
+    .output-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; list-style: none; }
+    .output-points li {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px; padding: 10px 12px;
+      font-size: 0.75rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92);
+      display: flex; gap: 7px; align-items: flex-start;
+    }
+    .output-points li span:first-child { color: #fde68a; font-weight: 800; flex-shrink: 0; }
+
+    /* ============================================================
+       3. DECK & 2-PHOTO DOCUMENTATION SHOWCASE (CURATED 3-PIECE BENTO)
+       ============================================================ */
+    .showcase-section { margin-bottom: 24px; }
+
+    /* Featured Proposal Deck Showcase Card */
+    .deck-feature-card {
+      position: relative;
+      border-radius: 28px;
+      padding: 26px 28px;
+      background: var(--castle-dark);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 52px -20px rgba(88, 28, 135, 0.56);
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .deck-feature-card::after {
+      content: ""; position: absolute; right: -60px; top: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .deck-feature-left { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
+    .deck-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.36);
+      width: fit-content;
+    }
+    .deck-feature-left h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 800; line-height: 1.25; }
+    .deck-feature-left p { font-size: 0.86rem; color: rgba(255, 255, 255, 0.86); line-height: 1.68; }
+    .deck-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .deck-pill { padding: 4px 11px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; background: rgba(255, 255, 255, 0.12); color: #bae6fd; border: 1px solid rgba(186, 230, 253, 0.28); }
+    .deck-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+    .btn-glass-light {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; color: #fff; cursor: pointer;
+      background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.34);
+      transition: all 0.22s ease;
+    }
+    .btn-glass-light:hover { background: rgba(255, 255, 255, 0.24); border-color: #fde68a; transform: translateY(-2px); }
+
+    /* Visual Deck Mockup Tile on Right */
+    .deck-preview-tile {
+      position: relative; z-index: 2;
+      border-radius: 20px; padding: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
+    }
+    .deck-preview-tile:hover { transform: translateY(-4px) rotate(-1deg); border-color: #fde68a; }
+    .deck-mock-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fde68a; }
+    .deck-mock-bars { display: flex; flex-direction: column; gap: 8px; }
+    .deck-mock-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.76rem; color: #fff; font-weight: 600;
+    }
+    .deck-mock-row span:last-child { color: #f9a8d4; font-size: 0.7rem; font-weight: 700; }
+
+    /* Collapsible Inline PDF Deck Reader */
+    .pdf-inline-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-bottom 0.35s ease;
+    }
+    .pdf-inline-drawer.open {
+      max-height: 620px;
+      opacity: 1;
+      margin-bottom: 20px;
+    }
+    .pdf-inline-frame {
+      border-radius: 22px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(225, 29, 138, 0.26);
+      box-shadow: var(--shadow-jewel);
+    }
+    .pdf-inline-bar {
+      padding: 10px 16px; background: var(--castle-dark); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.76rem; font-weight: 700;
+    }
+    .pdf-inline-frame iframe { width: 100%; height: 500px; border: 0; display: block; background: #1e1b4b; }
+
+    /* 2-Photo Interactive Tilt Documentation Grid (ONLY 2 PHOTOS!) */
+    .doc-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      perspective: 1100px;
+    }
+    .doc-photo-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, #fce7f3, #f3e8ff, #e0f2fe);
+      box-shadow: 0 20px 42px -18px rgba(46, 16, 101, 0.3), 0 4px 14px -6px rgba(225, 29, 138, 0.16);
+      cursor: zoom-in;
+      will-change: transform;
+      transition: transform 0.25s ease-out, border-color 0.24s ease, box-shadow 0.26s ease;
+    }
+    .doc-photo-card:hover {
+      border-color: var(--pink-500);
+      box-shadow: 0 26px 50px -16px rgba(225, 29, 138, 0.38);
+    }
+    .doc-photo-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .doc-photo-card:hover img { transform: scale(1.04); }
+    .doc-zoom-pill {
+      position: absolute; right: 12px; bottom: 12px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      background: rgba(46, 16, 101, 0.8); backdrop-filter: blur(8px);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+    .doc-photo-card:hover .doc-zoom-pill { opacity: 1; transform: translateY(0); }
+    .doc-num-tag {
+      position: absolute; left: 12px; top: 12px;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em;
+      background: rgba(46, 16, 101, 0.74); backdrop-filter: blur(6px);
+      color: #fde68a; border: 1px solid rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 1600; background: rgba(20, 14, 48, 0.92); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .lightbox-backdrop.open { opacity: 1; pointer-events: auto; }
+    .lightbox-box { width: 100%; max-width: 880px; background: #140e30; border-radius: 24px; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, 0.22); box-shadow: 0 30px 64px -20px rgba(0,0,0,0.65); }
+    .lightbox-top { background: var(--castle-dark); color: #fff; padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .close-circle { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14); color: #fff; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
+    .lightbox-img-wrap { position: relative; background: #140e30; display: flex; align-items: center; justify-content: center; max-height: 74vh; min-height: 220px; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 74vh; object-fit: contain; display: block; }
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(46, 16, 101, 0.76); color: #fff;
+      font-size: 1.2rem; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.2s ease;
+    }
+    .lb-arrow:hover { background: var(--pink-500); border-color: #fff; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+
+    #backToTop {
+      position: fixed; right: 18px; bottom: 20px; z-index: 950;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(225, 29, 138, 0.38);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    footer { border-top: 1px solid rgba(225, 29, 138, 0.22); padding: 24px 0 10px; margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    footer strong { color: var(--pink-500); }
+
+    /* OPSI 1 Barbie Curtain */
+    #pageTransition {
+      position: fixed; inset: 0; z-index: 2000; background: var(--castle-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      transition: transform 0.65s cubic-bezier(.77,0,.18,1);
+    }
+    #pageTransition.hide { transform: translateY(-100%); pointer-events: none; }
+    .pt-bar-track { width: 150px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 4px; }
+    .pt-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fde68a, #38bdf8); background-size: 200% 100%; animation: ptShimmer 1.3s linear infinite; }
+    @keyframes ptShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    @media (max-width: 960px) {
+      .hero-editorial-grid, .deck-feature-card { grid-template-columns: 1fr; }
+      .stepper-beam-bg { display: none; }
+      .phase-tabs, .output-points { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .nav-wrap { padding: 0 10px; top: 8px; }
+      .detail-nav { padding: 8px 10px 8px 13px; gap: 6px; }
+      .breadcrumb { font-size: 0.75rem; }
+      .btn-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .sound-toggle-btn { padding: 6px 8px; font-size: 0.72rem; }
+      main { padding: 84px 0 48px; }
+      .hero-title { font-size: 1.95rem; }
+      .phase-stage, .deck-feature-card { padding: 20px 18px; border-radius: 22px; }
+      .focus-grid, .doc-pair-grid { grid-template-columns: 1fr; gap: 14px; }
+      .doc-photo-card { aspect-ratio: 4 / 3; border-radius: 18px; border-width: 2.5px; }
+      .doc-zoom-pill { opacity: 0.94; transform: translateY(0); font-size: 0.66rem; padding: 5px 10px; }
+      .pdf-inline-frame iframe { height: 380px; }
+      .lb-arrow { width: 34px; height: 34px; font-size: 1rem; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- OPSI 1 BARBIE CURTAIN -->
+  <div id="pageTransition">
+    <span style="color:#fff;">Nisa<span style="color:#f472b6;">✦</span></span>
+    <span id="ptLabel" style="font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#fde68a;">Ambivers x PNM Berdaya</span>
+    <div class="pt-bar-track"><div class="pt-bar-fill"></div></div>
+  </div>
+
+  <!-- EXACT DASHBOARD BACKGROUND -->
+  <canvas id="diamond-canvas"></canvas>
+  <svg class="castle-backdrop" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="castleBody" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.94"/>
+        <stop offset="45%" stop-color="#fbcfe8" stop-opacity="0.88"/>
+        <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.64"/>
+        <stop offset="100%" stop-color="#fdf2f8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e11d8a" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.72"/>
+      </linearGradient>
+      <radialGradient id="castleAura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+        <stop offset="52%" stop-color="#f472b6" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="315" cy="195" r="195" fill="url(#castleAura)"/>
+    <ellipse cx="185" cy="378" rx="95" ry="26" fill="#ffffff" fill-opacity="0.72"/>
+    <ellipse cx="320" cy="388" rx="135" ry="30" fill="#ffffff" fill-opacity="0.82"/>
+    <ellipse cx="445" cy="375" rx="85" ry="24" fill="#ffffff" fill-opacity="0.72"/>
+    <polygon points="155,148 142,202 168,202" fill="url(#castleRoof)"/>
+    <rect x="145" y="202" width="20" height="170" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <polygon points="222,94 202,166 242,166" fill="url(#castleRoof)"/>
+    <rect x="206" y="166" width="32" height="210" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M217 205 C217 195, 227 195, 227 205 L227 224 L217 224 Z" fill="#ffffff" fill-opacity="0.85"/>
+    <line x1="312" y1="18" x2="312" y2="42" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="312,34 282,132 342,132" fill="url(#castleRoof)"/>
+    <rect x="286" y="132" width="52" height="250" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.88"/>
+    <path d="M303 176 C303 162, 321 162, 321 176 L321 206 L303 206 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M298 242 C298 224, 326 224, 326 242 L326 286 L298 286 Z" fill="#f472b6" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.75"/>
+    <path d="M296 318 C296 298, 328 298, 328 318 L328 372 L296 372 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#ffffff" stroke-opacity="0.7"/>
+    <rect x="238" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <rect x="338" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <polygon points="402,98 382,168 422,168" fill="url(#castleRoof)"/>
+    <rect x="386" y="168" width="32" height="208" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <polygon points="468,154 454,206 482,206" fill="url(#castleRoof)"/>
+    <rect x="457" y="206" width="22" height="166" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <text x="305" y="24" fill="#fbbf24" font-size="16" class="spire-star">✦</text>
+    <text x="216" y="88" fill="#e11d8a" font-size="14" class="spire-star" style="animation-delay:-0.9s;">✦</text>
+    <text x="396" y="92" fill="#38bdf8" font-size="15" class="spire-star" style="animation-delay:-1.6s;">✦</text>
+    <text x="148" y="140" fill="#a855f7" font-size="12" class="spire-star" style="animation-delay:-0.4s;">✦</text>
+    <text x="462" y="146" fill="#fbbf24" font-size="13" class="spire-star" style="animation-delay:-2.1s;">✦</text>
+  </svg>
+
+  <!-- FIXED FLOATING TOP NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="detail-nav">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="divider">/</span>
+        <a href="index.html#projects-publications" class="hide-sm">Projects</a>
+        <span class="divider hide-sm">/</span>
+        <span class="current">Ambivers x PNM Berdaya</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle-btn is-on" id="soundToggleBtn" aria-label="Toggle Castle Music">🔊 ON</button>
+        <a href="index.html#projects-publications" class="btn-pill btn-pill-outline">&larr; Back<span class="hide-sm"> to Projects</span></a>
+        <a href="index.html#contact" class="btn-pill btn-pill-castle">Contact<span class="hide-sm"> Me</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <div class="container">
+      <!-- 1. OPEN-AIR EDITORIAL HERO -->
+      <section class="pnm-hero reveal-up">
+        <div class="badge-row">
+          <span class="badge-royal">✦ PROGRAM PROJECT &bull; SEP – OCT 2026</span>
+          <span class="badge-soft">Entrusted as Project PIC (Ambivers Intern)</span>
+        </div>
+
+        <div class="hero-editorial-grid">
+          <div>
+            <p class="eyebrow">Educational Program Management &bull; Ambivers × PNM</p>
+            <h1 class="hero-title">Ambivers x <span>PNM Berdaya</span></h1>
+            <p class="hero-desc">
+              During my internship at <strong>Ambivers Foundation</strong>, I was entrusted to take end-to-end ownership of the <strong>PNM Berdaya</strong> English learning program for <strong>125 active participants</strong> from building the <strong>business analysis &amp; partnership deck</strong>, running smooth <strong>Zoom class operations</strong> throughout the month, to delivering the <strong>post-program final report</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <a href="deck-pnm-youth_11zon.pdf" target="_blank" rel="noopener noreferrer" class="btn-deck-royal">
+                Open PNM Proposal Deck (PDF) <span>↗</span>
+              </a>
+              <a href="detail-ambivers.html" class="btn-pill btn-pill-outline">See Full Ambivers Internship &rarr;</a>
+            </div>
+          </div>
+
+          <div class="kpi-cluster">
+            <div class="kpi-glass dark">
+              <div class="kpi-val" data-count="125" data-suffix="">125</div>
+              <div class="kpi-label">Active Participants</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val">1 Mo</div>
+              <div class="kpi-label">English Learning Program</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val sky" data-count="3" data-prefix="0">03</div>
+              <div class="kpi-label">Lifecycle Phases Owned</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val purple" data-count="100" data-suffix="%">100%</div>
+              <div class="kpi-label">Class &amp; Report Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-ribbon" aria-hidden="true">
+          <div class="scope-track">
+            <span class="scope-item"><span class="scope-star">✦</span> 125 Active Learners</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Business Analysis &amp; Strategy</span>
+            <span class="scope-item"><span class="scope-star">✦</span> PNM Partnership Deck</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Live Zoom Class Operations</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Post-Program Impact Report</span>
+            <span class="scope-item"><span class="scope-star">✦</span> 125 Active Learners</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Business Analysis &amp; Strategy</span>
+            <span class="scope-item"><span class="scope-star">✦</span> PNM Partnership Deck</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Live Zoom Class Operations</span>
+            <span class="scope-item"><span class="scope-star">✦</span> Post-Program Impact Report</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE 3-PHASE EXECUTION BLUEPRINT -->
+      <section class="lifecycle-section reveal-up">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">How I Led This Project</p>
+            <h2>3-Phase <span>Execution Blueprint</span></h2>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);">Click on each phase to view my role, from the beginning through to the final report.</p>
+        </div>
+
+        <div class="stepper-wrap">
+          <div class="stepper-beam-bg" aria-hidden="true">
+            <div class="stepper-beam-fill" id="stepperBeamFill"></div>
+          </div>
+          <div class="phase-tabs" id="phaseTabs"></div>
+        </div>
+
+        <div class="phase-stage" id="phaseStage"></div>
+      </section>
+
+      <!-- 3. DECK & 2-PHOTO DOCUMENTATION SHOWCASE -->
+      <section class="showcase-section reveal-up" id="showcase">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Project Deck &amp; Visual Proof</p>
+            <h2>Proposal Deck &amp; <span>Documentation</span></h2>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);">Buka PDF Deck atau klik foto dokumentasi untuk zoom layar penuh</p>
+        </div>
+
+        <!-- Featured Proposal Deck Card -->
+        <div class="deck-feature-card">
+          <div class="deck-feature-left">
+            <span class="deck-badge">✦ OFFICIAL PARTNERSHIP DECK (PDF)</span>
+            <h3>PNM Berdaya Business Analysis &amp; Program Proposal Deck</h3>
+            <p>
+              Structured partnership deck mapping business analysis, English learning curriculum flow, class timeline for 125 active participants, and measurable stakeholder value for PNM.
+            </p>
+            <div class="deck-pills">
+              <span class="deck-pill">Business Analysis</span>
+              <span class="deck-pill">Program Blueprint</span>
+              <span class="deck-pill">1-Month Roadmap</span>
+              <span class="deck-pill">Stakeholder Value</span>
+            </div>
+            <div class="deck-actions">
+              <a href="deck-pnm-youth_11zon.pdf" target="_blank" rel="noopener noreferrer" class="btn-deck-royal">
+                Open Full PDF Deck <span>↗</span>
+              </a>
+              <button type="button" class="btn-glass-light" id="btnTogglePdf">
+                Preview Deck Here ↓
+              </button>
+            </div>
+          </div>
+
+          <div class="deck-preview-tile">
+            <div class="deck-mock-head">
+              <span>✦ Deck Contents</span>
+              <span>PDF</span>
+            </div>
+            <div class="deck-mock-bars">
+              <div class="deck-mock-row">
+                <span>01. Business &amp; Needs Analysis</span>
+                <span>Strategy</span>
+              </div>
+              <div class="deck-mock-row">
+                <span>02. English Learning Roadmap</span>
+                <span>125 Learners</span>
+              </div>
+              <div class="deck-mock-row">
+                <span>03. Zoom Ops &amp; Evaluation Flow</span>
+                <span>End-to-End</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Inline PDF Reader -->
+        <div class="pdf-inline-drawer" id="pdfInlineDrawer">
+          <div class="pdf-inline-frame">
+            <div class="pdf-inline-bar">
+              <span>✦ deck-pnm-youth_11zon.pdf</span>
+              <a href="deck-pnm-youth_11zon.pdf" target="_blank" rel="noopener noreferrer" style="color:#fde68a;">Open in New Tab ↗</a>
+            </div>
+            <iframe id="pdfInlineIframe" title="PNM Berdaya Proposal Deck Preview"></iframe>
+          </div>
+        </div>
+
+        <!-- ONLY 2 Documentation Photos with 3D Hover Tilt + Clean Zoom -->
+        <div class="doc-pair-grid" id="docPairGrid"></div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Khairunnisa Najla. Designed with passion.</p>
+        <p><strong>Ambivers x PNM Berdaya</strong> &bull; Educational Program Management</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- CLEAN FULLSCREEN LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <small id="lbCounter" style="color:#fde68a;font-weight:700;letter-spacing:0.14em;">01 / 02</small>
+        <button class="close-circle" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous photo">&lsaquo;</button>
+        <img id="lbImg" src="" alt="PNM Berdaya Documentation" />
+        <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next photo">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // 0. Opsi 1 Page Curtain Transition
+    (function initPageTransition() {
+      const pt = document.getElementById("pageTransition");
+      const ptLabel = document.getElementById("ptLabel");
+      if (!pt) return;
+      window.addEventListener("load", () => setTimeout(() => pt.classList.add("hide"), 520));
+      setTimeout(() => pt.classList.add("hide"), 900);
+      document.addEventListener("click", e => {
+        const link = e.target.closest('a[href*=".html"]');
+        if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        const href = link.getAttribute("href");
+        if (ptLabel) ptLabel.textContent = "Opening " + (link.textContent.trim().replace(/[←→]/g, "").trim() || "Page") + "...";
+        pt.style.transition = "none"; pt.style.transform = "translateY(100%)";
+        void pt.offsetWidth; pt.style.transition = "";
+        pt.classList.remove("hide"); pt.style.transform = "translateY(0%)";
+        setTimeout(() => { window.location.href = href; }, 440);
+      });
+    })();
+
+    // 1. Auto-Start Upbeat Royal Castle Waltz + Crystal Click Sound
+    (function initSound() {
+      const btn = document.getElementById("soundToggleBtn");
+      let ctx = null, isPlaying = false, userMuted = localStorage.getItem("nisa_barbie_sound") === "off", timer = null, step = 0;
+      const melody = [783.99,987.77,1174.66,1318.51,1174.66,987.77,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1318.51,1567.98,1479.98,1318.51,1174.66,1046.50,1174.66,987.77,880.00,783.99,987.77];
+      const bass = [196,293.66,392,261.63,329.63,392,220,329.63,440,196,293.66,392,293.66,369.99,440,246.94,369.99,493.88,261.63,329.63,392,293.66,220,196];
+      function ensureCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(f, d, t, v) {
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d + 0.03);
+      }
+      function clickSfx() {
+        const c = ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1480, now); o.frequency.exponentialRampToValueAtTime(2200, now + 0.045);
+        g.gain.setValueAtTime(0.055, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.07);
+      }
+      function syncBtn() { btn.classList.toggle("is-on", isPlaying); btn.textContent = isPlaying ? "🔊 ON" : "🔇 OFF"; }
+      function start() {
+        const c = ensureCtx(); if (!c || isPlaying) return;
+        isPlaying = true; userMuted = false; localStorage.setItem("nisa_barbie_sound", "on"); syncBtn();
+        (function loop() {
+          if (!isPlaying) return;
+          const i = step % melody.length;
+          tone(melody[i], 0.36, "triangle", 0.03);
+          if (i % 3 === 0) { tone(melody[i] * 2, 0.24, "sine", 0.011); tone(bass[i], 0.4, "sine", 0.028); }
+          else tone(bass[i], 0.22, "triangle", 0.015);
+          step++; timer = setTimeout(loop, 310);
+        })();
+      }
+      function stop() { isPlaying = false; userMuted = true; clearTimeout(timer); localStorage.setItem("nisa_barbie_sound", "off"); syncBtn(); }
+      btn.addEventListener("click", () => { clickSfx(); isPlaying ? stop() : start(); });
+      document.addEventListener("click", e => { if (e.target.closest("button, a, .doc-photo-card") && !e.target.closest("#soundToggleBtn")) clickSfx(); });
+      if (!userMuted) {
+        start();
+        const unlock = () => {
+          if (!userMuted && ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          else if (!userMuted && !isPlaying) start();
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+      } else { syncBtn(); }
+    })();
+
+    // 2. Scroll Reveal + KPI Count-Up
+    (function initRevealAndCounts() {
+      const els = document.querySelectorAll(".reveal-up");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in-view");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => io.observe(el));
+
+      document.querySelectorAll("[data-count]").forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        const dur = 1000;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = prefix + val + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    })();
+
+    // 3. Interactive 3-Phase Execution Blueprint
+    const PHASES = [
+      {
+        num: "01",
+        tab: "Business Analysis & Deck",
+        title: "Strategic Business Analysis & PNM Proposal Deck",
+        lead: "Before launch, I conducted the <strong>business analysis and program blueprint</strong> translating PNM's partnership goals into a clear, actionable English learning roadmap.",
+        cards: [
+          { title: "Business & Flow Analysis", detail: "Mapped program structure, learning format, stakeholder needs, and execution feasibility." },
+          { title: "Official PNM Deck Creation", detail: "Designed the presentation deck outlining curriculum & collaboration flow." }
+        ],
+        delivTitle: "Pre-Launch Deliverables",
+        items: [
+          "End-to-end business analysis & program workflow design for PNM",
+          "Complete proposal deck detailing objectives, schedule, and delivery model",
+          "Alignment of operational requirements with Ambivers leadership & PNM team"
+        ],
+        pills: ["Business Analysis", "Proposal Deck", "Program Design"]
+      },
+      {
+        num: "02",
+        tab: "Live Class & Zoom Ops",
+        title: "Seamless Live Class & Zoom Operations (125 Learners)",
+        lead: "Once the 1-month English learning program kicked off, I oversaw <strong>day-to-day live class operations</strong> to guarantee every session ran smoothly for all 125 active participants.",
+        cards: [
+          { title: "Zoom Setup & Technical Host", detail: "Prepared Zoom links, room controls, audio/screen-share checks, and session recordings." },
+          { title: "Participant & Tutor Support", detail: "Coordinated schedules, reminders, attendance tracking, and instant on-call assistance." }
+        ],
+        delivTitle: "Execution Checklist",
+        items: [
+          "Pre-session Zoom room setup, host readiness, and technical checks",
+          "Smooth coordination between mentors, committee, and 125 active learners",
+          "Consistent administrative tracking across the full 1-month learning run"
+        ],
+        pills: ["Zoom Operations", "Class Coordination", "125 Participants"]
+      },
+      {
+        num: "03",
+        tab: "Final Program Report",
+        title: "Post-Program Reporting & Evaluation",
+        lead: "After the program wrapped up, I compiled the <strong>comprehensive closing report</strong> — turning attendance data, session outcomes, and feedback into clear stakeholder insights.",
+        cards: [
+          { title: "Data & Attendance Recap", detail: "Consolidated learner participation metrics and completion records accurately." },
+          { title: "Stakeholder Accountability", detail: "Delivered structured final documentation highlighting impact and next-step learnings." }
+        ],
+        delivTitle: "Closing Deliverables",
+        items: [
+          "Structured post-program report summarizing execution & outcomes",
+          "Consolidated attendance, engagement highlights, and visual documentation",
+          "Actionable evaluation notes to elevate future Ambivers × partner programs"
+        ],
+        pills: ["Impact Reporting", "Data Recap", "Evaluation"]
+      }
+    ];
+
+    const phaseTabs = document.getElementById("phaseTabs");
+    const phaseStage = document.getElementById("phaseStage");
+    const beamFill = document.getElementById("stepperBeamFill");
+    let activePhase = 0;
+
+    function renderPhase() {
+      phaseTabs.innerHTML = PHASES.map((p, i) => `
+        <button type="button" class="phase-tab ${i === activePhase ? "active" : ""}" data-phase="${i}">
+          <span class="phase-num">${p.num}</span>
+          <span>
+            <small>Phase ${p.num}</small>
+            <strong>${p.tab}</strong>
+          </span>
+        </button>
+      `).join("");
+
+      if (beamFill) beamFill.style.width = ((activePhase / (PHASES.length - 1)) * 100) + "%";
+
+      const p = PHASES[activePhase];
+      phaseStage.innerHTML = `
+        <div class="phase-stage-inner">
+          <div>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:rgba(225,29,138,0.1);color:var(--pink-500);border:1px solid rgba(225,29,138,0.24);">✦ Phase ${p.num}</span>
+            <h3 style="font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:800;color:var(--plum);margin-top:8px;">${p.title}</h3>
+            <p style="font-size:0.88rem;color:var(--slate);line-height:1.7;margin-top:6px;">${p.lead}</p>
+          </div>
+          <div class="focus-grid">
+            ${p.cards.map(k => `
+              <div class="focus-card">
+                <h4>${k.title}</h4>
+                <p>${k.detail}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="output-strip">
+            <div class="output-strip-head">
+              <strong>✦ ${p.delivTitle}</strong>
+              <div class="deliv-pills">
+                ${p.pills.map(t => `<span class="deliv-pill">${t}</span>`).join("")}
+              </div>
+            </div>
+            <ul class="output-points">
+              ${p.items.map(it => `<li><span>✦</span><span>${it}</span></li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    phaseTabs.addEventListener("click", e => {
+      const b = e.target.closest("[data-phase]");
+      if (!b) return;
+      activePhase = parseInt(b.dataset.phase, 10);
+      renderPhase();
+    });
+    phaseStage.addEventListener("pointermove", e => {
+      const r = phaseStage.getBoundingClientRect();
+      phaseStage.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      phaseStage.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+    renderPhase();
+
+    // 4. Inline PDF Preview Drawer Toggle
+    (function initPdfDrawer() {
+      const btn = document.getElementById("btnTogglePdf");
+      const drawer = document.getElementById("pdfInlineDrawer");
+      const iframe = document.getElementById("pdfInlineIframe");
+      let loaded = false;
+      btn.addEventListener("click", () => {
+        const isOpen = drawer.classList.toggle("open");
+        if (isOpen && !loaded) {
+          iframe.src = "deck-pnm-youth_11zon.pdf";
+          loaded = true;
+        }
+        btn.textContent = isOpen ? "Hide Deck Preview ↑" : "Preview Deck Here ↓";
+      });
+    })();
+
+    // 5. ONLY 2 Documentation Photos (3D Tilt on Hover + Clean Lightbox with Prev/Next)
+    const PNM_PHOTOS = [
+      "foto-pnm-1.png",
+      "foto-pnm-2.jpeg"
+    ];
+
+    function makeDocFallback(src, idx) {
+      const bg = idx === 0 ? "#fce7f3" : "#e0f2fe";
+      const fg = idx === 0 ? "#e11d8a" : "#7c3aed";
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="440"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="Poppins,sans-serif" font-size="24" font-weight="800">PNM Berdaya #0${idx + 1}</text><text x="50%" y="59%" dominant-baseline="middle" text-anchor="middle" fill="#6d5a8e" font-family="Poppins,sans-serif" font-size="14" font-weight="600">${src}</text></svg>`
+      );
+    }
+
+    const pairGrid = document.getElementById("docPairGrid");
+    const resolvedSrcs = [...PNM_PHOTOS];
+
+    pairGrid.innerHTML = PNM_PHOTOS.map((src, i) => `
+      <div class="doc-photo-card" data-idx="${i}" role="button" tabindex="0" aria-label="Zoom PNM Berdaya documentation ${i + 1}">
+        <img src="${src}" alt="Ambivers x PNM Berdaya Documentation ${i + 1}" loading="lazy" />
+        <span class="doc-num-tag">0${i + 1} / 02</span>
+        <span class="doc-zoom-pill">🔍 Zoom</span>
+      </div>
+    `).join("");
+
+    pairGrid.querySelectorAll(".doc-photo-card").forEach((card, i) => {
+      const img = card.querySelector("img");
+      img.addEventListener("error", () => {
+        const fb = makeDocFallback(PNM_PHOTOS[i], i);
+        resolvedSrcs[i] = fb;
+        img.src = fb;
+      }, { once: true });
+
+      // Subtle 3D tilt on desktop hover
+      card.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse") return;
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${(nx * 8).toFixed(2)}deg) rotateX(${(-ny * 7).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateY(0deg) rotateX(0deg) translateY(0)";
+      });
+
+      card.addEventListener("click", () => openLightboxAt(i));
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightboxAt(i); }
+      });
+    });
+
+    let currentLbIdx = 0;
+    function openLightboxAt(idx) {
+      const n = PNM_PHOTOS.length;
+      currentLbIdx = ((idx % n) + n) % n;
+      document.getElementById("lbCounter").textContent = `0${currentLbIdx + 1} / 0${n}`;
+      document.getElementById("lbImg").src = resolvedSrcs[currentLbIdx];
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    document.getElementById("lbPrev").addEventListener("click", () => openLightboxAt(currentLbIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightboxAt(currentLbIdx + 1));
+    document.addEventListener("keydown", e => {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") openLightboxAt(currentLbIdx - 1);
+      else if (e.key === "ArrowRight") openLightboxAt(currentLbIdx + 1);
+    });
+
+    // 6. Scroll Progress + Back to Top
+    const topBtn = document.getElementById("backToTop");
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
+      topBtn.classList.toggle("visible", h.scrollTop > 260);
+    }, { passive: true });
+
+    // 7. EXACT Dashboard Twinkling Diamond Canvas
+    (function initDiamondCanvas() {
+      const canvas = document.getElementById("diamond-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+      const mouse = { x: null, y: null, radius: 155 };
+      const COLORS = ["#e11d8a", "#9333ea", "#38bdf8", "#f59e0b"];
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      function create() { const count = Math.min(58, Math.max(26, Math.floor((w*h)/23000))); stars = Array.from({length: count}, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, r: Math.random()*2.6+1.8, phase: Math.random()*Math.PI*2, sparkle: Math.random()>0.55, color: COLORS[Math.floor(Math.random()*COLORS.length)] })); }
+      function drawFourPointStar(x, y, size, color, alpha) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.beginPath(); for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.moveTo(0,-size*1.9); ctx.quadraticCurveTo(size*0.28,-size*0.28,size*1.9,0); } ctx.fill(); ctx.restore(); }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<stars.length;i++) {
+          const p = stars[i]; p.x += p.vx; p.y += p.vy; p.phase += 0.035;
+          if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+          const tw = 0.28 + 0.38*(0.5+0.5*Math.sin(p.phase));
+          if(p.sparkle) drawFourPointStar(p.x, p.y, p.r, p.color, tw);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.globalAlpha = tw; ctx.fill(); }
+          for (let j=i+1;j<stars.length;j++) {
+            const q = stars[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+            if(d<135){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="#c084fc"; ctx.globalAlpha=(1-d/135)*0.22; ctx.lineWidth=1; ctx.stroke(); }
+          }
+          if(mouse.x!==null&&mouse.y!==null){ const d=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(d<mouse.radius){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.strokeStyle="#e11d8a"; ctx.globalAlpha=(1-d/mouse.radius)*0.55; ctx.lineWidth=1.2; ctx.stroke(); } }
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
+      addEventListener("resize", () => { resize(); create(); });
+      resize(); create(); draw();
+    })();
+  </script>
+</body>
+</html>

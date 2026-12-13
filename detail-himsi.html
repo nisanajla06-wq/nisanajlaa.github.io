@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Head of Adkesma Division - HIMSI UIN Jakarta</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='48%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='38' font-weight='800' fill='%231e3a8a'%3EN%3C/text%3E%3Ctext x='50' y='19' text-anchor='middle' font-size='13' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-400: #f472b6;
+      --pink-500: #e11d8a;
+      --purple-500: #7c3aed;
+      --sky-400: #38bdf8;
+      --gold: #f59e0b;
+      --plum: #2e1065;
+      --slate: #4b3b6b;
+      --muted: #6d5a8e;
+      --white: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --castle-dark: radial-gradient(360px 220px at 14% 18%, rgba(56, 189, 248, 0.30), transparent 65%), radial-gradient(380px 240px at 88% 82%, rgba(244, 63, 151, 0.36), transparent 65%), linear-gradient(135deg, #1e1b4b 0%, #581c87 52%, #9d174d 100%);
+      --shadow-jewel: 0 14px 36px -14px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(225, 29, 138, 0.12);
+      --shadow-hover: 0 22px 46px -16px rgba(225, 29, 138, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    /* EXACT Dashboard Background */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--plum);
+      background:
+        radial-gradient(880px 520px at 8% -4%, rgba(56, 189, 248, 0.28), transparent 56%),
+        radial-gradient(860px 520px at 92% 10%, rgba(225, 29, 138, 0.25), transparent 56%),
+        radial-gradient(760px 500px at 50% 62%, rgba(124, 58, 237, 0.2), transparent 64%),
+        linear-gradient(180deg, #eff8ff 0%, #fdf2f8 46%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #e11d8a, #fbbf24);
+      z-index: 1100; transition: width 0.08s linear;
+    }
+
+    #diamond-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .castle-backdrop {
+      position: fixed; top: 48px; right: -12px; width: min(540px, 88vw); height: 420px;
+      pointer-events: none; z-index: 0; opacity: 0.56;
+      filter: drop-shadow(0 0 32px rgba(225, 29, 138, 0.28));
+    }
+    @keyframes twinkleStar { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    .spire-star { transform-origin: center; transform-box: fill-box; animation: twinkleStar 2.4s ease-in-out infinite; }
+
+    .container { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Fixed Floating Mobile-Safe Navbar */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 999; padding: 0 16px; pointer-events: none; }
+    .detail-nav {
+      pointer-events: auto; max-width: 1160px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24); box-shadow: var(--shadow-jewel);
+      border-radius: 999px; padding: 9px 14px 9px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; }
+    .breadcrumb a { flex-shrink: 0; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--pink-500); }
+    .breadcrumb .divider { color: var(--pink-400); flex-shrink: 0; }
+    .breadcrumb .current { color: var(--pink-500); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      transition: all 0.22s ease; cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-pill-soft { background: linear-gradient(135deg, rgba(225, 29, 138, 0.12), rgba(124, 58, 237, 0.12)); color: var(--pink-500); }
+    .btn-pill-outline { background: rgba(255, 255, 255, 0.92); color: var(--plum); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-pill-outline:hover { border-color: var(--pink-500); color: var(--pink-500); }
+    .btn-pill-castle { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55); }
+    .btn-pill-castle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sound-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(239, 248, 255, 0.95), rgba(253, 242, 248, 0.95));
+      color: var(--plum); cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .sound-toggle-btn.is-on {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(124, 58, 237, 0.14));
+      color: var(--pink-500); box-shadow: 0 0 12px rgba(225, 29, 138, 0.24);
+    }
+
+    main { padding: 94px 0 64px; display: flex; flex-direction: column; gap: 48px; }
+
+    /* 1. SPLIT-BENTO HERO */
+    .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: stretch; }
+    .hero-main {
+      position: relative; border-radius: var(--radius-lg); padding: 34px 36px;
+      background:
+        radial-gradient(340px 200px at 95% 8%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(340px 220px at 8% 95%, rgba(225, 29, 138, 0.14), transparent 65%),
+        rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px); border: 1.5px solid rgba(225, 29, 138, 0.28); box-shadow: var(--shadow-jewel);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px; overflow: hidden;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55);
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #fde68a; animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.45; } }
+    .badge-date { padding: 6px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(124, 58, 237, 0.22); color: var(--plum); }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink-500); margin-bottom: 6px; }
+    .hero-title { font-size: clamp(1.9rem, 3.2vw, 2.65rem); font-weight: 800; line-height: 1.15; color: var(--plum); }
+    .hero-title span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-company { font-size: 1rem; font-weight: 700; color: var(--purple-500); margin-top: 6px; display: flex; align-items: center; gap: 10px; }
+    .hero-logo-mini { width: 34px; height: 34px; border-radius: 10px; background: #fff; padding: 3px; border: 1px solid rgba(225, 29, 138, 0.25); object-fit: contain; }
+    .hero-desc { font-size: 0.92rem; color: var(--slate); max-width: 560px; margin-top: 12px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary-castle {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 0.84rem; font-weight: 700; border: none; cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(225, 29, 138, 0.52); transition: all 0.24s ease;
+    }
+    .btn-primary-castle:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn-deck-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(225, 29, 138, 0.24);
+      color: var(--pink-500); font-size: 0.78rem; font-weight: 600; transition: all 0.22s ease; cursor: pointer;
+    }
+    .btn-deck-chip:hover { border-color: var(--pink-500); background: var(--pink-50); transform: translateY(-2px); }
+
+    /* Hero Right: Division Snapshot */
+    .hero-impact {
+      position: relative; border-radius: var(--radius-lg); padding: 28px;
+      background: var(--castle-dark); color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.22); box-shadow: 0 22px 46px -18px rgba(88, 28, 135, 0.55);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px; overflow: hidden;
+    }
+    .impact-head { display: flex; justify-content: space-between; align-items: center; }
+    .impact-head small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: #fde68a; font-weight: 700; }
+    .impact-head h2 { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+    .impact-chip { font-size: 0.72rem; font-weight: 700; padding: 5px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); color: #bae6fd; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md); padding: 14px 16px; transition: all 0.26s cubic-bezier(.22,1,.36,1);
+    }
+    .kpi-box:hover { border-color: rgba(253, 230, 138, 0.75); transform: translateY(-4px) scale(1.03); background: rgba(255, 255, 255, 0.14); }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; color: #f9a8d4; line-height: 1.1; }
+    .kpi-val.sky { color: #7dd3fc; }
+    .kpi-label { font-size: 0.72rem; color: rgba(255, 255, 255, 0.84); margin-top: 4px; font-weight: 500; }
+    .scope-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .scope-top { display: flex; justify-content: space-between; font-size: 0.74rem; color: rgba(255,255,255,0.85); }
+    .scope-top strong { color: #fde68a; }
+    .scope-bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; display: flex; }
+    .scope-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.71rem; color: rgba(255,255,255,0.86); }
+    .scope-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Section Head */
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .section-title { font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 800; color: var(--plum); line-height: 1.2; }
+    .section-sub { font-size: 0.88rem; color: var(--slate); margin-top: 4px; }
+
+    /* 2. INTERACTIVE 3-PILLAR LEADERSHIP HUB */
+    .pillar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .pillar-tab {
+      position: relative; overflow: hidden;
+      font-family: inherit; text-align: left; padding: 18px 20px; border-radius: 20px;
+      border: 1.5px solid rgba(124, 58, 237, 0.22); background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px); cursor: pointer; color: var(--plum);
+      display: flex; align-items: center; gap: 14px; transition: all 0.28s cubic-bezier(.22,1,.36,1);
+    }
+    .pillar-tab::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 70%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.6), rgba(244, 114, 182, 0.22), transparent);
+      transition: left 0.55s ease; pointer-events: none;
+    }
+    .pillar-tab:hover::after { left: 130%; }
+    .pillar-tab:hover { transform: translateY(-4px); border-color: var(--pink-500); box-shadow: 0 14px 28px -12px rgba(225, 29, 138, 0.34); }
+    .pillar-tab.active {
+      background: var(--castle-dark); color: #fff; border-color: rgba(244, 114, 182, 0.65);
+      box-shadow: 0 16px 34px -12px rgba(88, 28, 135, 0.5);
+    }
+    .pillar-icon { width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; font-size: 1.2rem; background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(56, 189, 248, 0.18)); transition: transform 0.26s ease; }
+    .pillar-tab:hover .pillar-icon { transform: scale(1.1) rotate(-6deg); }
+    .pillar-tab.active .pillar-icon { background: rgba(255, 255, 255, 0.16); }
+    .pillar-meta small { font-size: 0.7rem; font-weight: 700; color: var(--pink-500); text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+    .pillar-tab.active .pillar-meta small { color: #fde68a; }
+    .pillar-meta strong { font-size: 0.96rem; font-weight: 800; }
+
+    .pillar-stage {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-lg); padding: 28px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(225, 29, 138, 0.28); box-shadow: var(--shadow-jewel);
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+    }
+    .pillar-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), rgba(225, 29, 138, 0.11) 45%, transparent 72%);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .pillar-stage:hover::before { opacity: 1; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-in { animation: fadeSlide 0.3s ease; }
+    .pillar-img-box {
+      position: relative; z-index: 2; border-radius: 18px; overflow: hidden; height: 260px;
+      border: 2px solid rgba(225, 29, 138, 0.25); cursor: zoom-in;
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+    }
+    .pillar-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .pillar-img-box:hover img { transform: scale(1.05); }
+    .zoom-badge { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: rgba(46, 16, 101, 0.82); color: #fff; }
+
+    .sparkle-list { list-style: none; display: grid; gap: 10px; position: relative; z-index: 2; }
+    .sparkle-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--slate); }
+    .sparkle-dot {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      display: grid; place-items: center; font-size: 0.7rem; font-weight: 800;
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(56, 189, 248, 0.18)); color: var(--pink-500);
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; position: relative; z-index: 2; }
+    .tag {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.1), rgba(56, 189, 248, 0.14));
+      color: var(--plum); border: 1px solid rgba(225, 29, 138, 0.22);
+      transition: all 0.22s ease; cursor: default;
+    }
+    .tag:hover { transform: translateY(-3px) scale(1.06); background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; border-color: transparent; }
+
+    /* 3. LEADERSHIP COMPETENCIES MATRIX */
+    .matrix-panel {
+      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(225, 29, 138, 0.26); border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-jewel);
+      display: grid; grid-template-columns: 4fr 8fr; gap: 24px; align-items: center;
+    }
+    .matrix-bars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .bar-card {
+      background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(124, 58, 237, 0.18);
+      border-radius: 16px; padding: 15px; transition: all 0.26s ease;
+    }
+    .bar-card:hover { transform: translateY(-4px); border-color: var(--pink-500); box-shadow: 0 12px 24px -10px rgba(225, 29, 138, 0.28); }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+    .bar-head span:last-child { color: var(--pink-500); }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(124, 58, 237, 0.12); overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; width: 0; transition: width 1s cubic-bezier(.22,1,.36,1); }
+    .bar-fill.pink { background: linear-gradient(90deg, var(--pink-500), #f472b6, var(--gold)); }
+    .bar-fill.jewel { background: linear-gradient(90deg, var(--sky-400), var(--purple-500), var(--pink-500)); }
+
+    /* 4. DOCUMENTATION GALLERY (3 CARDS) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gallery-card {
+      background: rgba(255, 255, 255, 0.9); border: 1.5px solid rgba(225, 29, 138, 0.24);
+      border-radius: var(--radius-lg); overflow: hidden; cursor: zoom-in;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-jewel);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .gallery-card:hover { transform: translateY(-6px); border-color: var(--pink-500); box-shadow: var(--shadow-hover); }
+    .gallery-thumb { position: relative; height: 220px; background: linear-gradient(135deg, #e0f2fe, #fce7f3); overflow: hidden; }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .gallery-card:hover .gallery-thumb img { transform: scale(1.06); }
+    .gallery-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 8px; }
+    .card-kicker { font-size: 0.72rem; font-weight: 700; color: var(--pink-500); text-transform: uppercase; letter-spacing: 0.08em; }
+    .gallery-body h3 { font-size: 1.02rem; font-weight: 800; color: var(--plum); }
+    .gallery-body p { font-size: 0.83rem; color: var(--slate); }
+    .card-link { font-size: 0.78rem; font-weight: 700; color: var(--pink-500); }
+
+    /* Lightbox */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 1600; background: rgba(20, 14, 48, 0.9); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .lightbox-backdrop.open { opacity: 1; pointer-events: auto; }
+    .lightbox-box { width: 100%; max-width: 840px; background: #fff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
+    .lightbox-top { background: var(--castle-dark); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .close-circle { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14); color: #fff; font-size: 1.2rem; cursor: pointer; }
+    .lightbox-img-wrap { background: #140e30; display: flex; align-items: center; justify-content: center; max-height: 64vh; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 64vh; object-fit: contain; display: block; }
+    .lightbox-foot { padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    #backToTop {
+      position: fixed; right: 18px; bottom: 20px; z-index: 950;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(225, 29, 138, 0.38);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    footer { border-top: 1px solid rgba(225, 29, 138, 0.22); padding: 24px 0 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    footer strong { color: var(--pink-500); }
+
+    /* OPSI 1 Barbie Curtain */
+    #pageTransition {
+      position: fixed; inset: 0; z-index: 2000; background: var(--castle-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      transition: transform 0.65s cubic-bezier(.77,0,.18,1);
+    }
+    #pageTransition.hide { transform: translateY(-100%); pointer-events: none; }
+    .pt-bar-track { width: 150px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 4px; }
+    .pt-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fde68a, #38bdf8); background-size: 200% 100%; animation: ptShimmer 1.3s linear infinite; }
+    @keyframes ptShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    @media (max-width: 960px) {
+      .hero-grid, .pillar-tabs, .pillar-stage, .matrix-panel, .gallery-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-wrap { padding: 0 10px; top: 8px; }
+      .detail-nav { padding: 8px 10px 8px 13px; gap: 6px; }
+      .breadcrumb { font-size: 0.75rem; }
+      .btn-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .sound-toggle-btn { padding: 6px 8px; font-size: 0.72rem; }
+      .hero-main, .hero-impact, .pillar-stage, .matrix-panel { padding: 20px; }
+      .matrix-bars { grid-template-columns: 1fr; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- OPSI 1 BARBIE CURTAIN -->
+  <div id="pageTransition">
+    <span style="font-size:1.95rem; font-weight:800; color:#fff;">Nisa<span style="color:#f472b6;">.</span></span>
+    <span id="ptLabel" style="font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#fde68a;">HIMSI UIN Jakarta</span>
+    <div class="pt-bar-track"><div class="pt-bar-fill"></div></div>
+  </div>
+
+  <!-- EXACT DASHBOARD BACKGROUND -->
+  <canvas id="diamond-canvas"></canvas>
+  <svg class="castle-backdrop" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="castleBody" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.94"/>
+        <stop offset="45%" stop-color="#fbcfe8" stop-opacity="0.88"/>
+        <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.64"/>
+        <stop offset="100%" stop-color="#fdf2f8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e11d8a" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.72"/>
+      </linearGradient>
+      <radialGradient id="castleAura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+        <stop offset="52%" stop-color="#f472b6" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="315" cy="195" r="195" fill="url(#castleAura)"/>
+    <ellipse cx="185" cy="378" rx="95" ry="26" fill="#ffffff" fill-opacity="0.72"/>
+    <ellipse cx="320" cy="388" rx="135" ry="30" fill="#ffffff" fill-opacity="0.82"/>
+    <ellipse cx="445" cy="375" rx="85" ry="24" fill="#ffffff" fill-opacity="0.72"/>
+    <polygon points="155,148 142,202 168,202" fill="url(#castleRoof)"/>
+    <rect x="145" y="202" width="20" height="170" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <polygon points="222,94 202,166 242,166" fill="url(#castleRoof)"/>
+    <rect x="206" y="166" width="32" height="210" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M217 205 C217 195, 227 195, 227 205 L227 224 L217 224 Z" fill="#ffffff" fill-opacity="0.85"/>
+    <line x1="312" y1="18" x2="312" y2="42" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="312,34 282,132 342,132" fill="url(#castleRoof)"/>
+    <rect x="286" y="132" width="52" height="250" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.88"/>
+    <path d="M303 176 C303 162, 321 162, 321 176 L321 206 L303 206 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M298 242 C298 224, 326 224, 326 242 L326 286 L298 286 Z" fill="#f472b6" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.75"/>
+    <path d="M296 318 C296 298, 328 298, 328 318 L328 372 L296 372 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#ffffff" stroke-opacity="0.7"/>
+    <rect x="238" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <rect x="338" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <polygon points="402,98 382,168 422,168" fill="url(#castleRoof)"/>
+    <rect x="386" y="168" width="32" height="208" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <polygon points="468,154 454,206 482,206" fill="url(#castleRoof)"/>
+    <rect x="457" y="206" width="22" height="166" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <text x="305" y="24" fill="#fbbf24" font-size="16" class="spire-star">✦</text>
+    <text x="216" y="88" fill="#e11d8a" font-size="14" class="spire-star" style="animation-delay:-0.9s;">✦</text>
+    <text x="396" y="92" fill="#38bdf8" font-size="15" class="spire-star" style="animation-delay:-1.6s;">✦</text>
+    <text x="148" y="140" fill="#a855f7" font-size="12" class="spire-star" style="animation-delay:-0.4s;">✦</text>
+    <text x="462" y="146" fill="#fbbf24" font-size="13" class="spire-star" style="animation-delay:-2.1s;">✦</text>
+  </svg>
+
+  <!-- FIXED FLOATING TOP NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="detail-nav">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="divider">/</span>
+        <a href="detail-organization.html" class="hide-sm">Organization</a>
+        <span class="divider hide-sm">/</span>
+        <span class="current">HIMSI UIN Jakarta</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle-btn is-on" id="soundToggleBtn" aria-label="Toggle Castle Music">🔊 ON</button>
+        <a href="detail-organization.html" class="btn-pill btn-pill-outline">&larr; Back</a>
+        <a href="index.html#contact" class="btn-pill btn-pill-castle">Contact<span class="hide-sm"> Me</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <main>
+      <!-- 1. SPLIT-BENTO HERO -->
+      <section class="hero-grid">
+        <div class="hero-main">
+          <div>
+            <div class="hero-badges">
+              <span class="badge-live"><span class="pulse-dot"></span> ACTIVE TENURE</span>
+              <span class="badge-date">📅 Aug 2026 &ndash; Present</span>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <p class="eyebrow">Student Advocacy &amp; Welfare (ADKESMA)</p>
+              <h1 class="hero-title">Head of <span>Adkesma</span> Division</h1>
+              <p class="hero-company">
+                <img src="logo-himsi.png" alt="HIMSI UIN Jakarta" class="hero-logo-mini" onerror="this.style.display='none'" />
+                Himpunan Mahasiswa Sistem Informasi (HIMSI) UIN Jakarta
+              </p>
+              <p class="hero-desc">
+                Leading a dedicated team of <strong>5 staff members</strong> to design and execute student welfare work programs (<em>proker</em>) while bridging student aspirations constructively with the study program's administration.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#leadership" class="btn-primary-castle">Explore Leadership Hub &darr;</a>
+            <a href="https://instagram.com/himsi.uinjkt" target="_blank" rel="noopener noreferrer" class="btn-deck-chip">📸 Visit @himsi.uinjkt</a>
+            <a href="#gallery" class="btn-deck-chip">🖼️ Documentation</a>
+          </div>
+        </div>
+
+        <aside class="hero-impact">
+          <div class="impact-head">
+            <div>
+              <small>Division Snapshot</small>
+              <h2>Adkesma Impact</h2>
+            </div>
+            <span class="impact-chip">✦ HIMSI UIN</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val">05</div>
+              <p class="kpi-label">Staff Members Led</p>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">05</div>
+              <p class="kpi-label">Programs Initiated</p>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val sky">100%</div>
+              <p class="kpi-label">Leadership Focus</p>
+            </div>
+            <a href="https://instagram.com/himsi.uinjkt" target="_blank" rel="noopener noreferrer" class="kpi-box" style="display:block;">
+              <div class="kpi-val" style="font-size:1.35rem;">📱 IG</div>
+              <p class="kpi-label" style="color:#fde68a;font-weight:700;">@himsi.uinjkt &rarr;</p>
+            </a>
+          </div>
+
+          <div class="scope-wrap">
+            <div class="scope-top">
+              <span>Leadership Focus</span>
+              <strong>Adaptive &amp; Collaborative</strong>
+            </div>
+            <div class="scope-bar">
+              <div style="width: 38%; background: #e11d8a;"></div>
+              <div style="width: 34%; background: #a855f7;"></div>
+              <div style="width: 28%; background: #38bdf8;"></div>
+            </div>
+            <div class="scope-legend">
+              <span><i class="dot" style="background:#e11d8a"></i> Team Leadership</span>
+              <span><i class="dot" style="background:#a855f7"></i> Proker Execution</span>
+              <span><i class="dot" style="background:#38bdf8"></i> Student Advocacy</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 2. INTERACTIVE 3-PILLAR LEADERSHIP HUB -->
+      <section id="leadership">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Role Overview</p>
+            <h2 class="section-title">Leadership &amp; Program Execution</h2>
+            <p class="section-sub">Click each leadership pillar to explore how I guide my team and execute Adkesma initiatives.</p>
+          </div>
+        </div>
+
+        <div class="pillar-tabs">
+          <button type="button" class="pillar-tab active" onclick="selectPillar(0)">
+            <div class="pillar-icon">👑</div>
+            <div class="pillar-meta">
+              <small>05 Staff Members</small>
+              <strong>Team Leadership &amp; Delegation</strong>
+            </div>
+          </button>
+          <button type="button" class="pillar-tab" onclick="selectPillar(1)">
+            <div class="pillar-icon">📋</div>
+            <div class="pillar-meta">
+              <small>05 Work Programs</small>
+              <strong>Proker Planning &amp; Execution</strong>
+            </div>
+          </button>
+          <button type="button" class="pillar-tab" onclick="selectPillar(2)">
+            <div class="pillar-icon">🤝</div>
+            <div class="pillar-meta">
+              <small>Student Welfare</small>
+              <strong>Advocacy &amp; Mediation</strong>
+            </div>
+          </button>
+        </div>
+
+        <div id="pillarStage" class="pillar-stage anim-in"></div>
+      </section>
+
+      <!-- 3. LEADERSHIP COMPETENCY MATRIX -->
+      <section class="matrix-panel" id="competencies">
+        <div>
+          <p class="eyebrow">Growth &amp; Value</p>
+          <h2 class="section-title">Leadership Skills Sharpened</h2>
+          <p class="section-sub" style="margin-top:10px;">
+            Leading Adkesma trains adaptive leadership, structured delegation, and empathetic problem-solving in real organizational dynamics.
+          </p>
+          <a href="https://instagram.com/himsi.uinjkt" target="_blank" rel="noopener noreferrer" class="btn-primary-castle" style="margin-top:18px;">
+            📸 Visit HIMSI Instagram &rarr;
+          </a>
+        </div>
+        <div class="matrix-bars">
+          <div class="bar-card">
+            <div class="bar-head"><span>Team Supervision &amp; Delegation</span><span>96%</span></div>
+            <div class="bar-track"><div class="bar-fill pink" data-width="96%"></div></div>
+            <p style="font-size:0.74rem;color:var(--muted);">Guiding 5 Adkesma staff members</p>
+          </div>
+          <div class="bar-card">
+            <div class="bar-head"><span>Strategic Proker Planning</span><span>95%</span></div>
+            <div class="bar-track"><div class="bar-fill jewel" data-width="95%"></div></div>
+            <p style="font-size:0.74rem;color:var(--muted);">End-to-end timeline &amp; KPI alignment</p>
+          </div>
+          <div class="bar-card">
+            <div class="bar-head"><span>Student Advocacy &amp; Mediation</span><span>94%</span></div>
+            <div class="bar-track"><div class="bar-fill pink" data-width="94%"></div></div>
+            <p style="font-size:0.74rem;color:var(--muted);">Bridging students &amp; study program</p>
+          </div>
+          <div class="bar-card">
+            <div class="bar-head"><span>Adaptive Problem-Solving</span><span>95%</span></div>
+            <div class="bar-track"><div class="bar-fill jewel" data-width="95%"></div></div>
+            <p style="font-size:0.74rem;color:var(--muted);">Navigating real organizational challenges</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DOCUMENTATION GALLERY (3 CARDS) -->
+      <section id="gallery">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Visual Evidence</p>
+            <h2 class="section-title">Documentation Gallery</h2>
+            <p class="section-sub">Team coordination, program planning, and leadership activities. Click any photo to zoom fullscreen.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card" onclick="openLightbox(0)">
+            <div class="gallery-thumb">
+              <img src="foto-adkes-head.jpeg" alt="Team Coordination" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-body">
+              <div>
+                <span class="card-kicker">COORDINATION</span>
+                <h3>Team Coordination</h3>
+                <p>Aligning the work program strategies with the 5 Adkesma staff members.</p>
+              </div>
+              <span class="card-link">View Full Photo &rarr;</span>
+            </div>
+          </article>
+
+          <article class="gallery-card" onclick="openLightbox(1)">
+            <div class="gallery-thumb">
+              <img src="foto-adkes.jpeg" alt="Program Planning" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-body">
+              <div>
+                <span class="card-kicker">STRATEGY</span>
+                <h3>Program Planning</h3>
+                <p>Drafting and finalizing the execution timeline for student welfare initiatives.</p>
+              </div>
+              <span class="card-link">View Full Photo &rarr;</span>
+            </div>
+          </article>
+
+          <article class="gallery-card" onclick="openLightbox(2)">
+            <div class="gallery-thumb">
+              <img src="foto adkes 3.jpeg" alt="Leadership & Mentorship" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-body">
+              <div>
+                <span class="card-kicker">LEADERSHIP</span>
+                <h3>Leadership &amp; Mentorship</h3>
+                <p>Directing the team and practicing adaptive leadership in organizational challenges.</p>
+              </div>
+              <span class="card-link">View Full Photo &rarr;</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Khairunnisa Najla. Designed with passion.</p>
+        <p><strong>HIMSI UIN Jakarta</strong> &bull; Head of Adkesma Division</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <div>
+          <small id="lbTag" style="color:#fde68a;font-weight:700;letter-spacing:0.12em;">DOCUMENTATION</small>
+          <h4 id="lbTitle" style="font-size:1rem;font-weight:700;">Title</h4>
+        </div>
+        <button class="close-circle" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="Preview" />
+      </div>
+      <div class="lightbox-foot">
+        <p id="lbDesc" style="font-size:0.84rem;color:var(--slate);flex:1;min-width:180px;"></p>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-pill btn-pill-outline" onclick="stepLightbox(-1)">&larr; Prev</button>
+          <span id="lbCounter" style="font-size:0.78rem;font-weight:700;color:var(--muted);">1 / 3</span>
+          <button class="btn-pill btn-pill-castle" onclick="stepLightbox(1)">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // 0. Opsi 1 Page Curtain Transition
+    (function initPageTransition() {
+      const pt = document.getElementById("pageTransition");
+      const ptLabel = document.getElementById("ptLabel");
+      if (!pt) return;
+      window.addEventListener("load", () => setTimeout(() => pt.classList.add("hide"), 520));
+      setTimeout(() => pt.classList.add("hide"), 900);
+      document.addEventListener("click", e => {
+        const link = e.target.closest('a[href*=".html"]');
+        if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        const href = link.getAttribute("href");
+        if (ptLabel) ptLabel.textContent = "Opening " + (link.textContent.trim().replace(/[←→]/g, "").trim() || "Page") + "...";
+        pt.style.transition = "none"; pt.style.transform = "translateY(100%)";
+        void pt.offsetWidth; pt.style.transition = "";
+        pt.classList.remove("hide"); pt.style.transform = "translateY(0%)";
+        setTimeout(() => { window.location.href = href; }, 440);
+      });
+    })();
+
+    // 1. Auto-Start Upbeat Royal Castle Waltz + Crystal Click Sound
+    (function initSound() {
+      const btn = document.getElementById("soundToggleBtn");
+      let ctx = null, isPlaying = false, userMuted = localStorage.getItem("nisa_barbie_sound") === "off", timer = null, step = 0;
+      const melody = [783.99,987.77,1174.66,1318.51,1174.66,987.77,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1318.51,1567.98,1479.98,1318.51,1174.66,1046.50,1174.66,987.77,880.00,783.99,987.77];
+      const bass = [196,293.66,392,261.63,329.63,392,220,329.63,440,196,293.66,392,293.66,369.99,440,246.94,369.99,493.88,261.63,329.63,392,293.66,220,196];
+      function ensureCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(f, d, t, v) {
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d + 0.03);
+      }
+      function clickSfx() {
+        const c = ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1480, now); o.frequency.exponentialRampToValueAtTime(2200, now + 0.045);
+        g.gain.setValueAtTime(0.055, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.07);
+      }
+      function syncBtn() { btn.classList.toggle("is-on", isPlaying); btn.textContent = isPlaying ? "🔊 ON" : "🔇 OFF"; }
+      function start() {
+        const c = ensureCtx(); if (!c || isPlaying) return;
+        isPlaying = true; userMuted = false; localStorage.setItem("nisa_barbie_sound", "on"); syncBtn();
+        (function loop() {
+          if (!isPlaying) return;
+          const i = step % melody.length;
+          tone(melody[i], 0.36, "triangle", 0.03);
+          if (i % 3 === 0) { tone(melody[i] * 2, 0.24, "sine", 0.011); tone(bass[i], 0.4, "sine", 0.028); }
+          else tone(bass[i], 0.22, "triangle", 0.015);
+          step++; timer = setTimeout(loop, 310);
+        })();
+      }
+      function stop() { isPlaying = false; userMuted = true; clearTimeout(timer); localStorage.setItem("nisa_barbie_sound", "off"); syncBtn(); }
+      btn.addEventListener("click", () => { clickSfx(); isPlaying ? stop() : start(); });
+      document.addEventListener("click", e => { if (e.target.closest("button, a, .gallery-card, .pillar-img-box") && !e.target.closest("#soundToggleBtn")) clickSfx(); });
+      if (!userMuted) {
+        start();
+        const unlock = () => {
+          if (!userMuted && ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          else if (!userMuted && !isPlaying) start();
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+      } else { syncBtn(); }
+    })();
+
+    // 2. Interactive 3-Pillar Leadership Hub
+    const PILLARS = [
+      {
+        badge: "PILLAR 01 • LEADERSHIP DEVELOPMENT",
+        title: "Guiding & Empowering 5 Staff Members",
+        desc: "As Head of the Student Welfare Division (Adkesma), my core focus is leadership development and structured team management — mentoring 5 staff members and delegating responsibilities with clarity.",
+        bullets: [
+          "Conduct regular alignment briefings to monitor daily progress and remove blockers.",
+          "Delegate program ownership clearly while providing supportive mentorship.",
+          "Foster an adaptive, collaborative team culture ready for organizational challenges."
+        ],
+        tags: ["Team Leadership", "Delegation", "Mentorship", "5 Staff Members"],
+        img: "foto-adkes-head.jpeg",
+        lbIdx: 0
+      },
+      {
+        badge: "PILLAR 02 • PROKER EXECUTION",
+        title: "Strategic Work Program Planning & Delivery",
+        desc: "Ensuring all planned student welfare work programs (proker) are executed smoothly from initial blueprint to final evaluation, staying aligned with HIMSI's strategic mission.",
+        bullets: [
+          "Drafted structured timelines, milestones, and execution plans for 5 welfare programs.",
+          "Tracked deliverables and quality standards across every phase of execution.",
+          "Translated strategic ideas into tangible student-centered impact."
+        ],
+        tags: ["Proker Planning", "Timeline Control", "Execution", "5 Programs"],
+        img: "foto-adkes.jpeg",
+        lbIdx: 1
+      },
+      {
+        badge: "PILLAR 03 • STUDENT ADVOCACY",
+        title: "Bridging Students & Study Program Administration",
+        desc: "Serving as the trusted advocacy voice for Information Systems students — channeling student aspirations, academic feedback, and welfare needs constructively to university leadership.",
+        bullets: [
+          "Gathered and synthesized student aspirations into clear, actionable proposals.",
+          "Maintained constructive communication with the study program's administration.",
+          "Championed responsive student welfare support throughout the academic term."
+        ],
+        tags: ["Student Advocacy", "Mediation", "Problem-Solving", "ADKESMA"],
+        img: "foto adkes 3.jpeg",
+        lbIdx: 2
+      }
+    ];
+
+    const stageEl = document.getElementById("pillarStage");
+    stageEl.addEventListener("mousemove", e => {
+      const r = stageEl.getBoundingClientRect();
+      stageEl.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      stageEl.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+
+    function selectPillar(idx) {
+      const p = PILLARS[idx];
+      stageEl.classList.remove("anim-in"); void stageEl.offsetWidth; stageEl.classList.add("anim-in");
+      stageEl.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;">
+          <span class="badge-live" style="width:fit-content;">${p.badge}</span>
+          <h3 style="font-size:1.38rem;font-weight:800;line-height:1.25;">${p.title}</h3>
+          <p style="font-size:0.9rem;color:var(--slate);line-height:1.7;">${p.desc}</p>
+          <ul class="sparkle-list">${p.bullets.map(b => `<li><span class="sparkle-dot">✦</span><span>${b}</span></li>`).join("")}</ul>
+          <div class="tag-row" style="margin-top:4px;">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+        <div class="pillar-img-box" onclick="openLightbox(${p.lbIdx})">
+          <img src="${p.img}" alt="${p.title}" />
+          <span class="zoom-badge"> 🔍 Zoom</span>
+        </div>
+      `;
+      document.querySelectorAll(".pillar-tab").forEach((t, i) => t.classList.toggle("active", i === idx));
+    }
+    selectPillar(0);
+
+    // 3. Competency Bar Animation + Scroll Progress + Back to Top
+    const topBtn = document.getElementById("backToTop");
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
+      topBtn.classList.toggle("visible", h.scrollTop > 260);
+    }, { passive: true });
+
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll(".bar-fill").forEach(b => b.style.width = b.dataset.width);
+          barObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    barObs.observe(document.getElementById("competencies"));
+
+    // 4. Fullscreen Lightbox
+    const GALLERY = [
+      { tag: "COORDINATION", title: "Team Coordination", src: "foto-adkes-head.jpeg", desc: "Aligning the work program strategies with the 5 Adkesma staff members." },
+      { tag: "STRATEGY", title: "Program Planning", src: "foto-adkes.jpeg", desc: "Drafting and finalizing the execution timeline for student welfare initiatives." },
+      { tag: "LEADERSHIP", title: "Leadership & Mentorship", src: "foto adkes 3.jpeg", desc: "Directing the team and practicing adaptive leadership in organizational challenges." }
+    ];
+    let curLb = 0;
+    function openLightbox(i) { curLb = i; renderLb(); document.getElementById("lightbox").classList.add("open"); }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    function stepLightbox(d) { curLb = (curLb + d + GALLERY.length) % GALLERY.length; renderLb(); }
+    function renderLb() {
+      const g = GALLERY[curLb];
+      document.getElementById("lbTag").textContent = g.tag;
+      document.getElementById("lbTitle").textContent = g.title;
+      document.getElementById("lbImg").src = g.src;
+      document.getElementById("lbDesc").textContent = g.desc;
+      document.getElementById("lbCounter").textContent = `${curLb + 1} / ${GALLERY.length}`;
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+      }
+    });
+
+    // 5. EXACT Dashboard Twinkling Diamond Canvas
+    (function initDiamondCanvas() {
+      const canvas = document.getElementById("diamond-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+      const mouse = { x: null, y: null, radius: 155 };
+      const COLORS = ["#e11d8a", "#9333ea", "#38bdf8", "#f59e0b"];
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      function create() { const count = Math.min(58, Math.max(26, Math.floor((w*h)/23000))); stars = Array.from({length: count}, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, r: Math.random()*2.6+1.8, phase: Math.random()*Math.PI*2, sparkle: Math.random()>0.55, color: COLORS[Math.floor(Math.random()*COLORS.length)] })); }
+      function drawFourPointStar(x, y, size, color, alpha) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.beginPath(); for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.moveTo(0,-size*1.9); ctx.quadraticCurveTo(size*0.28,-size*0.28,size*1.9,0); } ctx.fill(); ctx.restore(); }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<stars.length;i++) {
+          const p = stars[i]; p.x += p.vx; p.y += p.vy; p.phase += 0.035;
+          if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+          const tw = 0.28 + 0.38*(0.5+0.5*Math.sin(p.phase));
+          if(p.sparkle) drawFourPointStar(p.x, p.y, p.r, p.color, tw);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.globalAlpha = tw; ctx.fill(); }
+          for (let j=i+1;j<stars.length;j++) {
+            const q = stars[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+            if(d<135){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="#c084fc"; ctx.globalAlpha=(1-d/135)*0.22; ctx.lineWidth=1; ctx.stroke(); }
+          }
+          if(mouse.x!==null&&mouse.y!==null){ const d=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(d<mouse.radius){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.strokeStyle="#e11d8a"; ctx.globalAlpha=(1-d/mouse.radius)*0.55; ctx.lineWidth=1.2; ctx.stroke(); } }
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
+      addEventListener("resize", () => { resize(); create(); });
+      resize(); create(); draw();
+    })();
+  </script>
+</body>
+</html>

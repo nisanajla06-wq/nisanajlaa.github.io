@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizational Experiences - Khairunnisa Najla</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='48%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='38' font-weight='800' fill='%231e3a8a'%3EN%3C/text%3E%3Ctext x='50' y='19' text-anchor='middle' font-size='13' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Bartex";
+      src: url("bartex-regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-200: #fbcfe8;
+      --pink-300: #f9a8d4;
+      --pink-400: #f472b6;
+      --pink-500: #e11d8a;
+      --pink-600: #be185d;
+      --purple-500: #7c3aed;
+      --purple-700: #581c87;
+      --sky-400: #38bdf8;
+      --gold: #f59e0b;
+      --plum: #2e1065;
+      --plum-soft: #4c1d95;
+      --slate: #4b3b6b;
+      --muted: #6d5a8e;
+      --white: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --castle-dark: radial-gradient(360px 220px at 14% 18%, rgba(56, 189, 248, 0.30), transparent 65%), radial-gradient(380px 240px at 88% 82%, rgba(244, 63, 151, 0.36), transparent 65%), linear-gradient(135deg, #1e1b4b 0%, #581c87 52%, #9d174d 100%);
+      --shadow-jewel: 0 14px 36px -14px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(225, 29, 138, 0.12);
+      --shadow-hover: 0 22px 44px -16px rgba(225, 29, 138, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* EXACT Dashboard Background */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--plum);
+      background:
+        radial-gradient(880px 520px at 8% -4%, rgba(56, 189, 248, 0.28), transparent 56%),
+        radial-gradient(860px 520px at 92% 10%, rgba(225, 29, 138, 0.25), transparent 56%),
+        radial-gradient(760px 500px at 50% 62%, rgba(124, 58, 237, 0.2), transparent 64%),
+        linear-gradient(180deg, #eff8ff 0%, #fdf2f8 46%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      z-index: 1100;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #e11d8a, #fbbf24);
+      transition: width 0.08s linear;
+    }
+
+    #diamond-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .castle-backdrop {
+      position: fixed; top: 48px; right: -12px; width: min(540px, 88vw); height: 420px;
+      pointer-events: none; z-index: 0; opacity: 0.56;
+      filter: drop-shadow(0 0 32px rgba(225, 29, 138, 0.28));
+    }
+    @keyframes twinkleStar { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    .spire-star { transform-origin: center; transform-box: fill-box; animation: twinkleStar 2.4s ease-in-out infinite; }
+
+    .container { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24);
+      box-shadow: var(--shadow-jewel);
+    }
+
+    /* Fixed Floating Mobile-Safe Navbar */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 999; padding: 0 16px; pointer-events: none; }
+    .detail-nav {
+      pointer-events: auto; max-width: 1160px; margin: 0 auto; border-radius: 999px;
+      padding: 9px 14px 9px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; min-width: 0;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; }
+    .breadcrumb a { flex-shrink: 0; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--pink-500); }
+    .breadcrumb .divider { color: var(--pink-400); flex-shrink: 0; }
+    .breadcrumb .current { color: var(--pink-500); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      cursor: pointer; border: 1.5px solid transparent; transition: all 0.22s ease;
+    }
+    .btn-outline { background: rgba(255, 255, 255, 0.92); color: var(--plum); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-outline:hover { border-color: var(--pink-500); color: var(--pink-500); }
+    .btn-castle { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55); }
+    .btn-castle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sound-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(239, 248, 255, 0.95), rgba(253, 242, 248, 0.95));
+      color: var(--plum); cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .sound-toggle-btn.is-on {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(124, 58, 237, 0.14));
+      color: var(--pink-500); box-shadow: 0 0 12px rgba(225, 29, 138, 0.24);
+    }
+
+    main { padding: 94px 0 64px; display: flex; flex-direction: column; gap: 30px; }
+
+    /* Header & Mode Switcher */
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .badge-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.12), rgba(56, 189, 248, 0.16));
+      color: var(--pink-500); border: 1px solid rgba(225, 29, 138, 0.28); margin-bottom: 10px;
+    }
+    .page-title {
+      font-family: "Bartex", "Poppins", cursive;
+      font-size: clamp(2.15rem, 3.8vw, 3.05rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: 0.015em;
+    }
+    .page-title span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .page-sub { font-size: 0.94rem; color: var(--slate); max-width: 660px; margin-top: 8px; }
+
+    .mode-switch { display: inline-flex; padding: 4px; border-radius: 999px; gap: 4px; }
+    .mode-btn { font-family: inherit; padding: 9px 16px; border-radius: 999px; border: none; background: transparent; color: var(--slate); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; }
+    .mode-btn:hover { color: var(--pink-500); }
+    .mode-btn.active { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(124, 58, 237, 0.5); }
+
+    /* Visual Organization Timeline Map */
+    .timeline-card { border-radius: var(--radius-lg); padding: 22px 24px; display: flex; flex-direction: column; gap: 15px; }
+    .timeline-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .timeline-top small { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink-500); display: block; }
+    .timeline-top h2 { font-size: 1rem; font-weight: 800; }
+    .timeline-top h2 span { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .span-chip { padding: 5px 13px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--castle-dark); color: #fde68a; }
+    .gantt-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .gantt-inner { min-width: 580px; display: flex; flex-direction: column; gap: 10px; }
+    .month-row { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 0.72rem; font-weight: 600; color: var(--muted); padding: 0 4px; }
+    .gantt-track {
+      display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; height: 38px;
+      border-radius: 12px; background: linear-gradient(90deg, rgba(239, 248, 255, 0.85), rgba(253, 242, 248, 0.85), rgba(243, 232, 255, 0.85));
+      border: 1px solid rgba(225, 29, 138, 0.16); padding: 0 4px;
+    }
+    .gantt-bar {
+      font-family: inherit; height: 28px; border: none; border-radius: 9px; padding: 0 12px;
+      font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .gantt-bar:hover, .gantt-bar.active { transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(225, 29, 138, 0.55); }
+    .bar-gdg { grid-column: 10 / span 3; background: linear-gradient(90deg, var(--sky-400), var(--purple-500), var(--pink-500)); color: #fff; }
+    .bar-himsi { grid-column: 8 / span 5; background: linear-gradient(90deg, var(--pink-500), #f472b6); color: #fff; }
+    .bar-berisi { grid-column: 1 / span 6; background: var(--castle-dark); color: #fbcfe8; }
+    .bar-comm { grid-column: 1 / span 12; background: linear-gradient(90deg, rgba(124, 58, 237, 0.82), rgba(225, 29, 138, 0.82)); color: #fff; }
+    .active-tag { grid-column: 1 / span 9; font-size: 0.72rem; font-weight: 700; color: var(--pink-500); padding-left: 10px; }
+
+    /* ============================================================
+       MODE 1: REACT BITS ACCORDION GALLERY — BARBIE DIAMOND CASTLE
+       ============================================================ */
+    .accordion-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .acc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .acc-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(225, 29, 138, 0.28);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--plum-soft);
+      box-shadow: 0 6px 18px -10px rgba(124, 58, 237, 0.24);
+    }
+    .acc-hint-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-500), var(--sky-400));
+      box-shadow: 0 0 10px rgba(225, 29, 138, 0.7);
+      animation: accPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes accPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.38); opacity: 1; }
+    }
+    .acc-nav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .accordion-gallery {
+      display: flex;
+      gap: 12px;
+      height: 515px;
+      perspective: 1250px;
+      transform-style: preserve-3d;
+    }
+
+    .acc-panel {
+      --panel-accent: #e11d8a;
+      --panel-accent-2: #7c3aed;
+      --panel-bg: linear-gradient(145deg, #3b0764 0%, #9d174d 55%, #ec4899 100%);
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 96px;
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: var(--panel-bg);
+      box-shadow: 0 18px 38px -16px rgba(46, 16, 101, 0.34);
+      transform-origin: center center;
+      transition:
+        flex 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+      will-change: flex, transform;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      isolation: isolate;
+    }
+
+    /* React Bits 3D Tilt on Collapsed Panels */
+    .acc-panel.tilt-left { transform: rotateY(5deg) scale(0.985); }
+    .acc-panel.tilt-right { transform: rotateY(-5deg) scale(0.985); }
+    .acc-panel.is-active {
+      flex: 3.45 1 0%;
+      transform: rotateY(0deg) scale(1);
+      border-color: rgba(253, 230, 138, 0.78);
+      box-shadow:
+        0 28px 54px -18px rgba(88, 28, 135, 0.48),
+        0 0 0 2px rgba(244, 114, 182, 0.45);
+    }
+
+    /* Parallax Photo Backdrop */
+    .acc-media {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      z-index: 0;
+      background: var(--panel-bg);
+      pointer-events: none;
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1.12) translate3d(var(--px, 0px), var(--py, 0px), 0);
+      filter: grayscale(0.76) brightness(0.72) saturate(0.65);
+    }
+    .acc-panel.is-active .acc-media {
+      transform: scale(1.02) translate3d(var(--px, 0px), var(--py, 0px), 0);
+      filter: grayscale(0) brightness(0.92) saturate(1.08);
+    }
+    .acc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.8;
+    }
+
+    /* Bottom Legibility Gradient */
+    .acc-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(320px 220px at 88% 12%, rgba(56, 189, 248, 0.25), transparent 65%),
+        linear-gradient(180deg, rgba(30, 27, 75, 0.18) 0%, rgba(46, 16, 101, 0.44) 45%, rgba(30, 11, 56, 0.93) 100%);
+      transition: opacity 0.45s ease;
+    }
+    .acc-panel:not(.is-active) .acc-scrim {
+      background:
+        linear-gradient(180deg, rgba(30, 27, 75, 0.38) 0%, rgba(76, 29, 149, 0.65) 55%, rgba(30, 11, 56, 0.93) 100%);
+    }
+
+    /* Top Floating Badges */
+    .acc-top-bar {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .acc-num-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.35s ease;
+    }
+    .acc-panel.is-active .acc-num-chip {
+      background: linear-gradient(135deg, var(--panel-accent), var(--panel-accent-2));
+      border-color: rgba(253, 230, 138, 0.7);
+      box-shadow: 0 8px 20px -4px rgba(225, 29, 138, 0.65);
+    }
+    .acc-period-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s;
+    }
+    .acc-panel.is-active .acc-period-pill { opacity: 1; transform: translateY(0); }
+
+    /* Collapsed Vertical Spine Label (clean side-by-side 2-line vertical layout!) */
+    .acc-collapsed-label {
+      position: absolute;
+      inset: 74px 10px 20px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      pointer-events: none;
+      opacity: 1;
+      overflow: hidden;
+      transition: opacity 0.22s ease;
+    }
+    .acc-panel.is-active .acc-collapsed-label { opacity: 0; }
+    .acc-collapsed-texts {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      max-height: calc(100% - 58px);
+      overflow: hidden;
+    }
+    .acc-vertical-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      letter-spacing: 0.02em;
+      text-shadow: 0 4px 16px rgba(15, 5, 32, 0.7);
+      white-space: nowrap;
+      max-height: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .acc-vertical-sub {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.66rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fbcfe8;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      max-height: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .acc-mini-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(15, 5, 32, 0.35);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .acc-mini-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Expanded Rich Content Overlay */
+    .acc-content {
+      position: relative;
+      z-index: 4;
+      padding: 24px 26px 24px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition:
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acc-panel.is-active .acc-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition-delay: 0.12s;
+    }
+
+    .acc-accent-bar {
+      width: 0px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fde68a, var(--panel-accent), #38bdf8);
+      box-shadow: 0 0 14px rgba(244, 114, 182, 0.8);
+      transition: width 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    }
+    .acc-panel.is-active .acc-accent-bar { width: 68px; }
+
+    .acc-brand-row { display: flex; align-items: center; gap: 14px; }
+    .acc-logo-card {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(253, 230, 138, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.45);
+    }
+    .acc-logo-card img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+
+    .acc-role-title {
+      font-size: clamp(1.22rem, 2.05vw, 1.58rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: #fff;
+      text-shadow: 0 4px 16px rgba(20, 6, 40, 0.55);
+    }
+    .acc-company { font-size: 0.84rem; font-weight: 700; color: #fbcfe8; margin-top: 2px; }
+    .acc-summary {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.58;
+      max-width: 560px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .acc-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .acc-metric {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .acc-metric-val { font-size: 1.02rem; font-weight: 800; color: #fde68a; line-height: 1.2; }
+    .acc-metric-lbl { font-size: 0.67rem; font-weight: 600; color: rgba(255, 255, 255, 0.84); margin-top: 2px; }
+
+    .acc-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .acc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .acc-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+    .acc-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(225, 29, 138, 0.7);
+      transition: transform 0.22s ease, filter 0.22s ease;
+      white-space: nowrap;
+    }
+    .acc-panel.is-active:hover .acc-cta { transform: translateX(3px); filter: brightness(1.08); }
+
+    /* Shared Logo & Card styles for Mode 2 */
+    .logo-box {
+      width: 58px; height: 58px; border-radius: 16px; background: #fff;
+      border: 1.5px solid rgba(225, 29, 138, 0.24); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.28);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .logo-fallback {
+      width: 100%; height: 100%; display: grid; place-items: center;
+      font-weight: 800; font-size: 1.25rem; color: #fff;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+    }
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.1), rgba(56, 189, 248, 0.14));
+      color: var(--plum); border: 1px solid rgba(225, 29, 138, 0.24);
+    }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 0.84rem; font-weight: 700; box-shadow: 0 10px 24px -8px rgba(225, 29, 138, 0.55); transition: all 0.22s ease;
+    }
+    .btn-cta:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+    /* Mode 2: All Cards View */
+    .hidden { display: none !important; }
+    .skill-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .skill-chip {
+      font-family: inherit; padding: 7px 14px; border-radius: 999px;
+      border: 1.5px solid rgba(124, 58, 237, 0.24); background: rgba(255, 255, 255, 0.88);
+      color: var(--plum); font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .skill-chip.active { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; border-color: transparent; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .org-card { border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: all 0.26s ease; }
+    .org-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--pink-500); }
+    .org-card.dimmed { opacity: 0.36; transform: scale(0.98); }
+
+    #backToTop {
+      position: fixed; right: 18px; bottom: 20px; z-index: 950;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(225, 29, 138, 0.38);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    footer { border-top: 1px solid rgba(225, 29, 138, 0.22); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    footer strong { color: var(--pink-500); }
+
+    /* OPSI 1 Barbie Curtain */
+    #pageTransition {
+      position: fixed; inset: 0; z-index: 2000; background: var(--castle-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      transition: transform 0.65s cubic-bezier(.77,0,.18,1);
+    }
+    #pageTransition > span:first-child {
+      font-family: "Bartex", "Poppins", cursive;
+      font-weight: 400 !important;
+      font-size: 2.35rem !important;
+      letter-spacing: 0.02em;
+    }
+    #pageTransition.hide { transform: translateY(-100%); pointer-events: none; }
+    .pt-bar-track { width: 150px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 4px; }
+    .pt-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fde68a, #38bdf8); background-size: 200% 100%; animation: ptShimmer 1.3s linear infinite; }
+    @keyframes ptShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    /* Responsive: Vertical Accordion on Tablet/Mobile */
+    @media (max-width: 960px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .accordion-gallery {
+        flex-direction: column;
+        height: auto;
+        perspective: none;
+        gap: 12px;
+      }
+      .acc-panel,
+      .acc-panel.tilt-left,
+      .acc-panel.tilt-right {
+        flex: none;
+        min-width: 0;
+        transform: none !important;
+        min-height: 86px;
+        border-radius: 22px;
+        transition: box-shadow 0.35s ease, border-color 0.35s ease;
+      }
+      .acc-panel.is-active {
+        flex: none;
+        min-height: 425px;
+      }
+      .acc-collapsed-label {
+        position: relative;
+        inset: auto;
+        padding: 16px 18px 16px 72px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .acc-panel.is-active .acc-collapsed-label { display: none; }
+      .acc-collapsed-texts {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        max-height: none;
+        overflow: visible;
+      }
+      .acc-vertical-text,
+      .acc-vertical-sub {
+        writing-mode: horizontal-tb;
+        transform: none;
+        white-space: normal;
+        max-height: none;
+        overflow: visible;
+      }
+      .acc-vertical-text { font-size: 0.95rem; }
+      .acc-vertical-sub { font-size: 0.72rem; }
+      .acc-panel:not(.is-active) .acc-content { display: none; }
+      .acc-panel.is-active .acc-content { padding: 74px 20px 20px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .nav-wrap { padding: 0 10px; top: 8px; }
+      .detail-nav { padding: 8px 10px 8px 13px; gap: 6px; }
+      .breadcrumb { font-size: 0.75rem; }
+      .btn-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .sound-toggle-btn { padding: 6px 8px; font-size: 0.72rem; }
+      .hide-sm { display: none; }
+      .timeline-card { padding: 16px; }
+      .acc-hint { font-size: 0.69rem; padding: 5px 12px; }
+      .acc-panel.is-active { min-height: 440px; }
+      .acc-panel.is-active .acc-content { padding: 70px 16px 18px; gap: 12px; }
+      .acc-role-title { font-size: 1.18rem; }
+      .acc-summary { font-size: 0.79rem; -webkit-line-clamp: 4; }
+      .acc-metrics { gap: 8px; }
+      .acc-metric { padding: 8px 6px; }
+      .acc-metric-val { font-size: 0.92rem; }
+      .acc-metric-lbl { font-size: 0.62rem; }
+      .acc-cta { width: 100%; justify-content: center; }
+      .acc-top-bar { top: 14px; left: 14px; right: 14px; }
+      .acc-num-chip { width: 38px; height: 38px; border-radius: 12px; font-size: 0.8rem; }
+      .acc-collapsed-label { padding: 14px 14px 14px 62px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- OPSI 1 BARBIE CURTAIN -->
+  <div id="pageTransition">
+    <span style="font-size:1.95rem; font-weight:800; color:#fff;">Nisa<span style="color:#f472b6;">✦</span></span>
+    <span id="ptLabel" style="font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#fde68a;">Organizations</span>
+    <div class="pt-bar-track"><div class="pt-bar-fill"></div></div>
+  </div>
+
+  <!-- EXACT DASHBOARD BACKGROUND -->
+  <canvas id="diamond-canvas"></canvas>
+  <svg class="castle-backdrop" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="castleBody" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.94"/>
+        <stop offset="45%" stop-color="#fbcfe8" stop-opacity="0.88"/>
+        <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.64"/>
+        <stop offset="100%" stop-color="#fdf2f8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e11d8a" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.72"/>
+      </linearGradient>
+      <radialGradient id="castleAura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+        <stop offset="52%" stop-color="#f472b6" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="315" cy="195" r="195" fill="url(#castleAura)"/>
+    <ellipse cx="185" cy="378" rx="95" ry="26" fill="#ffffff" fill-opacity="0.72"/>
+    <ellipse cx="320" cy="388" rx="135" ry="30" fill="#ffffff" fill-opacity="0.82"/>
+    <ellipse cx="445" cy="375" rx="85" ry="24" fill="#ffffff" fill-opacity="0.72"/>
+    <polygon points="155,148 142,202 168,202" fill="url(#castleRoof)"/>
+    <rect x="145" y="202" width="20" height="170" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <polygon points="222,94 202,166 242,166" fill="url(#castleRoof)"/>
+    <rect x="206" y="166" width="32" height="210" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M217 205 C217 195, 227 195, 227 205 L227 224 L217 224 Z" fill="#ffffff" fill-opacity="0.85"/>
+    <line x1="312" y1="18" x2="312" y2="42" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="312,34 282,132 342,132" fill="url(#castleRoof)"/>
+    <rect x="286" y="132" width="52" height="250" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.88"/>
+    <path d="M303 176 C303 162, 321 162, 321 176 L321 206 L303 206 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M298 242 C298 224, 326 224, 326 242 L326 286 L298 286 Z" fill="#f472b6" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.75"/>
+    <path d="M296 318 C296 298, 328 298, 328 318 L328 372 L296 372 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#ffffff" stroke-opacity="0.7"/>
+    <rect x="238" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <rect x="338" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <polygon points="402,98 382,168 422,168" fill="url(#castleRoof)"/>
+    <rect x="386" y="168" width="32" height="208" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <polygon points="468,154 454,206 482,206" fill="url(#castleRoof)"/>
+    <rect x="457" y="206" width="22" height="166" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <text x="305" y="24" fill="#fbbf24" font-size="16" class="spire-star">✦</text>
+    <text x="216" y="88" fill="#e11d8a" font-size="14" class="spire-star" style="animation-delay:-0.9s;">✦</text>
+    <text x="396" y="92" fill="#38bdf8" font-size="15" class="spire-star" style="animation-delay:-1.6s;">✦</text>
+    <text x="148" y="140" fill="#a855f7" font-size="12" class="spire-star" style="animation-delay:-0.4s;">✦</text>
+    <text x="462" y="146" fill="#fbbf24" font-size="13" class="spire-star" style="animation-delay:-2.1s;">✦</text>
+  </svg>
+
+  <!-- FIXED FLOATING TOP NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="detail-nav glass">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="divider">/</span>
+        <span class="current">Organizations</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle-btn is-on" id="soundToggleBtn" aria-label="Toggle Castle Music">🔊 ON</button>
+        <a href="index.html#journey-portal" class="btn-pill btn-outline">&larr; Back<span class="hide-sm"> to Home</span></a>
+        <a href="index.html#contact" class="btn-pill btn-castle">Contact<span class="hide-sm"> Me</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <main>
+      <!-- 1. Header + Dual View Toggle -->
+      <section class="page-head">
+        <div>
+          <span class="badge-eyebrow">✦ Leadership &amp; Community &bull; 2025–2026</span>
+          <h1 class="page-title">Organizational <span>Experiences</span></h1>
+          <p class="page-sub">
+            Leading student welfare initiatives, driving tech community marketing at <strong>Google Developer Group on Campus BINUS Online</strong>, orchestrating digital media workflows, and contributing across campus committees.
+          </p>
+        </div>
+
+        <div class="mode-switch glass">
+          <button id="btnModeSpotlight" class="mode-btn active" onclick="setViewMode('spotlight')">✨ Accordion Gallery</button>
+          <button id="btnModeGrid" class="mode-btn" onclick="setViewMode('grid')">⊞ All Cards View</button>
+        </div>
+      </section>
+
+      <!-- 2. Visual Organization Timeline Map -->
+      <section class="timeline-card glass">
+        <div class="timeline-top">
+          <div>
+            <small>Leadership Chronology</small>
+            <h2>Organization Timeline Map <span>(Click any bar to expand its panel)</span></h2>
+          </div>
+          <span class="span-chip">✦ 4 Leadership &amp; Community Tracks</span>
+        </div>
+
+        <div class="gantt-scroll">
+          <div class="gantt-inner">
+            <div class="month-row">
+              <span>Aug 25</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan 26</span>
+              <span>Mar</span><span>May</span><span>Jul</span><span>Aug</span><span>Oct</span><span>Present</span>
+            </div>
+
+            <div class="gantt-track">
+              <span class="active-tag">✨ Tech Community</span>
+              <button id="bar-gdgoc" class="gantt-bar bar-gdg active" onclick="selectOrg('gdgoc')">
+                <span>01. GDGoC BINUS Online</span>
+                <span>Oct 26–Now</span>
+              </button>
+            </div>
+
+            <div class="gantt-track">
+              <button id="bar-himsi" class="gantt-bar bar-himsi" onclick="selectOrg('himsi')">
+                <span>02. HIMSI UIN Jakarta (Head of ADKESMA)</span>
+                <span>Aug 26–Now</span>
+              </button>
+            </div>
+
+            <div class="gantt-track">
+              <button id="bar-berisi" class="gantt-bar bar-berisi" onclick="selectOrg('berisi')">
+                <span>03. BeriSI (Project Officer)</span>
+                <span>Aug 25–Apr 26</span>
+              </button>
+            </div>
+
+            <div class="gantt-track">
+              <button id="bar-committees" class="gantt-bar bar-comm" onclick="selectOrg('committees')">
+                <span>04. Other Committees — Campus Events &amp; Student Initiatives</span>
+                <span>University Journey</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3A. Mode 1: Interactive React Bits Accordion Gallery -->
+      <section id="spotlightMode" class="accordion-shell">
+        <div class="acc-toolbar">
+          <div class="acc-hint">
+            <span class="acc-hint-dot"></span>
+            <span>Hover over / tap a panel to open • Click an active panel to view details</span>
+          </div>
+          <div class="acc-nav-controls">
+            <button type="button" class="btn-pill btn-outline" onclick="stepOrg(-1)">&larr; Prev</button>
+            <button type="button" class="btn-pill btn-castle" onclick="stepOrg(1)">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div id="accordionGallery" class="accordion-gallery" role="list"></div>
+      </section>
+
+      <!-- 3B. Mode 2: All Cards View with Focus Filter -->
+      <section id="gridMode" class="hidden">
+        <div class="skill-filter-bar">
+          <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">Highlight by Focus:</span>
+          <button class="skill-chip active" data-skill="all">All Roles (4)</button>
+          <button class="skill-chip" data-skill="pr">PR &amp; Marketing</button>
+          <button class="skill-chip" data-skill="leadership">Leadership &amp; Advocacy</button>
+          <button class="skill-chip" data-skill="project">Project &amp; Events</button>
+        </div>
+        <div id="allCardsGrid" class="cards-grid"></div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Khairunnisa Najla. Designed with passion.</p>
+        <p><strong>Organizations</strong> &bull; Accordion Gallery Stage</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const ROUTE_LABELS = {
+      "index.html": "Home Dashboard",
+      "detail-gdgoc.html": "GDGoC BINUS Online",
+      "detail-himsi.html": "HIMSI UIN Jakarta",
+      "detail-berisi.html": "BeriSI Project",
+      "detail-other-committees.html": "Other Committees"
+    };
+
+    function navigateWithCurtain(href, customLabel) {
+      const pt = document.getElementById("pageTransition");
+      const ptLabel = document.getElementById("ptLabel");
+      if (!pt) { window.location.href = href; return; }
+      const file = (href || "").split("#")[0].split("?")[0];
+      const label = customLabel || ROUTE_LABELS[file] || "Page";
+      if (ptLabel) ptLabel.textContent = "Opening " + label + "...";
+      pt.style.transition = "none";
+      pt.style.transform = "translateY(100%)";
+      void pt.offsetWidth;
+      pt.style.transition = "";
+      pt.classList.remove("hide");
+      pt.style.transform = "translateY(0%)";
+      setTimeout(() => { window.location.href = href; }, 440);
+    }
+
+    // 0. Opsi 1 Page Curtain Transition
+    (function initPageTransition() {
+      const pt = document.getElementById("pageTransition");
+      if (!pt) return;
+      window.addEventListener("load", () => setTimeout(() => pt.classList.add("hide"), 520));
+      setTimeout(() => pt.classList.add("hide"), 900);
+      document.addEventListener("click", e => {
+        const link = e.target.closest('a[href*=".html"]');
+        if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        navigateWithCurtain(link.getAttribute("href"), link.dataset.label || "");
+      });
+    })();
+
+    // 1. Auto-Start Upbeat Royal Castle Waltz + Crystal Click Sound
+    (function initSound() {
+      const btn = document.getElementById("soundToggleBtn");
+      let ctx = null, isPlaying = false, userMuted = localStorage.getItem("nisa_barbie_sound") === "off", timer = null, step = 0;
+      const melody = [783.99,987.77,1174.66,1318.51,1174.66,987.77,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1318.51,1567.98,1479.98,1318.51,1174.66,1046.50,1174.66,987.77,880.00,783.99,987.77];
+      const bass = [196,293.66,392,261.63,329.63,392,220,329.63,440,196,293.66,392,293.66,369.99,440,246.94,369.99,493.88,261.63,329.63,392,293.66,220,196];
+      function ensureCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(f, d, t, v) {
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d + 0.03);
+      }
+      function clickSfx() {
+        const c = ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1480, now); o.frequency.exponentialRampToValueAtTime(2200, now + 0.045);
+        g.gain.setValueAtTime(0.055, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.07);
+      }
+      function syncBtn() { btn.classList.toggle("is-on", isPlaying); btn.textContent = isPlaying ? "🔊 ON" : "🔇 OFF"; }
+      function start() {
+        const c = ensureCtx(); if (!c || isPlaying) return;
+        isPlaying = true; userMuted = false; localStorage.setItem("nisa_barbie_sound", "on"); syncBtn();
+        (function loop() {
+          if (!isPlaying) return;
+          const i = step % melody.length;
+          tone(melody[i], 0.36, "triangle", 0.03);
+          if (i % 3 === 0) { tone(melody[i] * 2, 0.24, "sine", 0.011); tone(bass[i], 0.4, "sine", 0.028); }
+          else tone(bass[i], 0.22, "triangle", 0.015);
+          step++; timer = setTimeout(loop, 310);
+        })();
+      }
+      function stop() { isPlaying = false; userMuted = true; clearTimeout(timer); localStorage.setItem("nisa_barbie_sound", "off"); syncBtn(); }
+      btn.addEventListener("click", () => { clickSfx(); isPlaying ? stop() : start(); });
+      document.addEventListener("click", e => { if (e.target.closest("button, a, .acc-panel") && !e.target.closest("#soundToggleBtn")) clickSfx(); });
+      if (!userMuted) {
+        start();
+        const unlock = () => {
+          if (!userMuted && ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          else if (!userMuted && !isPlaying) start();
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+      } else { syncBtn(); }
+    })();
+
+    // 2. Scroll Progress + Back to Top
+    const topBtn = document.getElementById("backToTop");
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
+      topBtn.classList.toggle("visible", h.scrollTop > 260);
+    }, { passive: true });
+
+    // 3. Organizations Data (exact original logos & info preserved!)
+    const ORGS = [
+      {
+        id: "gdgoc",
+        num: "01",
+        monogram: "GDG",
+        logo: "foto-logo-gdgoc.jfif",
+        cover: "Foto-Background.jpg",
+        accent: "#38bdf8",
+        accent2: "#e11d8a",
+        bgGrad: "radial-gradient(circle at 22% 18%, rgba(56,189,248,0.52), transparent 55%), linear-gradient(145deg, #0c4a6e 0%, #4c1d95 52%, #be185d 100%)",
+        role: "Public Relations & Marketing",
+        place: "Google Developer Group on Campus — BINUS Online University",
+        shortPlace: "GDGoC BiOn",
+        period: "Oct 2026 – Present",
+        status: "● Active Role",
+        live: true,
+        focus: "Tech Community PR & Marketing",
+        skills: ["pr", "project"],
+        summary: "Driving public relations, community branding, digital marketing campaigns, and strategic outreach for Google Developer Group on Campus (GDGoC) at BINUS Online University amplifying developer workshops, tech talks, and student community engagement.",
+        metrics: [
+          { val: "PR & Mkt", label: "Core Division" },
+          { val: "BINUS", label: "Online University" },
+          { val: "Active", label: "Oct 2026 – Now" }
+        ],
+        tags: ["Public Relations", "Digital Marketing", "Community Growth", "Tech Events"],
+        href: "detail-gdgoc.html",
+        ctaLabel: "View Full Details"
+      },
+      {
+        id: "himsi",
+        num: "02",
+        monogram: "HIMSI",
+        logo: "foto-logo-himsi.png",
+        cover: "Foto-Background.jpg",
+        accent: "#e11d8a",
+        accent2: "#7c3aed",
+        bgGrad: "radial-gradient(circle at 80% 20%, rgba(244,114,182,0.52), transparent 55%), linear-gradient(145deg, #2e1065 0%, #831843 52%, #db2777 100%)",
+        role: "Head of Student Welfare Division",
+        place: "Himpunan Mahasiswa Sistem Informasi (HIMSI) UIN Jakarta",
+        shortPlace: "HIMSI UIN",
+        period: "Aug 2026 – Present",
+        status: "● Active Leadership",
+        live: true,
+        focus: "Advocacy & Student Welfare (ADKESMA)",
+        skills: ["leadership"],
+        summary: "Directed and supervised a dedicated team of 5 members in executing student advocacy initiatives and welfare programs (ADKESMA), bridging student aspirations with academic and campus leadership.",
+        metrics: [
+          { val: "05", label: "Members Supervised" },
+          { val: "05", label: "Programs Initiated" },
+          { val: "ADKESMA", label: "Welfare & Advocacy" }
+        ],
+        tags: ["Leadership", "Student Advocacy", "Team Supervision", "Welfare Programs"],
+        href: "detail-himsi.html",
+        ctaLabel: "View Full Details"
+      },
+      {
+        id: "berisi",
+        num: "03",
+        monogram: "BeriSI",
+        logo: "foto-logo-himsi.png",
+        cover: "Foto-Background.jpg",
+        accent: "#a855f7",
+        accent2: "#e11d8a",
+        bgGrad: "radial-gradient(circle at 24% 20%, rgba(192,132,252,0.52), transparent 55%), linear-gradient(145deg, #1e1b4b 0%, #581c87 54%, #9d174d 100%)",
+        role: "Project Officer",
+        place: "BeriSI (Berita Sistem Informasi)",
+        shortPlace: "BeriSI",
+        period: "Aug 2025 – Apr 2026",
+        status: "✓ Completed Term",
+        live: false,
+        focus: "Editorial Workflow & Publication",
+        skills: ["project", "pr"],
+        summary: "Developed comprehensive timelines, workflows, and task distribution plans for 20+ team members, supervising the end-to-end digital publication process that generated 88,000+ views and 5,000+ likes.",
+        metrics: [
+          { val: "10+", label: "Contents Published" },
+          { val: "20+", label: "Team Members" },
+          { val: "88K+", label: "Total Video Views" }
+        ],
+        tags: ["Project Management", "Content Production", "Workflow Design", "Team Lead"],
+        href: "detail-berisi.html",
+        ctaLabel: "View Full Details"
+      },
+      {
+        id: "committees",
+        num: "04",
+        monogram: "👥",
+        logo: "",
+        cover: "Foto-Background.jpg",
+        accent: "#f472b6",
+        accent2: "#7c3aed",
+        bgGrad: "radial-gradient(circle at 75% 18%, rgba(253,230,138,0.45), transparent 55%), linear-gradient(145deg, #3b0764 0%, #6d28d9 52%, #be185d 100%)",
+        role: "Other Committees",
+        place: "Campus Events & Student Initiatives",
+        shortPlace: "10+ Proker",
+        period: "University Journey",
+        status: "✦ Multi-Event Impact",
+        live: false,
+        focus: "Event Execution & Collaboration",
+        skills: ["project", "leadership"],
+        summary: "Various committees and campus events I have been part of throughout my university journey collaborating across divisions in event execution, public relations, and student community initiatives.",
+        metrics: [
+          { val: "10+", label: "Campus Events" },
+          { val: "Cross", label: "Division Roles" },
+          { val: "Active", label: "Student Impact" }
+        ],
+        tags: ["Event Committee", "Collaboration", "Campus Life", "Initiatives"],
+        href: "detail-other-committees.html",
+        ctaLabel: "View All Committees"
+      }
+    ];
+
+    let activeIndex = 0;
+
+    function logoMarkup(o, cls = "logo-box") {
+      if (!o.logo) {
+        return `<div class="${cls}"><div class="logo-fallback" style="font-size:${cls === "acc-mini-logo" ? "1.05rem" : "1.35rem"};">${o.monogram}</div></div>`;
+      }
+      return `
+        <div class="${cls}">
+          <img src="${o.logo}" alt="${o.place}" />
+        </div>
+      `;
+    }
+
+    function buildAccordionGallery() {
+      const wrap = document.getElementById("accordionGallery");
+      wrap.innerHTML = ORGS.map((o, idx) => `
+        <article
+          class="acc-panel ${idx === activeIndex ? "is-active" : ""}"
+          data-idx="${idx}"
+          data-href="${o.href}"
+          data-place="${o.shortPlace || o.place}"
+          role="listitem"
+          tabindex="0"
+          style="--panel-accent:${o.accent}; --panel-accent-2:${o.accent2}; --panel-bg:${o.bgGrad};"
+        >
+          <div class="acc-media">
+            <img src="${o.cover}" alt="${o.role} - ${o.place}" onerror="this.style.display='none'" />
+          </div>
+          <div class="acc-scrim"></div>
+
+          <div class="acc-top-bar">
+            <div class="acc-num-chip">${o.num}</div>
+            <span class="acc-period-pill">📅 ${o.period}</span>
+          </div>
+
+          <div class="acc-collapsed-label">
+            <div class="acc-collapsed-texts">
+              <div class="acc-vertical-text">${o.role}</div>
+              <div class="acc-vertical-sub">${o.shortPlace || o.place}</div>
+            </div>
+            ${logoMarkup(o, "acc-mini-logo")}
+          </div>
+
+          <div class="acc-content">
+            <div class="acc-accent-bar"></div>
+            <div class="acc-brand-row">
+              ${logoMarkup(o, "acc-logo-card")}
+              <div>
+                <h2 class="acc-role-title">${o.role}</h2>
+                <p class="acc-company">${o.place} &bull; ${o.status}</p>
+              </div>
+            </div>
+
+            <p class="acc-summary">${o.summary}</p>
+
+            <div class="acc-metrics">
+              ${o.metrics.map(m => `
+                <div class="acc-metric">
+                  <div class="acc-metric-val">${m.val}</div>
+                  <div class="acc-metric-lbl">${m.label}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="acc-bottom-row">
+              <div class="acc-tags">
+                ${o.tags.map(t => `<span class="acc-tag">${t}</span>`).join("")}
+              </div>
+              <a href="${o.href}" data-label="${o.shortPlace || o.place}" class="acc-cta" onclick="event.stopPropagation()">${o.ctaLabel} &rarr;</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      const panels = Array.from(wrap.querySelectorAll(".acc-panel"));
+
+      panels.forEach((panel, idx) => {
+        const triggerHover = (e) => {
+          if (e.pointerType === "touch") return;
+          if (activeIndex !== idx) setActiveAccordion(idx);
+        };
+        panel.addEventListener("mouseenter", triggerHover);
+        panel.addEventListener("pointerenter", triggerHover);
+        panel.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") return;
+          if (activeIndex !== idx) {
+            setActiveAccordion(idx);
+            return;
+          }
+          const rect = panel.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * -14;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+          panel.style.setProperty("--px", nx.toFixed(1) + "px");
+          panel.style.setProperty("--py", ny.toFixed(1) + "px");
+        });
+
+        panel.addEventListener("pointerleave", () => {
+          panel.style.setProperty("--px", "0px");
+          panel.style.setProperty("--py", "0px");
+        });
+
+        panel.addEventListener("click", (e) => {
+          if (e.target.closest("a.acc-cta")) return;
+          if (activeIndex !== idx) {
+            setActiveAccordion(idx);
+            return;
+          }
+          navigateWithCurtain(panel.dataset.href, panel.dataset.place);
+        });
+
+        panel.addEventListener("focus", () => setActiveAccordion(idx));
+        panel.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            navigateWithCurtain(panel.dataset.href, panel.dataset.place);
+          }
+        });
+      });
+
+      syncAccordionState();
+    }
+
+    function syncAccordionState() {
+      document.querySelectorAll(".acc-panel").forEach((panel, i) => {
+        panel.classList.toggle("is-active", i === activeIndex);
+        panel.classList.toggle("tilt-left", i < activeIndex);
+        panel.classList.toggle("tilt-right", i > activeIndex);
+      });
+      ORGS.forEach((item, i) => {
+        const bar = document.getElementById("bar-" + item.id);
+        if (bar) bar.classList.toggle("active", i === activeIndex);
+      });
+    }
+
+    function setActiveAccordion(idx) {
+      if (idx < 0 || idx >= ORGS.length) return;
+      activeIndex = idx;
+      syncAccordionState();
+    }
+
+    function selectOrg(id) {
+      const idx = ORGS.findIndex(o => o.id === id);
+      if (idx !== -1) {
+        setViewMode("spotlight");
+        setActiveAccordion(idx);
+        document.getElementById("spotlightMode")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function stepOrg(dir) {
+      setActiveAccordion((activeIndex + dir + ORGS.length) % ORGS.length);
+    }
+
+    function renderAllCards(skillFilter = "all") {
+      document.getElementById("allCardsGrid").innerHTML = ORGS.map(o => {
+        const match = skillFilter === "all" || o.skills.includes(skillFilter);
+        return `
+          <article class="org-card glass ${match ? "" : "dimmed"}">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                ${logoMarkup(o)}
+                <span class="tag-pill">${o.period}</span>
+              </div>
+              <div>
+                <h3 style="font-size:1.1rem; font-weight:800;">${o.role}</h3>
+                <p style="font-size:0.8rem; font-weight:700; color:var(--pink-500); margin-top:2px;">${o.place}</p>
+              </div>
+              <p style="font-size:0.84rem; color:var(--slate);">${o.summary}</p>
+              <div class="tags-wrap">
+                ${o.tags.slice(0, 3).map(t => `<span class="tag-pill">${t}</span>`).join("")}
+              </div>
+            </div>
+            <a href="${o.href}" data-label="${o.shortPlace || o.place}" class="btn-cta" style="justify-content:center; width:100%;">${o.ctaLabel} &rarr;</a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setViewMode(mode) {
+      const isSpot = mode === "spotlight";
+      document.getElementById("spotlightMode").classList.toggle("hidden", !isSpot);
+      document.getElementById("gridMode").classList.toggle("hidden", isSpot);
+      document.getElementById("btnModeSpotlight").classList.toggle("active", isSpot);
+      document.getElementById("btnModeGrid").classList.toggle("active", !isSpot);
+    }
+
+    document.querySelectorAll(".skill-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".skill-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAllCards(btn.dataset.skill);
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("spotlightMode").classList.contains("hidden")) {
+        if (e.key === "ArrowRight") stepOrg(1);
+        if (e.key === "ArrowLeft") stepOrg(-1);
+      }
+    });
+
+    buildAccordionGallery();
+    renderAllCards("all");
+
+    // 4. EXACT Dashboard Twinkling Diamond Canvas
+    (function initDiamondCanvas() {
+      const canvas = document.getElementById("diamond-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+      const mouse = { x: null, y: null, radius: 155 };
+      const COLORS = ["#e11d8a", "#9333ea", "#38bdf8", "#f59e0b"];
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      function create() { const count = Math.min(58, Math.max(26, Math.floor((w*h)/23000))); stars = Array.from({length: count}, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, r: Math.random()*2.6+1.8, phase: Math.random()*Math.PI*2, sparkle: Math.random()>0.55, color: COLORS[Math.floor(Math.random()*COLORS.length)] })); }
+      function drawFourPointStar(x, y, size, color, alpha) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.beginPath(); for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.moveTo(0,-size*1.9); ctx.quadraticCurveTo(size*0.28,-size*0.28,size*1.9,0); } ctx.fill(); ctx.restore(); }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<stars.length;i++) {
+          const p = stars[i]; p.x += p.vx; p.y += p.vy; p.phase += 0.035;
+          if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+          const tw = 0.28 + 0.38*(0.5+0.5*Math.sin(p.phase));
+          if(p.sparkle) drawFourPointStar(p.x, p.y, p.r, p.color, tw);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.globalAlpha = tw; ctx.fill(); }
+          for (let j=i+1;j<stars.length;j++) {
+            const q = stars[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+            if(d<135){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="#c084fc"; ctx.globalAlpha=(1-d/135)*0.22; ctx.lineWidth=1; ctx.stroke(); }
+          }
+          if(mouse.x!==null&&mouse.y!==null){ const d=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(d<mouse.radius){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.strokeStyle="#e11d8a"; ctx.globalAlpha=(1-d/mouse.radius)*0.55; ctx.lineWidth=1.2; ctx.stroke(); } }
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
+      addEventListener("resize", () => { resize(); create(); });
+      resize(); create(); draw();
+    })();
+  </script>
+</body>
+</html>

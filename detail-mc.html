@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master of Ceremonies (MC) | Khairunnisa Najla</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='48%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='38' font-weight='800' fill='%231e3a8a'%3EN%3C/text%3E%3Ctext x='50' y='19' text-anchor='middle' font-size='13' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom Barbie Font (bartex-regular.ttf) */
+    @font-face {
+      font-family: "Bartex";
+      src: url("bartex-regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-400: #f472b6;
+      --pink-500: #e11d8a;
+      --purple-500: #7c3aed;
+      --sky-400: #38bdf8;
+      --gold: #f59e0b;
+      --plum: #2e1065;
+      --slate: #4b3b6b;
+      --muted: #6d5a8e;
+      --white: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --castle-dark: radial-gradient(360px 220px at 14% 18%, rgba(56, 189, 248, 0.30), transparent 65%), radial-gradient(380px 240px at 88% 82%, rgba(244, 63, 151, 0.36), transparent 65%), linear-gradient(135deg, #1e1b4b 0%, #581c87 52%, #9d174d 100%);
+      --shadow-jewel: 0 14px 36px -14px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(225, 29, 138, 0.12);
+      --shadow-hover: 0 22px 46px -16px rgba(225, 29, 138, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    /* EXACT Dashboard Background */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--plum);
+      background:
+        radial-gradient(880px 520px at 8% -4%, rgba(56, 189, 248, 0.28), transparent 56%),
+        radial-gradient(860px 520px at 92% 10%, rgba(225, 29, 138, 0.25), transparent 56%),
+        radial-gradient(760px 500px at 50% 62%, rgba(124, 58, 237, 0.2), transparent 64%),
+        linear-gradient(180deg, #eff8ff 0%, #fdf2f8 46%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #e11d8a, #fbbf24);
+      z-index: 1100; transition: width 0.08s linear;
+    }
+
+    #diamond-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .castle-backdrop {
+      position: fixed; top: 48px; right: -12px; width: min(540px, 88vw); height: 420px;
+      pointer-events: none; z-index: 0; opacity: 0.56;
+      filter: drop-shadow(0 0 32px rgba(225, 29, 138, 0.28));
+    }
+    @keyframes twinkleStar { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    .spire-star { transform-origin: center; transform-box: fill-box; animation: twinkleStar 2.4s ease-in-out infinite; }
+
+    .container { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Fixed Floating Mobile-Safe Navbar */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 999; padding: 0 16px; pointer-events: none; }
+    .detail-nav {
+      pointer-events: auto; max-width: 1160px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24); box-shadow: var(--shadow-jewel);
+      border-radius: 999px; padding: 9px 14px 9px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; }
+    .breadcrumb a { flex-shrink: 0; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--pink-500); }
+    .breadcrumb .divider { color: var(--pink-400); flex-shrink: 0; }
+    .breadcrumb .current { color: var(--pink-500); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      transition: all 0.22s ease; cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-pill-outline { background: rgba(255, 255, 255, 0.92); color: var(--plum); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-pill-outline:hover { border-color: var(--pink-500); color: var(--pink-500); }
+    .btn-pill-castle { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55); }
+    .btn-pill-castle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sound-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(239, 248, 255, 0.95), rgba(253, 242, 248, 0.95));
+      color: var(--plum); cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .sound-toggle-btn.is-on {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(124, 58, 237, 0.14));
+      color: var(--pink-500); box-shadow: 0 0 12px rgba(225, 29, 138, 0.24);
+    }
+
+    main { padding: 94px 0 64px; position: relative; z-index: 2; }
+
+    /* Bartex Display Headings */
+    .hero-title, .hero-title span, .section-title, .sec-head h2, .sec-head h2 span,
+    .swap-title, .swap-title span, #pageTransition > span:first-child {
+      font-family: "Bartex", "Poppins", cursive;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+    }
+    .hero-title, .hero-title span { line-height: 1.24; padding-right: 4px; }
+    #pageTransition > span:first-child { font-size: 2.35rem !important; }
+
+    /* 1. SPLIT-BENTO STAGE HERO */
+    .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: stretch; margin-bottom: 36px; }
+    .hero-main {
+      position: relative; border-radius: var(--radius-lg); padding: 32px 34px;
+      background:
+        radial-gradient(340px 200px at 95% 8%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(340px 220px at 8% 95%, rgba(225, 29, 138, 0.15), transparent 65%),
+        rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px); border: 1.5px solid rgba(225, 29, 138, 0.28); box-shadow: var(--shadow-jewel);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .badge-royal {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      background: var(--castle-dark); color: #fde68a; width: fit-content;
+    }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink-500); }
+    .hero-title { font-size: clamp(1.85rem, 3.2vw, 2.55rem); color: var(--plum); margin-top: 6px; }
+    .hero-title span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { font-size: 0.9rem; color: var(--slate); line-height: 1.72; margin-top: 10px; }
+
+    .hero-footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .hero-tag {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.94); color: var(--purple-500);
+      border: 1.5px solid rgba(124, 58, 237, 0.22);
+      transition: all 0.22s ease;
+    }
+    .hero-tag:hover { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; border-color: transparent; transform: translateY(-2px); }
+
+    .hero-impact {
+      border-radius: var(--radius-lg); padding: 26px; background: var(--castle-dark); color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.22); box-shadow: 0 22px 46px -18px rgba(88, 28, 135, 0.55);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-box { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 13px 14px; transition: all 0.24s ease; }
+    .kpi-box:hover { border-color: rgba(253, 230, 138, 0.78); transform: translateY(-4px) scale(1.03); }
+    .kpi-val { font-size: 1.42rem; font-weight: 800; color: #f9a8d4; line-height: 1.1; }
+    .kpi-val.sky { color: #7dd3fc; }
+    .kpi-val.gold { color: #fde68a; }
+    .kpi-label { font-size: 0.7rem; color: rgba(255, 255, 255, 0.84); margin-top: 3px; }
+    .scope-bar { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; display: flex; }
+
+    /* Section Head */
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .sec-head h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); color: var(--plum); line-height: 1.2; }
+    .sec-head h2 span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* 2. INTERACTIVE HOSTING STYLE SWITCHER */
+    .stage-section { margin-bottom: 44px; }
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .mode-tab {
+      font-family: inherit; text-align: left; cursor: pointer;
+      padding: 15px 18px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(124, 58, 237, 0.2); color: var(--plum);
+      display: flex; align-items: center; gap: 12px;
+      transition: all 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mode-tab:hover { border-color: var(--pink-500); transform: translateY(-3px); box-shadow: var(--shadow-jewel); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 14px 28px -12px rgba(225, 29, 138, 0.58);
+      transform: translateY(-3px);
+    }
+    .mode-ico {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 1.1rem; flex-shrink: 0; background: rgba(225, 29, 138, 0.12);
+    }
+    .mode-tab.active .mode-ico { background: rgba(255, 255, 255, 0.22); }
+    .mode-tab small { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.78; display: block; }
+    .mode-tab strong { font-size: 0.86rem; font-weight: 700; }
+
+    .stage-panel {
+      border-radius: 26px; padding: 26px 28px;
+      background:
+        radial-gradient(340px 180px at 96% 6%, rgba(56, 189, 248, 0.15), transparent 65%),
+        radial-gradient(340px 180px at 4% 96%, rgba(225, 29, 138, 0.13), transparent 65%),
+        rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(16px); border: 1.5px solid rgba(225, 29, 138, 0.28);
+      box-shadow: var(--shadow-jewel);
+      display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: stretch;
+      position: relative; overflow: hidden;
+    }
+    .stage-panel::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--sky-400), var(--pink-500), var(--purple-500), var(--gold));
+    }
+
+    .crystal-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .crystal-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(253, 242, 248, 0.82));
+      border: 1.5px solid rgba(124, 58, 237, 0.18); border-radius: 16px; padding: 14px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .crystal-card::before {
+      content: ""; position: absolute; top: 0; left: -120%; width: 70%; height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.85), rgba(244, 114, 182, 0.18), transparent);
+      transform: skewX(-20deg); transition: left 0.65s ease; pointer-events: none;
+    }
+    .crystal-card::after {
+      content: "✦"; position: absolute; top: 8px; right: 11px;
+      font-size: 0.74rem; color: var(--gold); opacity: 0; transform: scale(0.5); transition: all 0.25s ease;
+    }
+    .crystal-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--pink-500); box-shadow: 0 14px 26px -14px rgba(225, 29, 138, 0.36); }
+    .crystal-card:hover::before { left: 150%; }
+    .crystal-card:hover::after { opacity: 1; transform: scale(1.1); }
+    .crystal-card h4 { font-size: 0.83rem; font-weight: 700; color: var(--plum); display: flex; align-items: center; gap: 6px; }
+    .crystal-card p { font-size: 0.75rem; color: var(--muted); line-height: 1.52; margin-top: 4px; }
+
+    .cue-card {
+      border-radius: 20px; padding: 22px; background: var(--castle-dark); color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .cue-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .cue-item {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 13px; padding: 10px 12px; display: flex; align-items: flex-start; gap: 9px;
+      font-size: 0.79rem; color: rgba(255, 255, 255, 0.92); transition: all 0.22s ease;
+    }
+    .cue-item:hover { background: rgba(255, 255, 255, 0.18); border-color: #fde68a; transform: translateX(4px); }
+    .cue-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cue-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.69rem; font-weight: 700; background: rgba(255, 255, 255, 0.14); color: #bae6fd; border: 1px solid rgba(186, 230, 253, 0.35); }
+
+    /* 3. REACT BITS CARD SWAP — BARBIE DIAMOND CASTLE EDITION */
+    .swap-section { position: relative; z-index: 2; padding: 4px 0 18px; }
+    .swap-showcase {
+      position: relative;
+      border-radius: 28px;
+      padding: 32px 32px 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(253, 242, 248, 0.24) 48%, rgba(239, 248, 255, 0.28) 100%);
+      backdrop-filter: blur(10px) saturate(1.25);
+      -webkit-backdrop-filter: blur(10px) saturate(1.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 20px 44px -20px rgba(124, 58, 237, 0.22),
+        0 0 0 1px rgba(225, 29, 138, 0.12),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -24px 40px -24px rgba(244, 114, 182, 0.14);
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .swap-showcase::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(360px 180px at 14% 0%, rgba(255, 255, 255, 0.45), transparent 65%),
+        radial-gradient(340px 200px at 88% 100%, rgba(56, 189, 248, 0.14), transparent 65%);
+      z-index: 0;
+    }
+
+    .swap-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 3;
+    }
+    .swap-title {
+      font-size: clamp(1.65rem, 2.9vw, 2.25rem);
+      color: var(--plum);
+      line-height: 1.18;
+      margin-top: 4px;
+    }
+    .swap-title span {
+      background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .swap-desc {
+      font-size: 0.86rem;
+      color: var(--slate);
+      line-height: 1.68;
+    }
+
+    .swap-active-box {
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(253, 242, 248, 0.36));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 24px -14px rgba(124, 58, 237, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .swap-active-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .swap-active-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--pink-500);
+    }
+    .swap-counter {
+      font-size: 0.74rem; font-weight: 800; color: var(--purple-500);
+      background: rgba(124, 58, 237, 0.1);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .swap-active-title {
+      font-size: 0.94rem; font-weight: 700; color: var(--plum); line-height: 1.3;
+    }
+    .swap-progress-track {
+      width: 100%; height: 4px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14);
+      overflow: hidden;
+    }
+    .swap-progress-fill {
+      height: 100%; width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky-400), var(--pink-500), var(--purple-500));
+    }
+
+    .swap-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .swap-nav-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid rgba(124, 58, 237, 0.25);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--plum);
+      font-size: 1.1rem; font-weight: 700;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .swap-nav-btn:hover {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .swap-dots {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .swap-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(124, 58, 237, 0.24);
+      cursor: pointer;
+      transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease;
+    }
+    .swap-dot:hover { background: var(--pink-400); }
+    .swap-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--pink-500), var(--purple-500));
+    }
+
+    /* 3D Card Swap Stage */
+    .swap-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .swap-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.28s ease-out;
+    }
+
+    .swap-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(253, 242, 248, 0.94));
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 22px 44px -16px rgba(46, 16, 101, 0.34), 0 0 0 1px rgba(225, 29, 138, 0.18);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transform-origin: center center;
+      transition:
+        transform 0.64s cubic-bezier(0.34, 1.32, 0.64, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease,
+        border-color 0.25s ease,
+        box-shadow 0.3s ease;
+    }
+    .swap-card.no-transition {
+      transition: none !important;
+    }
+    .swap-card.is-front {
+      cursor: grab;
+      border-color: rgba(225, 29, 138, 0.65);
+      box-shadow: 0 26px 52px -16px rgba(225, 29, 138, 0.38), 0 0 0 1.5px rgba(255, 255, 255, 0.95) inset;
+    }
+    .swap-card.is-front.is-dragging {
+      cursor: grabbing;
+      transition: none !important;
+    }
+    .swap-card.is-dropping {
+      transition:
+        transform 0.44s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.38s ease !important;
+      pointer-events: none;
+    }
+
+    .swap-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      background: var(--castle-dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+    .swap-card-bar-left {
+      display: flex; align-items: center; gap: 7px; min-width: 0;
+    }
+    .swap-dots-mini {
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .swap-dots-mini i {
+      width: 7px; height: 7px; border-radius: 50%; display: block;
+    }
+    .swap-card-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: #fff;
+    }
+    .swap-card-idx {
+      font-size: 0.65rem; font-weight: 700; color: #fde68a;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px; border-radius: 999px; flex-shrink: 0;
+    }
+
+    .swap-card-media {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: linear-gradient(135deg, #fce7f3, #e0f2fe);
+      overflow: hidden;
+    }
+    .swap-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transition: transform 0.45s ease;
+    }
+    .swap-card.is-front:hover .swap-card-media img {
+      transform: scale(1.04);
+    }
+    .swap-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: rgba(46, 16, 101, 0.8);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .swap-card.is-front .swap-zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 1600; background: rgba(20, 14, 48, 0.92); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .lightbox-backdrop.open { opacity: 1; pointer-events: auto; }
+    .lightbox-box { width: 100%; max-width: 860px; background: #fff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
+    .lightbox-top { background: var(--castle-dark); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .close-circle { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14); color: #fff; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
+    .lightbox-img-wrap { position: relative; background: #140e30; display: flex; align-items: center; justify-content: center; max-height: 68vh; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 68vh; object-fit: contain; display: block; }
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(46, 16, 101, 0.72); color: #fff;
+      font-size: 1.2rem; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.2s ease;
+    }
+    .lb-arrow:hover { background: var(--pink-500); border-color: #fff; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lightbox-foot { padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    #backToTop {
+      position: fixed; right: 18px; bottom: 20px; z-index: 950;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(225, 29, 138, 0.38);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    footer { border-top: 1px solid rgba(225, 29, 138, 0.22); padding: 24px 20px 10px; max-width: 1160px; margin: 28px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    footer strong { color: var(--pink-500); }
+
+    /* OPSI 1 Barbie Curtain */
+    #pageTransition {
+      position: fixed; inset: 0; z-index: 2000; background: var(--castle-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      transition: transform 0.65s cubic-bezier(.77,0,.18,1);
+    }
+    #pageTransition.hide { transform: translateY(-100%); pointer-events: none; }
+    .pt-bar-track { width: 150px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 4px; }
+    .pt-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fde68a, #38bdf8); background-size: 200% 100%; animation: ptShimmer 1.3s linear infinite; }
+    @keyframes ptShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    @media (max-width: 960px) {
+      .hero-grid, .stage-panel, .swap-showcase { grid-template-columns: 1fr; }
+      .mode-tabs { grid-template-columns: 1fr; }
+      .swap-showcase { padding: 24px 22px; gap: 16px; }
+      .swap-stage-wrap { height: 360px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .nav-wrap { padding: 0 10px; top: 8px; }
+      .detail-nav { padding: 8px 10px 8px 13px; gap: 6px; }
+      .breadcrumb { font-size: 0.75rem; }
+      .btn-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .sound-toggle-btn { padding: 6px 8px; font-size: 0.72rem; }
+      .hero-main, .hero-impact, .stage-panel { padding: 20px; }
+      .crystal-cards { grid-template-columns: 1fr; }
+      .swap-showcase { border-radius: 22px; padding: 18px 14px 20px; gap: 12px; }
+      .swap-stage-wrap { height: 296px; }
+      .swap-card { border-radius: 16px; }
+      .swap-card-bar { padding: 7px 10px; }
+      .swap-card-label { font-size: 0.66rem; }
+      .swap-card-idx { font-size: 0.6rem; padding: 2px 6px; }
+      .swap-zoom-hint { font-size: 0.6rem; padding: 3px 8px; right: 7px; bottom: 7px; }
+      .swap-nav-btn { width: 32px; height: 32px; font-size: 0.96rem; }
+      .swap-dot { width: 7px; height: 7px; }
+      .swap-dot.active { width: 20px; }
+      .lb-arrow { width: 34px; height: 34px; font-size: 1rem; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- OPSI 1 BARBIE CURTAIN -->
+  <div id="pageTransition">
+    <span style="font-size:1.95rem; font-weight:800; color:#fff;">Nisa<span style="color:#f472b6;">.</span></span>
+    <span id="ptLabel" style="font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#fde68a;">Master of Ceremonies</span>
+    <div class="pt-bar-track"><div class="pt-bar-fill"></div></div>
+  </div>
+
+  <!-- EXACT DASHBOARD BACKGROUND -->
+  <canvas id="diamond-canvas"></canvas>
+  <svg class="castle-backdrop" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="castleBody" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.94"/>
+        <stop offset="45%" stop-color="#fbcfe8" stop-opacity="0.88"/>
+        <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.64"/>
+        <stop offset="100%" stop-color="#fdf2f8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e11d8a" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.72"/>
+      </linearGradient>
+      <radialGradient id="castleAura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+        <stop offset="52%" stop-color="#f472b6" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="315" cy="195" r="195" fill="url(#castleAura)"/>
+    <ellipse cx="185" cy="378" rx="95" ry="26" fill="#ffffff" fill-opacity="0.72"/>
+    <ellipse cx="320" cy="388" rx="135" ry="30" fill="#ffffff" fill-opacity="0.82"/>
+    <ellipse cx="445" cy="375" rx="85" ry="24" fill="#ffffff" fill-opacity="0.72"/>
+    <polygon points="155,148 142,202 168,202" fill="url(#castleRoof)"/>
+    <rect x="145" y="202" width="20" height="170" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <polygon points="222,94 202,166 242,166" fill="url(#castleRoof)"/>
+    <rect x="206" y="166" width="32" height="210" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M217 205 C217 195, 227 195, 227 205 L227 224 L217 224 Z" fill="#ffffff" fill-opacity="0.85"/>
+    <line x1="312" y1="18" x2="312" y2="42" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="312,34 282,132 342,132" fill="url(#castleRoof)"/>
+    <rect x="286" y="132" width="52" height="250" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.88"/>
+    <path d="M303 176 C303 162, 321 162, 321 176 L321 206 L303 206 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M298 242 C298 224, 326 224, 326 242 L326 286 L298 286 Z" fill="#f472b6" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.75"/>
+    <path d="M296 318 C296 298, 328 298, 328 318 L328 372 L296 372 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#ffffff" stroke-opacity="0.7"/>
+    <rect x="238" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <rect x="338" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <polygon points="402,98 382,168 422,168" fill="url(#castleRoof)"/>
+    <rect x="386" y="168" width="32" height="208" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <polygon points="468,154 454,206 482,206" fill="url(#castleRoof)"/>
+    <rect x="457" y="206" width="22" height="166" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <text x="305" y="24" fill="#fbbf24" font-size="16" class="spire-star">✦</text>
+    <text x="216" y="88" fill="#e11d8a" font-size="14" class="spire-star" style="animation-delay:-0.9s;">✦</text>
+    <text x="396" y="92" fill="#38bdf8" font-size="15" class="spire-star" style="animation-delay:-1.6s;">✦</text>
+    <text x="148" y="140" fill="#a855f7" font-size="12" class="spire-star" style="animation-delay:-0.4s;">✦</text>
+    <text x="462" y="146" fill="#fbbf24" font-size="13" class="spire-star" style="animation-delay:-2.1s;">✦</text>
+  </svg>
+
+  <!-- FIXED FLOATING TOP NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="detail-nav">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="divider">/</span>
+        <span class="current">Master of Ceremonies</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle-btn is-on" id="soundToggleBtn" aria-label="Toggle Castle Music">🔊 ON</button>
+        <a href="index.html?tab=speak#credentials" class="btn-pill btn-pill-outline">&larr; Back<span class="hide-sm"> to Credentials</span></a>
+        <a href="index.html#contact" class="btn-pill btn-pill-castle">Contact<span class="hide-sm"> Me</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <div class="container">
+      <!-- 1. SPLIT-BENTO STAGE HERO -->
+      <section class="hero-grid">
+        <div class="hero-main">
+          <div>
+            <span class="badge-royal">🎤 PUBLIC SPEAKING &amp; HOSTING</span>
+            <p class="eyebrow" style="margin-top:14px;">Bringing Energy, Flow &amp; Professionalism to Every Stage</p>
+            <h1 class="hero-title">Master of <span>Ceremonies</span> (MC)</h1>
+            <p class="hero-desc">
+              With a strong passion for public speaking, I have hosted and guided the flow of diverse events — seamlessly shifting between <strong>strict, formal academic protocols</strong> and <strong>vibrant, energetic non-formal campus festivals</strong> while keeping audiences engaged and timelines sharp.
+            </p>
+          </div>
+          <div class="hero-footer-row">
+            <span class="hero-tag">🎩 Formal Protocol</span>
+            <span class="hero-tag">✨ Campus Festivals</span>
+            <span class="hero-tag">🎙️ Interactive Q&amp;A</span>
+            <span class="hero-tag">⏱️ Rundown Precision</span>
+          </div>
+        </div>
+
+        <aside class="hero-impact">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <small style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.14em;color:#fde68a;font-weight:700;">Stage Snapshot</small>
+              <h2 style="font-size:1.08rem;font-weight:800;">On-Stage Versatility</h2>
+            </div>
+            <span style="font-size:0.7rem;font-weight:700;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#bae6fd;">✦ Live Ready</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kpi-val">5+</div><p class="kpi-label">Events Hosted</p></div>
+            <div class="kpi-box"><div class="kpi-val gold">2-in-1</div><p class="kpi-label">Formal &amp; Non-Formal</p></div>
+            <div class="kpi-box"><div class="kpi-val sky">100%</div><p class="kpi-label">Interactive Engagement</p></div>
+            <div class="kpi-box"><div class="kpi-val">On-Cue</div><p class="kpi-label">Timeline &amp; Flow Control</p></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:rgba(255,255,255,0.85);"><span>Stage Balance</span><strong style="color:#fde68a;">Protocol • Energy • Poise</strong></div>
+            <div class="scope-bar">
+              <div style="width:35%;background:#e11d8a;"></div>
+              <div style="width:35%;background:#a855f7;"></div>
+              <div style="width:30%;background:#38bdf8;"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 2. INTERACTIVE HOSTING STYLE SWITCHER -->
+      <section class="stage-section">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Interactive Stage Modes</p>
+            <h2>Adaptable <span>Hosting Styles</span></h2>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);">Klik gaya panggung di bawah untuk melihat pendekatan MC-ku 🎤</p>
+        </div>
+
+        <div class="mode-tabs" id="modeTabs"></div>
+        <div class="stage-panel" id="stagePanel"></div>
+      </section>
+
+      <!-- 3. CARD SWAP DOCUMENTATION SHOWCASE (REACT BITS CARD SWAP — BARBIE EDITION) -->
+      <section class="swap-section" id="swapSection">
+        <div class="swap-showcase">
+          <div class="swap-info">
+            <div>
+              <p class="eyebrow">Stage Highlights</p>
+              <h2 class="swap-title">MC <span>Documentation Showcase</span></h2>
+              <p class="swap-desc">
+                 Swipe or fling the front card to switch moments, click a card in the background to bring it to the front, or click the front card to zoom in to full screen.
+              </p>
+            </div>
+
+            <div class="swap-active-box">
+              <div class="swap-active-top">
+                <span class="swap-active-badge">✦ Now Showing</span>
+                <span class="swap-counter" id="swapCounter">01 / 09</span>
+              </div>
+              <div class="swap-active-title" id="swapActiveTitle">MC Stage Moment #01</div>
+              <div class="swap-progress-track">
+                <div class="swap-progress-fill" id="swapProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="swap-controls-row">
+              <button type="button" class="swap-nav-btn" id="btnSwapPrev" aria-label="Previous card">&lsaquo;</button>
+              <button type="button" class="swap-nav-btn" id="btnSwapNext" aria-label="Next card">&rsaquo;</button>
+              <button type="button" class="btn-pill btn-pill-outline" id="btnSwapPause">⏸ Pause</button>
+              <button type="button" class="btn-pill btn-pill-castle" id="btnSwapZoom">🔍 Zoom</button>
+            </div>
+
+            <div class="swap-dots" id="swapDots" role="tablist" aria-label="Choose MC documentation photo"></div>
+          </div>
+
+          <div class="swap-stage-wrap" id="swapStage" aria-label="Interactive 3D Card Swap MC gallery">
+            <div class="swap-stack" id="swapStack"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Khairunnisa Najla. Designed with passion.</p>
+      <p><strong>Master of Ceremonies (MC)</strong> &bull; Public Speaking &amp; Stage Hosting</p>
+    </footer>
+  </main>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <div>
+          <small id="lbTag" style="color:#fde68a;font-weight:700;letter-spacing:0.12em;">MASTER OF CEREMONIES</small>
+          <h4 id="lbTitle" style="font-size:1rem;font-weight:700;">MC Stage Moment</h4>
+        </div>
+        <button class="close-circle" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous photo">&lsaquo;</button>
+        <img id="lbImg" src="" alt="Zoomed MC Documentation" />
+        <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next photo">&rsaquo;</button>
+      </div>
+      <div class="lightbox-foot">
+        <p id="lbDesc" style="font-size:0.84rem;color:var(--slate);flex:1;min-width:180px;"></p>
+        <button class="btn-pill btn-pill-castle" onclick="closeLightbox()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // 0. Opsi 1 Page Curtain Transition
+    (function initPageTransition() {
+      const pt = document.getElementById("pageTransition");
+      const ptLabel = document.getElementById("ptLabel");
+      if (!pt) return;
+      window.addEventListener("load", () => setTimeout(() => pt.classList.add("hide"), 520));
+      setTimeout(() => pt.classList.add("hide"), 900);
+      document.addEventListener("click", e => {
+        const link = e.target.closest('a[href*=".html"]');
+        if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        const href = link.getAttribute("href");
+        if (ptLabel) ptLabel.textContent = "Opening " + (link.textContent.trim().replace(/[←→]/g, "").trim() || "Page") + "...";
+        pt.style.transition = "none"; pt.style.transform = "translateY(100%)";
+        void pt.offsetWidth; pt.style.transition = "";
+        pt.classList.remove("hide"); pt.style.transform = "translateY(0%)";
+        setTimeout(() => { window.location.href = href; }, 440);
+      });
+    })();
+
+    // 1. Auto-Start Upbeat Royal Castle Waltz + Crystal Click Sound
+    (function initSound() {
+      const btn = document.getElementById("soundToggleBtn");
+      let ctx = null, isPlaying = false, userMuted = localStorage.getItem("nisa_barbie_sound") === "off", timer = null, step = 0;
+      const melody = [783.99,987.77,1174.66,1318.51,1174.66,987.77,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1318.51,1567.98,1479.98,1318.51,1174.66,1046.50,1174.66,987.77,880.00,783.99,987.77];
+      const bass = [196,293.66,392,261.63,329.63,392,220,329.63,440,196,293.66,392,293.66,369.99,440,246.94,369.99,493.88,261.63,329.63,392,293.66,220,196];
+      function ensureCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(f, d, t, v) {
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d + 0.03);
+      }
+      function clickSfx() {
+        const c = ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1480, now); o.frequency.exponentialRampToValueAtTime(2200, now + 0.045);
+        g.gain.setValueAtTime(0.055, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.07);
+      }
+      function syncBtn() { btn.classList.toggle("is-on", isPlaying); btn.textContent = isPlaying ? "🔊 ON" : "🔇 OFF"; }
+      function start() {
+        const c = ensureCtx(); if (!c || isPlaying) return;
+        isPlaying = true; userMuted = false; localStorage.setItem("nisa_barbie_sound", "on"); syncBtn();
+        (function loop() {
+          if (!isPlaying) return;
+          const i = step % melody.length;
+          tone(melody[i], 0.36, "triangle", 0.03);
+          if (i % 3 === 0) { tone(melody[i] * 2, 0.24, "sine", 0.011); tone(bass[i], 0.4, "sine", 0.028); }
+          else tone(bass[i], 0.22, "triangle", 0.015);
+          step++; timer = setTimeout(loop, 310);
+        })();
+      }
+      function stop() { isPlaying = false; userMuted = true; clearTimeout(timer); localStorage.setItem("nisa_barbie_sound", "off"); syncBtn(); }
+      btn.addEventListener("click", () => { clickSfx(); isPlaying ? stop() : start(); });
+      document.addEventListener("click", e => { if (e.target.closest("button, a") && !e.target.closest("#soundToggleBtn")) clickSfx(); });
+      if (!userMuted) {
+        start();
+        const unlock = () => {
+          if (!userMuted && ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          else if (!userMuted && !isPlaying) start();
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+      } else { syncBtn(); }
+    })();
+
+    // 2. Interactive Hosting Style Switcher
+    const MODES = [
+      {
+        num: "Style 01",
+        tab: "Formal & Academic",
+        icon: "🎩",
+        title: "Ceremonial Precision & VIP Protocol",
+        lead: "Delivering dignified, articulate hosting for institutional ceremonies, university seminars, and official welcoming sessions.",
+        cards: [
+          { icon: "🏛️", title: "VIP & Protocol Accuracy", detail: "Honoring formal titles, guest hierarchies, and ceremonial order with effortless grace." },
+          { icon: "⏱️", title: "Strict Rundown Control", detail: "Keeping every keynote, speech, and transition right on schedule." }
+        ],
+        cueTitle: "Formal Stage Cue Card",
+        cues: [
+          "Warm, composed vocal projection with crisp articulation",
+          "Seamless coordination with stage managers & protocol teams",
+          "Graceful recovery for sudden schedule or speaker adjustments"
+        ],
+        pills: ["Institutional Events", "Academic Seminars", "VIP Etiquette"]
+      },
+      {
+        num: "Style 02",
+        tab: "Non-Formal & Festivals",
+        icon: "✨",
+        title: "Vibrant Energy & Crowd Connection",
+        lead: "Igniting excitement for campus festivals, community service programs, and student gatherings with natural warmth and playful pacing.",
+        cards: [
+          { icon: "🎉", title: "Ice-Breaking & Games", detail: "Building instant rapport and energizing participants between sessions." },
+          { icon: "💬", title: "Natural Banter & Flow", detail: "Reading the room dynamically to keep momentum lively from opening to closing." }
+        ],
+        cueTitle: "Festival Stage Cue Card",
+        cues: [
+          "Upbeat, expressive tone tailored for Gen-Z & campus crowds",
+          "Interactive call-and-response moments to lift audience energy",
+          "Smooth bridging between entertainment, games, and prize segments"
+        ],
+        pills: ["Campus Festivals", "Community Events", "Crowd Engagement"]
+      },
+      {
+        num: "Style 03",
+        tab: "Interactive & Live",
+        icon: "🎙️",
+        title: "Two-Way Dialogue & Camera Confidence",
+        lead: "Connecting both in-person audiences and online viewers through engaging Q&A moderation, live broadcasts, and spontaneous improvisation.",
+        cards: [
+          { icon: "📱", title: "Camera-Ready Delivery", detail: "Comfortable hosting hybrid sessions and live social media broadcasts." },
+          { icon: "⚡", title: "Quick Improvisation", detail: "Turning technical pauses or surprise cues into engaging, stress-free moments." }
+        ],
+        cueTitle: "Live Hosting Cue Card",
+        cues: [
+          "Active listening during speaker Q&As and panel discussions",
+          "High adaptability under live production cues & countdowns",
+          "Clear call-to-actions that boost audience participation"
+        ],
+        pills: ["Live Broadcast", "Q&A Moderation", "Improvisation"]
+      }
+    ];
+
+    const modeTabs = document.getElementById("modeTabs");
+    const stagePanel = document.getElementById("stagePanel");
+    let activeMode = 0;
+
+    function renderModes() {
+      modeTabs.innerHTML = MODES.map((m, i) => `
+        <button type="button" class="mode-tab ${i === activeMode ? "active" : ""}" data-mode="${i}">
+          <span class="mode-ico">${m.icon}</span>
+          <span>
+            <small>${m.num}</small>
+            <strong>${m.tab}</strong>
+          </span>
+        </button>
+      `).join("");
+
+      const m = MODES[activeMode];
+      stagePanel.innerHTML = `
+        <div>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:0.7rem;font-weight:700;background:rgba(225,29,138,0.12);color:var(--pink-500);">${m.icon} ${m.num}</span>
+          <h3 style="font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:800;color:var(--plum);margin-top:8px;">${m.title}</h3>
+          <p style="font-size:0.87rem;color:var(--slate);line-height:1.68;margin-top:6px;">${m.lead}</p>
+          <div class="crystal-cards">
+            ${m.cards.map(k => `
+              <div class="crystal-card">
+                <h4><span>${k.icon}</span> ${k.title}</h4>
+                <p>${k.detail}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <aside class="cue-card">
+          <div>
+            <small style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.14em;color:#fde68a;font-weight:700;">On-Stage Signature</small>
+            <h4 style="font-size:1.05rem;font-weight:800;margin-top:4px;">${m.cueTitle}</h4>
+          </div>
+          <ul class="cue-list">
+            ${m.cues.map(c => `<li class="cue-item"><span style="color:#fde68a;font-weight:800;">✦</span><span>${c}</span></li>`).join("")}
+          </ul>
+          <div class="cue-pills">
+            ${m.pills.map(p => `<span class="cue-pill">${p}</span>`).join("")}
+          </div>
+        </aside>
+      `;
+    }
+
+    modeTabs.addEventListener("click", e => {
+      const b = e.target.closest("[data-mode]");
+      if (!b) return;
+      activeMode = parseInt(b.dataset.mode, 10);
+      renderModes();
+    });
+    renderModes();
+
+    // 3. EXACT Original MC Filenames in React Bits Card Swap (3D Stack + Drop-to-Back + Fling + Parallax + Hover Spread)
+    const MC_PHOTOS = [
+      { src: "foto-dokum-mc.jpeg", title: "MC Stage Moment #01" },
+      { src: "foto-dokum-mc2.jpeg", title: "MC Stage Moment #02" },
+      { src: "foto-dokum-mc3.jpeg", title: "MC Stage Moment #03" },
+      { src: "foto-dokum-mc4.jpeg", title: "MC Stage Moment #04" },
+      { src: "foto-dokum-mc6.jpeg", title: "MC Stage Moment #05" },
+      { src: "foto-dokum-mc7.jpeg", title: "MC Stage Moment #06" },
+      { src: "foto-dokum-mc9.jpeg", title: "MC Stage Moment #07" },
+      { src: "foto-dokum-mc10.jpeg", title: "MC Stage Moment #08" },
+      { src: "foto-dokum-mc11.jpeg", title: "MC Stage Moment #09" }
+    ];
+
+    function makeFallbackSvg(src, idx) {
+      const num = String(idx + 1).padStart(2, "0");
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fce7f3"/><stop offset="50%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#bg)"/><text x="50%" y="44%" dominant-baseline="middle" text-anchor="middle" fill="#e11d8a" font-family="Poppins,sans-serif" font-size="22" font-weight="800">MC Stage Moment #${num}</text><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" fill="#6d5a8e" font-family="Poppins,sans-serif" font-size="13" font-weight="600">${src}</text></svg>`
+      );
+    }
+
+    let currentLbIndex = 0;
+
+    function openLightboxAt(idx) {
+      const n = MC_PHOTOS.length;
+      currentLbIndex = ((idx % n) + n) % n;
+      const item = MC_PHOTOS[currentLbIndex];
+      const imgEl = document.querySelector(`.swap-card[data-idx="${currentLbIndex}"] img`);
+      document.getElementById("lbTag").textContent = `MASTER OF CEREMONIES • ${String(currentLbIndex + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbImg").src = imgEl ? imgEl.src : item.src;
+      document.getElementById("lbDesc").textContent = "Master of Ceremonies (MC) — Bringing Energy, Flow, and Professionalism to Every Stage.";
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    document.getElementById("lbPrev").addEventListener("click", () => openLightboxAt(currentLbIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightboxAt(currentLbIndex + 1));
+    document.addEventListener("keydown", e => {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") openLightboxAt(currentLbIndex - 1);
+      else if (e.key === "ArrowRight") openLightboxAt(currentLbIndex + 1);
+    });
+
+    (function initCardSwap() {
+      const stage = document.getElementById("swapStage");
+      const stack = document.getElementById("swapStack");
+      const dotsWrap = document.getElementById("swapDots");
+      const counterEl = document.getElementById("swapCounter");
+      const titleEl = document.getElementById("swapActiveTitle");
+      const progressFill = document.getElementById("swapProgressFill");
+      const btnPrev = document.getElementById("btnSwapPrev");
+      const btnNext = document.getElementById("btnSwapNext");
+      const btnPause = document.getElementById("btnSwapPause");
+      const btnZoom = document.getElementById("btnSwapZoom");
+
+      const N = MC_PHOTOS.length;
+      const VISIBLE = 4;
+      const DELAY = 3800;
+
+      // Render cards
+      stack.innerHTML = MC_PHOTOS.map((p, i) => `
+        <article class="swap-card" data-idx="${i}" tabindex="0" role="button" aria-label="View ${p.title}">
+          <div class="swap-card-bar">
+            <div class="swap-card-bar-left">
+              <span class="swap-dots-mini">
+                <i style="background:#f472b6;"></i>
+                <i style="background:#c084fc;"></i>
+                <i style="background:#38bdf8;"></i>
+              </span>
+              <span class="swap-card-label">${p.title}</span>
+            </div>
+            <span class="swap-card-idx">${String(i + 1).padStart(2, "0")}/${String(N).padStart(2, "0")}</span>
+          </div>
+          <div class="swap-card-media">
+            <img src="${p.src}" alt="${p.title}" loading="lazy" />
+            <span class="swap-zoom-hint">🔍 Tap to Zoom</span>
+          </div>
+        </article>
+      `).join("");
+
+      const cardEls = Array.from(stack.querySelectorAll(".swap-card"));
+      cardEls.forEach((el, i) => {
+        const img = el.querySelector("img");
+        img.addEventListener("error", () => { img.src = makeFallbackSvg(MC_PHOTOS[i].src, i); }, { once: true });
+      });
+
+      // Render dots
+      dotsWrap.innerHTML = MC_PHOTOS.map((_, i) => `
+        <button type="button" class="swap-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="Show photo ${i + 1}"></button>
+      `).join("");
+      const dotEls = Array.from(dotsWrap.querySelectorAll(".swap-dot"));
+
+      // Order array: order[0] is front card index
+      let order = MC_PHOTOS.map((_, i) => i);
+      let isAnimating = false;
+      let isHovered = false;
+      let isPaused = false;
+      let introDone = false;
+
+      // Responsive layout metrics
+      let cfg = { cardW: 360, cardH: 266, distX: 34, distY: 34, depth: 72, skew: 5.5, offsetX: -48, offsetY: 42 };
+
+      function computeLayout() {
+        const w = stage.clientWidth || 520;
+        if (w >= 540) {
+          cfg = { cardW: 360, cardH: 264, distX: 34, distY: 34, depth: 74, skew: 5.5, offsetX: -50, offsetY: 44 };
+        } else if (w >= 390) {
+          const cw = Math.min(300, Math.round(w - 92));
+          cfg = { cardW: cw, cardH: Math.round(cw * 0.74), distX: 22, distY: 24, depth: 58, skew: 4.5, offsetX: -32, offsetY: 32 };
+        } else {
+          const cw = Math.max(206, Math.min(244, Math.round(w - 64)));
+          cfg = { cardW: cw, cardH: Math.round(cw * 0.74), distX: 16, distY: 19, depth: 46, skew: 3.8, offsetX: -24, offsetY: 26 };
+        }
+        cardEls.forEach(el => {
+          el.style.width = cfg.cardW + "px";
+          el.style.height = cfg.cardH + "px";
+        });
+        applySlots(true);
+      }
+
+      function slotTransform(slotIdx, spread) {
+        const clamped = Math.min(slotIdx, VISIBLE - 1);
+        const mult = spread ? 1.12 : 1;
+        const x = cfg.offsetX + clamped * cfg.distX * mult;
+        const y = cfg.offsetY - clamped * cfg.distY * mult;
+        const z = -clamped * cfg.depth;
+        return `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) skewY(${cfg.skew}deg)`;
+      }
+
+      function syncMeta() {
+        const frontIdx = order[0];
+        counterEl.textContent = `${String(frontIdx + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
+        titleEl.textContent = MC_PHOTOS[frontIdx].title;
+        dotEls.forEach((d, i) => d.classList.toggle("active", i === frontIdx));
+      }
+
+      function applySlots(instant) {
+        order.forEach((cardIdx, slot) => {
+          const el = cardEls[cardIdx];
+          if (instant) el.classList.add("no-transition");
+          el.classList.toggle("is-front", slot === 0);
+          el.classList.remove("is-dropping");
+
+          if (!introDone) {
+            // Stacked neatly at front before intro fan-out
+            el.style.transform = slotTransform(0, false);
+            el.style.opacity = slot === 0 ? "1" : "0";
+          } else {
+            el.style.transform = slotTransform(slot, isHovered);
+            el.style.opacity = slot < VISIBLE ? String(Math.max(0.46, 1 - slot * 0.16)) : "0";
+          }
+
+          el.style.filter = slot === 0 ? "brightness(1)" : `brightness(${(1 - Math.min(slot, 3) * 0.065).toFixed(2)})`;
+          el.style.zIndex = String(N - slot);
+          el.style.pointerEvents = slot < VISIBLE ? "auto" : "none";
+
+          if (instant) {
+            void el.offsetWidth;
+            el.classList.remove("no-transition");
+          }
+        });
+        syncMeta();
+      }
+
+      // Drop front card -> promote rest -> tuck dropped card to back
+      function swapNext(customDropX = 0) {
+        if (isAnimating || !introDone) return;
+        isAnimating = true;
+        resetProgress();
+
+        const frontIdx = order[0];
+        const frontEl = cardEls[frontIdx];
+        const rest = order.slice(1);
+
+        // 1. Drop front card smoothly downward
+        frontEl.classList.add("is-dropping");
+        frontEl.classList.remove("is-front");
+        const dropX = cfg.offsetX + customDropX;
+        const dropY = cfg.offsetY + 290;
+        const dropRot = customDropX >= 0 ? 7 : -7;
+        frontEl.style.transform = `translate(-50%, -50%) translate3d(${dropX}px, ${dropY}px, 40px) rotate(${dropRot}deg) skewY(${cfg.skew}deg)`;
+        frontEl.style.opacity = "0";
+        frontEl.style.zIndex = String(N + 2);
+
+        // 2. Promote remaining cards forward with spring stagger
+        setTimeout(() => {
+          order = [...rest, frontIdx];
+          rest.forEach((cardIdx, newSlot) => {
+            const el = cardEls[cardIdx];
+            el.classList.toggle("is-front", newSlot === 0);
+            el.style.transform = slotTransform(newSlot, isHovered);
+            el.style.opacity = newSlot < VISIBLE ? String(Math.max(0.46, 1 - newSlot * 0.16)) : "0";
+            el.style.filter = newSlot === 0 ? "brightness(1)" : `brightness(${(1 - Math.min(newSlot, 3) * 0.065).toFixed(2)})`;
+            el.style.zIndex = String(N - newSlot);
+            el.style.pointerEvents = newSlot < VISIBLE ? "auto" : "none";
+          });
+          syncMeta();
+        }, 85);
+
+        // 3. Tuck dropped card silently to back slot
+        setTimeout(() => {
+          frontEl.classList.remove("is-dropping");
+          frontEl.classList.add("no-transition");
+          frontEl.style.transform = slotTransform(N - 1, isHovered);
+          frontEl.style.opacity = "0";
+          frontEl.style.zIndex = "1";
+          frontEl.style.pointerEvents = "none";
+          void frontEl.offsetWidth;
+          frontEl.classList.remove("no-transition");
+          isAnimating = false;
+        }, 480);
+      }
+
+      function swapPrev() {
+        if (isAnimating || !introDone) return;
+        isAnimating = true;
+        resetProgress();
+
+        const lastIdx = order[N - 1];
+        const lastEl = cardEls[lastIdx];
+
+        // Position last card slightly below front, then glide into front
+        lastEl.classList.add("no-transition");
+        lastEl.style.transform = `translate(-50%, -50%) translate3d(${cfg.offsetX}px, ${cfg.offsetY + 210}px, 30px) rotate(-5deg) skewY(${cfg.skew}deg)`;
+        lastEl.style.opacity = "0";
+        lastEl.style.zIndex = String(N + 2);
+        void lastEl.offsetWidth;
+        lastEl.classList.remove("no-transition");
+
+        order = [lastIdx, ...order.slice(0, N - 1)];
+        requestAnimationFrame(() => {
+          applySlots(false);
+          setTimeout(() => { isAnimating = false; }, 520);
+        });
+      }
+
+      function bringCardToFront(targetIdx) {
+        if (isAnimating || !introDone) return;
+        const pos = order.indexOf(targetIdx);
+        if (pos <= 0) return;
+        resetProgress();
+        order = [...order.slice(pos), ...order.slice(0, pos)];
+        applySlots(false);
+      }
+
+      // Autoplay progress loop (pauses on hover or manual pause)
+      let elapsed = 0;
+      let lastTs = performance.now();
+      function resetProgress() {
+        elapsed = 0;
+        progressFill.style.width = "0%";
+      }
+      function autoplayTick(ts) {
+        const dt = Math.min(80, ts - lastTs);
+        lastTs = ts;
+        if (introDone && !isPaused && !isHovered && !isAnimating && !dragActive) {
+          elapsed += dt;
+          progressFill.style.width = Math.min(100, (elapsed / DELAY) * 100) + "%";
+          if (elapsed >= DELAY) {
+            swapNext(0);
+          }
+        }
+        requestAnimationFrame(autoplayTick);
+      }
+
+      // Hover spread + subtle 3D parallax
+      stage.addEventListener("mouseenter", () => {
+        isHovered = true;
+        if (introDone && !isAnimating) applySlots(false);
+      });
+      stage.addEventListener("mouseleave", () => {
+        isHovered = false;
+        stack.style.transform = "rotateX(0deg) rotateY(0deg)";
+        if (introDone && !isAnimating) applySlots(false);
+      });
+      stage.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse" || dragActive) return;
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        stack.style.transform = `rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
+      });
+
+      // Drag / Fling front card (keeps vertical touch scroll smooth)
+      let dragActive = false;
+      let dragLocked = false;
+      let didDrag = false;
+      let dragStartX = 0, dragStartY = 0, dragDx = 0, dragDy = 0;
+      let dragCardEl = null;
+
+      stack.addEventListener("pointerdown", e => {
+        if (isAnimating || !introDone) return;
+        const card = e.target.closest(".swap-card.is-front");
+        if (!card) return;
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        dragActive = true;
+        dragLocked = false;
+        didDrag = false;
+        dragCardEl = card;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragDx = 0;
+        dragDy = 0;
+      });
+
+      window.addEventListener("pointermove", e => {
+        if (!dragActive || !dragCardEl) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (!dragLocked) {
+          if (Math.abs(dx) > 7 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+            dragLocked = true;
+            didDrag = true;
+            dragCardEl.classList.add("is-dragging");
+          } else if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.4 && e.pointerType === "touch") {
+            // Allow normal vertical page scroll on touch
+            dragActive = false;
+            dragCardEl = null;
+            return;
+          } else {
+            return;
+          }
+        }
+        dragDx = dx;
+        dragDy = dy * 0.45;
+        const rot = Math.max(-14, Math.min(14, dx * 0.06));
+        dragCardEl.style.transform = `translate(-50%, -50%) translate3d(${(cfg.offsetX + dragDx).toFixed(1)}px, ${(cfg.offsetY + dragDy).toFixed(1)}px, 24px) rotate(${rot.toFixed(2)}deg) skewY(${cfg.skew}deg)`;
+      }, { passive: true });
+
+      function endDrag() {
+        if (!dragActive) return;
+        const el = dragCardEl;
+        const dx = dragDx;
+        const dy = dragDy;
+        const wasLocked = dragLocked;
+        dragActive = false;
+        dragLocked = false;
+        dragCardEl = null;
+
+        if (el) el.classList.remove("is-dragging");
+
+        if (wasLocked) {
+          if (Math.abs(dx) > 54 || dy > 54) {
+            swapNext(dx * 0.85);
+          } else {
+            applySlots(false);
+          }
+          setTimeout(() => { didDrag = false; }, 60);
+        }
+      }
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      // Click card: front -> zoom lightbox, behind -> bring to front
+      cardEls.forEach((el, i) => {
+        el.addEventListener("click", () => {
+          if (didDrag) return;
+          if (order[0] === i) {
+            openLightboxAt(i);
+          } else {
+            bringCardToFront(i);
+          }
+        });
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (order[0] === i) openLightboxAt(i);
+            else bringCardToFront(i);
+          }
+        });
+      });
+
+      // Control buttons
+      btnPrev.addEventListener("click", swapPrev);
+      btnNext.addEventListener("click", () => swapNext(0));
+      btnZoom.addEventListener("click", () => openLightboxAt(order[0]));
+      btnPause.addEventListener("click", () => {
+        isPaused = !isPaused;
+        btnPause.textContent = isPaused ? "▶ Play" : "⏸ Pause";
+      });
+      dotEls.forEach((dot, i) => dot.addEventListener("click", () => bringCardToFront(i)));
+
+      // Intro fan-out when scrolled into view
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(en => en.isIntersecting)) {
+          introDone = true;
+          applySlots(false);
+          io.disconnect();
+        }
+      }, { threshold: 0.16 });
+      io.observe(stage);
+      setTimeout(() => {
+        if (!introDone) { introDone = true; applySlots(false); }
+      }, 750);
+
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(computeLayout).observe(stage);
+      } else {
+        window.addEventListener("resize", computeLayout);
+      }
+
+      computeLayout();
+      requestAnimationFrame(autoplayTick);
+    })();
+
+    // 4. Scroll Progress + Back to Top
+    const topBtn = document.getElementById("backToTop");
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
+      topBtn.classList.toggle("visible", h.scrollTop > 260);
+    }, { passive: true });
+
+    // 5. EXACT Dashboard Twinkling Diamond Canvas
+    (function initDiamondCanvas() {
+      const canvas = document.getElementById("diamond-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+      const mouse = { x: null, y: null, radius: 155 };
+      const COLORS = ["#e11d8a", "#9333ea", "#38bdf8", "#f59e0b"];
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      function create() { const count = Math.min(58, Math.max(26, Math.floor((w*h)/23000))); stars = Array.from({length: count}, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, r: Math.random()*2.6+1.8, phase: Math.random()*Math.PI*2, sparkle: Math.random()>0.55, color: COLORS[Math.floor(Math.random()*COLORS.length)] })); }
+      function drawFourPointStar(x, y, size, color, alpha) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.beginPath(); for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.moveTo(0,-size*1.9); ctx.quadraticCurveTo(size*0.28,-size*0.28,size*1.9,0); } ctx.fill(); ctx.restore(); }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<stars.length;i++) {
+          const p = stars[i]; p.x += p.vx; p.y += p.vy; p.phase += 0.035;
+          if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+          const tw = 0.28 + 0.38*(0.5+0.5*Math.sin(p.phase));
+          if(p.sparkle) drawFourPointStar(p.x, p.y, p.r, p.color, tw);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.globalAlpha = tw; ctx.fill(); }
+          for (let j=i+1;j<stars.length;j++) {
+            const q = stars[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+            if(d<135){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="#c084fc"; ctx.globalAlpha=(1-d/135)*0.22; ctx.lineWidth=1; ctx.stroke(); }
+          }
+          if(mouse.x!==null&&mouse.y!==null){ const d=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(d<mouse.radius){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.strokeStyle="#e11d8a"; ctx.globalAlpha=(1-d/mouse.radius)*0.55; ctx.lineWidth=1.2; ctx.stroke(); } }
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
+      addEventListener("resize", () => { resize(); create(); });
+      resize(); create(); draw();
+    })();
+  </script>
+</body>
+</html>

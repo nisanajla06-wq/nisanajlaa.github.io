@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Officer - BeriSI | Khairunnisa Najla</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='48%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='38' font-weight='800' fill='%231e3a8a'%3EN%3C/text%3E%3Ctext x='50' y='19' text-anchor='middle' font-size='13' fill='%23ffffff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom Barbie Font (bartex-regular.ttf) */
+    @font-face {
+      font-family: "Bartex";
+      src: url("bartex-regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --pink-50: #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-400: #f472b6;
+      --pink-500: #e11d8a;
+      --purple-500: #7c3aed;
+      --sky-400: #38bdf8;
+      --gold: #f59e0b;
+      --plum: #2e1065;
+      --slate: #4b3b6b;
+      --muted: #6d5a8e;
+      --white: #ffffff;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --castle-dark: radial-gradient(360px 220px at 14% 18%, rgba(56, 189, 248, 0.30), transparent 65%), radial-gradient(380px 240px at 88% 82%, rgba(244, 63, 151, 0.36), transparent 65%), linear-gradient(135deg, #1e1b4b 0%, #581c87 52%, #9d174d 100%);
+      --shadow-jewel: 0 14px 36px -14px rgba(124, 58, 237, 0.22), 0 4px 12px -4px rgba(225, 29, 138, 0.12);
+      --shadow-hover: 0 22px 46px -16px rgba(225, 29, 138, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    /* EXACT Dashboard Background */
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--plum);
+      background:
+        radial-gradient(880px 520px at 8% -4%, rgba(56, 189, 248, 0.28), transparent 56%),
+        radial-gradient(860px 520px at 92% 10%, rgba(225, 29, 138, 0.25), transparent 56%),
+        radial-gradient(760px 500px at 50% 62%, rgba(124, 58, 237, 0.2), transparent 64%),
+        linear-gradient(180deg, #eff8ff 0%, #fdf2f8 46%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #e11d8a, #fbbf24);
+      z-index: 1100; transition: width 0.08s linear;
+    }
+
+    #diamond-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .castle-backdrop {
+      position: fixed; top: 48px; right: -12px; width: min(540px, 88vw); height: 420px;
+      pointer-events: none; z-index: 0; opacity: 0.56;
+      filter: drop-shadow(0 0 32px rgba(225, 29, 138, 0.28));
+    }
+    @keyframes twinkleStar { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    .spire-star { transform-origin: center; transform-box: fill-box; animation: twinkleStar 2.4s ease-in-out infinite; }
+
+    .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Fixed Floating Mobile-Safe Navbar */
+    .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 999; padding: 0 16px; pointer-events: none; }
+    .detail-nav {
+      pointer-events: auto; max-width: 1140px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24); box-shadow: var(--shadow-jewel);
+      border-radius: 999px; padding: 9px 14px 9px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; }
+    .breadcrumb a { flex-shrink: 0; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--pink-500); }
+    .breadcrumb .divider { color: var(--pink-400); flex-shrink: 0; }
+    .breadcrumb .current { color: var(--pink-500); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      transition: all 0.22s ease; cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-pill-soft { background: linear-gradient(135deg, rgba(225, 29, 138, 0.12), rgba(124, 58, 237, 0.12)); color: var(--pink-500); }
+    .btn-pill-outline { background: rgba(255, 255, 255, 0.92); color: var(--plum); border-color: rgba(124, 58, 237, 0.25); }
+    .btn-pill-outline:hover { border-color: var(--pink-500); color: var(--pink-500); }
+    .btn-pill-castle { background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; box-shadow: 0 6px 16px -6px rgba(225, 29, 138, 0.55); }
+    .btn-pill-castle:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .sound-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(239, 248, 255, 0.95), rgba(253, 242, 248, 0.95));
+      color: var(--plum); cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .sound-toggle-btn.is-on {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(124, 58, 237, 0.14));
+      color: var(--pink-500); box-shadow: 0 0 12px rgba(225, 29, 138, 0.24);
+    }
+
+    main { padding: 94px 0 64px; display: flex; flex-direction: column; gap: 52px; }
+
+    /* Bartex Display Headings */
+    .hero-title, .hero-title span, .section-title, .section-title span {
+      font-family: "Bartex", "Poppins", cursive;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+    }
+    .hero-title, .hero-title span { line-height: 1.18; padding-right: 4px; }
+    #pageTransition > span:first-child {
+      font-family: "Bartex", "Poppins", cursive !important;
+      font-weight: 400 !important;
+      font-size: 2.45rem !important;
+      letter-spacing: 0.02em;
+    }
+
+    /* Scroll Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       1. OPEN-AIR EDITORIAL HERO + ANIMATED TRACTION DECK
+       ============================================================ */
+    .hero-shell {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .badge-completed {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      background: var(--castle-dark); color: #fde68a;
+      box-shadow: 0 10px 22px -10px rgba(88, 28, 135, 0.5);
+    }
+    .badge-date {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(124, 58, 237, 0.22); color: var(--plum);
+    }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink-500); margin-bottom: 4px; }
+    .hero-title { font-size: clamp(2.1rem, 4.1vw, 3.1rem); color: var(--plum); }
+    .hero-title span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .hero-role-sub {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+      font-size: 0.86rem; font-weight: 700; color: var(--purple-500);
+      background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px);
+      padding: 6px 14px; border-radius: 999px; border: 1.5px solid rgba(124, 58, 237, 0.2);
+    }
+    .hero-desc { font-size: 0.92rem; color: var(--slate); max-width: 56ch; margin-top: 12px; line-height: 1.75; }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn-primary-castle {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-family: inherit; font-size: 0.83rem; font-weight: 700; border: none; cursor: pointer;
+      box-shadow: 0 12px 26px -10px rgba(225, 29, 138, 0.56); transition: all 0.24s ease;
+    }
+    .btn-primary-castle:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn-deck-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(225, 29, 138, 0.24);
+      color: var(--pink-500); font-family: inherit; font-size: 0.78rem; font-weight: 600;
+      transition: all 0.22s ease; cursor: pointer;
+    }
+    .btn-deck-chip:hover { border-color: var(--pink-500); background: #fff; transform: translateY(-2px); }
+
+    /* Hero Right: Crystal-Glass Traction Deck */
+    .hero-impact {
+      position: relative; border-radius: 28px; padding: 24px;
+      background: var(--castle-dark); color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 50px -20px rgba(88, 28, 135, 0.55);
+      display: flex; flex-direction: column; gap: 18px; overflow: hidden;
+    }
+    .impact-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .impact-head small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: #fde68a; font-weight: 700; display: block; }
+    .impact-head h2 { font-size: 1.08rem; font-weight: 800; }
+    .impact-chip { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); color: #bae6fd; white-space: nowrap; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px; padding: 13px 15px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, background 0.24s ease;
+    }
+    .kpi-box:hover { border-color: rgba(253, 230, 138, 0.78); transform: translateY(-4px) scale(1.03); background: rgba(255, 255, 255, 0.15); }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: #f9a8d4; line-height: 1.1; }
+    .kpi-val.sky { color: #7dd3fc; }
+    .kpi-val.gold { color: #fde68a; }
+    .kpi-label { font-size: 0.7rem; color: rgba(255, 255, 255, 0.84); margin-top: 3px; font-weight: 500; }
+
+    .scope-wrap { display: flex; flex-direction: column; gap: 7px; }
+    .scope-top { display: flex; justify-content: space-between; font-size: 0.72rem; color: rgba(255,255,255,0.85); }
+    .scope-top strong { color: #fde68a; }
+    .scope-bar { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; display: flex; }
+    .scope-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.7rem; color: rgba(255,255,255,0.86); }
+    .scope-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Flowing Traction Ticker */
+    .traction-ribbon {
+      margin-top: 22px;
+      border-radius: 999px;
+      padding: 10px 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.54), rgba(253, 242, 248, 0.62), rgba(239, 248, 255, 0.54));
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+    .traction-track { display: flex; align-items: center; gap: 24px; width: max-content; animation: ribbonSlide 22s linear infinite; }
+    .traction-ribbon:hover .traction-track { animation-play-state: paused; }
+    @keyframes ribbonSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .traction-item { display: inline-flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--plum); white-space: nowrap; }
+    .traction-star { color: var(--pink-500); }
+
+    /* Section Head */
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    .section-title { font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--plum); line-height: 1.2; }
+    .section-title span { background: linear-gradient(90deg, var(--pink-500), var(--purple-500), var(--sky-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .section-sub { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+
+    /* ============================================================
+       2. INTERACTIVE 3-STAGE PIPELINE (SPLIT-RAIL SPOTLIGHT)
+       ============================================================ */
+    .pipe-shell {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .pipe-rail { display: flex; flex-direction: column; gap: 10px; }
+    .pillar-tab {
+      position: relative; overflow: hidden;
+      font-family: inherit; text-align: left; padding: 16px 18px; border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      cursor: pointer; color: var(--plum);
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 8px 20px -14px rgba(124, 58, 237, 0.22);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pillar-tab:hover { transform: translateX(4px); border-color: rgba(225, 29, 138, 0.45); background: rgba(255, 255, 255, 0.88); }
+    .pillar-tab.active {
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 16px 30px -14px rgba(225, 29, 138, 0.6);
+      transform: translateX(6px);
+    }
+    .pillar-num {
+      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 0.78rem; font-weight: 800;
+      background: rgba(225, 29, 138, 0.12); color: var(--pink-500);
+    }
+    .pillar-tab.active .pillar-num { background: rgba(255, 255, 255, 0.22); color: #fde68a; }
+    .pillar-meta small { font-size: 0.66rem; font-weight: 700; opacity: 0.76; text-transform: uppercase; letter-spacing: 0.1em; display: block; }
+    .pillar-meta strong { font-size: 0.88rem; font-weight: 700; line-height: 1.25; }
+
+    .pipeline-stage {
+      position: relative; overflow: hidden;
+      border-radius: 28px; padding: 28px 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(253, 242, 248, 0.56) 55%, rgba(239, 248, 255, 0.62));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow-jewel), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .pipeline-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 80%) var(--my, 20%), rgba(244, 114, 182, 0.18), rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-in { animation: fadeSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .sparkle-list { list-style: none; display: grid; gap: 10px; position: relative; z-index: 2; }
+    .sparkle-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--slate); }
+    .sparkle-dot {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      display: grid; place-items: center; font-size: 0.7rem; font-weight: 800;
+      background: linear-gradient(135deg, rgba(225, 29, 138, 0.14), rgba(56, 189, 248, 0.18)); color: var(--pink-500);
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; position: relative; z-index: 2; }
+    .tag {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      background: rgba(255, 255, 255, 0.85); color: var(--plum); border: 1px solid rgba(225, 29, 138, 0.22);
+      transition: all 0.22s ease; cursor: default;
+    }
+    .tag:hover { transform: translateY(-2px) scale(1.05); background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff; border-color: transparent; }
+
+    /* ============================================================
+       3. DYNAMIC INTERACTIVE DOCUMENTATION SPOTLIGHT + 5-CARD DECK
+       ============================================================ */
+    .doc-spotlight-card {
+      position: relative;
+      border-radius: 28px;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(253, 242, 248, 0.44) 55%, rgba(239, 248, 255, 0.5));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-jewel), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+      display: grid;
+      grid-template-columns: 1.3fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .doc-stage-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 360px;
+      background: linear-gradient(135deg, #fff5fa, #f5f3ff, #f0f9ff);
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 36px -16px rgba(46, 16, 101, 0.26);
+      display: flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .doc-stage-frame:hover {
+      border-color: var(--pink-500);
+      box-shadow: var(--shadow-hover);
+    }
+    .doc-stage-frame img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 6px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .doc-stage-frame:hover img { transform: scale(1.03); }
+    .zoom-badge {
+      position: absolute; top: 12px; right: 12px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      background: rgba(46, 16, 101, 0.84); backdrop-filter: blur(6px);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .doc-stage-info {
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .doc-kicker-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .doc-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(225, 29, 138, 0.12); color: var(--pink-500);
+      border: 1px solid rgba(225, 29, 138, 0.24);
+    }
+    .doc-kicker.is-award {
+      background: var(--castle-dark); color: #fde68a; border-color: rgba(253, 230, 138, 0.4);
+    }
+    .doc-counter {
+      font-size: 0.74rem; font-weight: 800; color: var(--purple-500);
+      background: rgba(124, 58, 237, 0.1); padding: 4px 10px; border-radius: 999px;
+    }
+    .doc-stage-info h3 { font-size: clamp(1.22rem, 2.2vw, 1.55rem); font-weight: 800; color: var(--plum); line-height: 1.25; }
+    .doc-stage-info p { font-size: 0.88rem; color: var(--slate); line-height: 1.72; }
+    .doc-stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+    .doc-nav-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid rgba(124, 58, 237, 0.25);
+      background: rgba(255, 255, 255, 0.92); color: var(--plum);
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.22s ease;
+    }
+    .doc-nav-btn:hover {
+      border-color: var(--pink-500);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500));
+      color: #fff; transform: translateY(-1px);
+    }
+
+    /* 5-Card Interactive Deck Below Spotlight */
+    .doc-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .doc-thumb {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 0;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.84);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex; flex-direction: column;
+      box-shadow: 0 10px 24px -14px rgba(88, 28, 135, 0.24);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .doc-thumb:hover { transform: translateY(-5px); border-color: var(--pink-400); }
+    .doc-thumb.active {
+      transform: translateY(-6px);
+      border-color: var(--pink-500);
+      box-shadow: 0 18px 34px -14px rgba(225, 29, 138, 0.42);
+    }
+    .doc-thumb-img {
+      position: relative;
+      height: 112px;
+      width: 100%;
+      background: linear-gradient(135deg, #fce7f3, #e0f2fe);
+      overflow: hidden;
+    }
+    .doc-thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .doc-thumb:hover .doc-thumb-img img { transform: scale(1.06); }
+    .doc-thumb-num {
+      position: absolute; top: 6px; left: 6px;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 0.62rem; font-weight: 800;
+      background: rgba(46, 16, 101, 0.78); color: #fde68a;
+    }
+    .doc-thumb-label {
+      padding: 9px 10px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .doc-thumb-label small {
+      display: block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--pink-500);
+    }
+    .doc-thumb-label strong {
+      display: block; font-size: 0.74rem; font-weight: 700; color: var(--plum);
+      line-height: 1.25; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ============================================================
+       4. PROJECT OFFICER CERTIFICATE SHOWCASE
+       ============================================================ */
+    .cert-showcase {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(253, 242, 248, 0.52) 55%, rgba(239, 248, 255, 0.56));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      border-radius: 28px;
+      padding: 28px; box-shadow: var(--shadow-jewel);
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: center;
+    }
+    .cert-frame {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 2.5px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(135deg, #eff8ff, #fdf2f8, #f3e8ff);
+      min-height: 250px; display: flex; align-items: center; justify-content: center;
+      cursor: zoom-in; box-shadow: 0 14px 30px -14px rgba(124, 58, 237, 0.28);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cert-frame:hover { transform: translateY(-4px) scale(1.01); border-color: var(--pink-500); box-shadow: var(--shadow-hover); }
+    .cert-frame img { width: 100%; height: 270px; object-fit: contain; display: block; padding: 10px; }
+
+    /* Fullscreen Lightbox */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 1600; background: rgba(20, 14, 48, 0.92); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .lightbox-backdrop.open { opacity: 1; pointer-events: auto; }
+    .lightbox-box { width: 100%; max-width: 880px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 64px -20px rgba(0,0,0,0.65); }
+    .lightbox-top { background: var(--castle-dark); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .close-circle { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14); color: #fff; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
+    .lightbox-img-wrap { position: relative; background: #140e30; display: flex; align-items: center; justify-content: center; max-height: 66vh; min-height: 220px; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 66vh; object-fit: contain; display: block; }
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(46, 16, 101, 0.76); color: #fff;
+      font-size: 1.2rem; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.2s ease;
+    }
+    .lb-arrow:hover { background: var(--pink-500); border-color: #fff; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lightbox-foot { padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    #backToTop {
+      position: fixed; right: 18px; bottom: 20px; z-index: 950;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, var(--pink-500), var(--purple-500)); color: #fff;
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(225, 29, 138, 0.38);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+    }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    footer { border-top: 1px solid rgba(225, 29, 138, 0.22); padding: 24px 0 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    footer strong { color: var(--pink-500); }
+
+    /* OPSI 1 Barbie Curtain */
+    #pageTransition {
+      position: fixed; inset: 0; z-index: 2000; background: var(--castle-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      transition: transform 0.65s cubic-bezier(.77,0,.18,1);
+    }
+    #pageTransition.hide { transform: translateY(-100%); pointer-events: none; }
+    .pt-bar-track { width: 150px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 4px; }
+    .pt-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fde68a, #38bdf8); background-size: 200% 100%; animation: ptShimmer 1.3s linear infinite; }
+    @keyframes ptShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    @media (max-width: 960px) {
+      .hero-shell, .pipe-shell, .doc-spotlight-card, .cert-showcase { grid-template-columns: 1fr; }
+      .pipe-rail { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .pillar-tab:hover, .pillar-tab.active { transform: translateY(-2px); }
+      .doc-thumb-grid { grid-template-columns: repeat(3, 1fr); }
+      .doc-stage-frame { height: 300px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .nav-wrap { padding: 0 10px; top: 8px; }
+      .detail-nav { padding: 8px 10px 8px 13px; gap: 6px; }
+      .breadcrumb { font-size: 0.75rem; }
+      .btn-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .sound-toggle-btn { padding: 6px 8px; font-size: 0.72rem; }
+      main { padding: 84px 0 48px; gap: 38px; }
+      .hero-title { font-size: 1.95rem; }
+      .hero-impact, .pipeline-stage, .doc-spotlight-card, .cert-showcase { padding: 18px; border-radius: 22px; }
+      .pipe-rail { grid-template-columns: 1fr; }
+      .doc-stage-frame { height: 240px; border-radius: 16px; }
+      .doc-thumb-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .doc-thumb-img { height: 92px; }
+      .lb-arrow { width: 34px; height: 34px; font-size: 1rem; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- OPSI 1 BARBIE CURTAIN -->
+  <div id="pageTransition">
+    <span style="color:#fff;">Nisa<span style="color:#f472b6;">✦</span></span>
+    <span id="ptLabel" style="font-size:0.74rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#fde68a;">BeriSI — HIMSI</span>
+    <div class="pt-bar-track"><div class="pt-bar-fill"></div></div>
+  </div>
+
+  <!-- EXACT DASHBOARD BACKGROUND -->
+  <canvas id="diamond-canvas"></canvas>
+  <svg class="castle-backdrop" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="castleBody" x1="280" y1="20" x2="280" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.94"/>
+        <stop offset="45%" stop-color="#fbcfe8" stop-opacity="0.88"/>
+        <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.64"/>
+        <stop offset="100%" stop-color="#fdf2f8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="castleRoof" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e11d8a" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.72"/>
+      </linearGradient>
+      <radialGradient id="castleAura" cx="50%" cy="42%" r="50%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+        <stop offset="52%" stop-color="#f472b6" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="315" cy="195" r="195" fill="url(#castleAura)"/>
+    <ellipse cx="185" cy="378" rx="95" ry="26" fill="#ffffff" fill-opacity="0.72"/>
+    <ellipse cx="320" cy="388" rx="135" ry="30" fill="#ffffff" fill-opacity="0.82"/>
+    <ellipse cx="445" cy="375" rx="85" ry="24" fill="#ffffff" fill-opacity="0.72"/>
+    <polygon points="155,148 142,202 168,202" fill="url(#castleRoof)"/>
+    <rect x="145" y="202" width="20" height="170" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <polygon points="222,94 202,166 242,166" fill="url(#castleRoof)"/>
+    <rect x="206" y="166" width="32" height="210" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <path d="M217 205 C217 195, 227 195, 227 205 L227 224 L217 224 Z" fill="#ffffff" fill-opacity="0.85"/>
+    <line x1="312" y1="18" x2="312" y2="42" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="312,34 282,132 342,132" fill="url(#castleRoof)"/>
+    <rect x="286" y="132" width="52" height="250" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.88"/>
+    <path d="M303 176 C303 162, 321 162, 321 176 L321 206 L303 206 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M298 242 C298 224, 326 224, 326 242 L326 286 L298 286 Z" fill="#f472b6" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.75"/>
+    <path d="M296 318 C296 298, 328 298, 328 318 L328 372 L296 372 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#ffffff" stroke-opacity="0.7"/>
+    <rect x="238" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <rect x="338" y="226" width="48" height="150" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.65"/>
+    <polygon points="402,98 382,168 422,168" fill="url(#castleRoof)"/>
+    <rect x="386" y="168" width="32" height="208" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.8"/>
+    <polygon points="468,154 454,206 482,206" fill="url(#castleRoof)"/>
+    <rect x="457" y="206" width="22" height="166" fill="url(#castleBody)" stroke="#ffffff" stroke-opacity="0.7"/>
+    <text x="305" y="24" fill="#fbbf24" font-size="16" class="spire-star">✦</text>
+    <text x="216" y="88" fill="#e11d8a" font-size="14" class="spire-star" style="animation-delay:-0.9s;">✦</text>
+    <text x="396" y="92" fill="#38bdf8" font-size="15" class="spire-star" style="animation-delay:-1.6s;">✦</text>
+    <text x="148" y="140" fill="#a855f7" font-size="12" class="spire-star" style="animation-delay:-0.4s;">✦</text>
+    <text x="462" y="146" fill="#fbbf24" font-size="13" class="spire-star" style="animation-delay:-2.1s;">✦</text>
+  </svg>
+
+  <!-- FIXED FLOATING TOP NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="detail-nav">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="divider">/</span>
+        <a href="detail-organization.html" class="hide-sm">Organization</a>
+        <span class="divider hide-sm">/</span>
+        <span class="current">BeriSI</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle-btn is-on" id="soundToggleBtn" aria-label="Toggle Castle Music">🔊 ON</button>
+        <a href="#certificate" class="btn-pill btn-pill-soft hide-sm">🏆 Cert</a>
+        <a href="detail-organization.html" class="btn-pill btn-pill-outline">&larr; Back</a>
+        <a href="index.html#contact" class="btn-pill btn-pill-castle">Contact<span class="hide-sm"> Me</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <main>
+      <!-- 1. OPEN-AIR EDITORIAL HERO + ANIMATED TRACTION DECK -->
+      <section class="reveal-up">
+        <div class="hero-shell">
+          <div>
+            <div class="hero-badges">
+              <span class="badge-completed">&#10003; COMPLETED TENURE</span>
+              <span class="badge-date">Aug 2025 &ndash; Apr 2026</span>
+            </div>
+            <p class="eyebrow">Content Strategy &amp; Digital Production</p>
+            <h1 class="hero-title">Project Officer — <span>BeriSI</span></h1>
+            <div class="hero-role-sub">
+              <span>✦</span> Staff of Student Welfare Division (ADKESMA) &bull; HIMSI UIN Jakarta
+            </div>
+            <p class="hero-desc">
+              Serving as <strong>Staff of the Student Welfare Division</strong> and entrusted as <strong>Project Officer for Berita Sistem Informasi (BeriSI)</strong>, I led end-to-end content strategy, creative conceptualization, and team workflows — publishing <strong>14 engaging videos</strong> that reached <strong>88,000+ views</strong> and <strong>5,000+ likes</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#gallery" class="btn-primary-castle">View Documentation &darr;</a>
+              <a href="#pipeline" class="btn-deck-chip">Production Pipeline</a>
+              <a href="#certificate" class="btn-deck-chip">🏆 Certificate</a>
+            </div>
+          </div>
+
+          <aside class="hero-impact">
+            <div class="impact-head">
+              <div>
+                <small>Digital Traction Snapshot</small>
+                <h2>Campaign Impact</h2>
+              </div>
+              <span class="impact-chip">✦ BeriSI Media</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val" data-count="14" data-suffix="">14</div>
+                <p class="kpi-label">Published Videos</p>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val gold" data-count="88" data-suffix="K+">88K+</div>
+                <p class="kpi-label">Total Organic Views</p>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val sky" data-count="5000" data-suffix="+">5,000+</div>
+                <p class="kpi-label">Total Likes</p>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" data-count="20" data-suffix="+">20+</div>
+                <p class="kpi-label">Team Members Coordinated</p>
+              </div>
+            </div>
+
+            <div class="scope-wrap">
+              <div class="scope-top">
+                <span>Production Mix</span>
+                <strong>End-to-End Ownership</strong>
+              </div>
+              <div class="scope-bar">
+                <div style="width: 36%; background: #e11d8a;"></div>
+                <div style="width: 34%; background: #a855f7;"></div>
+                <div style="width: 30%; background: #38bdf8;"></div>
+              </div>
+              <div class="scope-legend">
+                <span><i class="dot" style="background:#e11d8a"></i> Concept &amp; Script</span>
+                <span><i class="dot" style="background:#a855f7"></i> Video Production</span>
+                <span><i class="dot" style="background:#38bdf8"></i> Publishing</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="traction-ribbon" aria-hidden="true">
+          <div class="traction-track">
+            <span class="traction-item"><span class="traction-star">✦</span> 14 Published Videos</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 88,000+ Organic Views</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 5,000+ Likes</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 20+ Team Coordinated</span>
+            <span class="traction-item"><span class="traction-star">✦</span> Best Escalions Appreciation</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 14 Published Videos</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 88,000+ Organic Views</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 5,000+ Likes</span>
+            <span class="traction-item"><span class="traction-star">✦</span> 20+ Team Coordinated</span>
+            <span class="traction-item"><span class="traction-star">✦</span> Best Escalions Appreciation</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE 3-STAGE EDITORIAL & PRODUCTION PIPELINE -->
+      <section id="pipeline" class="reveal-up">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Project Officer Framework</p>
+            <h2 class="section-title">How We Built <span>88K+ Organic Views</span></h2>
+            <p class="section-sub">Pilih tahap di samping untuk melihat strategi konten, alur produksi tim, dan hasil publikasi.</p>
+          </div>
+        </div>
+
+        <div class="pipe-shell">
+          <div class="pipe-rail">
+            <button type="button" class="pillar-tab active" onclick="selectStage(0)">
+              <span class="pillar-num">01</span>
+              <span class="pillar-meta">
+                <small>Stage 01</small>
+                <strong>Concept &amp; Content Strategy</strong>
+              </span>
+            </button>
+            <button type="button" class="pillar-tab" onclick="selectStage(1)">
+              <span class="pillar-num">02</span>
+              <span class="pillar-meta">
+                <small>Stage 02</small>
+                <strong>Workflow &amp; Team Production</strong>
+              </span>
+            </button>
+            <button type="button" class="pillar-tab" onclick="selectStage(2)">
+              <span class="pillar-num">03</span>
+              <span class="pillar-meta">
+                <small>Stage 03</small>
+                <strong>Publication &amp; Viral Traction</strong>
+              </span>
+            </button>
+          </div>
+
+          <div id="pipelineStage" class="pipeline-stage anim-in"></div>
+        </div>
+      </section>
+
+      <!-- 3. DYNAMIC INTERACTIVE 5-PHOTO DOCUMENTATION SPOTLIGHT -->
+      <section id="gallery" class="reveal-up">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Visual Evidence &bull; 5 Documentation Moments</p>
+            <h2 class="section-title">BeriSI <span>Documentation Showcase</span></h2>
+            <p class="section-sub">Pilih kartu di bawah untuk melihat momen, lalu klik foto utama untuk zoom layar penuh.</p>
+          </div>
+        </div>
+
+        <div class="doc-spotlight-card" id="docSpotlightCard">
+          <div class="doc-stage-frame" id="docStageFrame" role="button" tabindex="0" aria-label="Zoom active documentation photo">
+            <img id="docStageImg" src="foto dokum berisi.png" alt="BeriSI Documentation" />
+            <span class="zoom-badge">🔍 Zoom</span>
+          </div>
+
+          <div class="doc-stage-info" id="docStageInfo">
+            <div class="doc-kicker-row">
+              <span class="doc-kicker" id="docStageKicker">FEATURED • 14 PUBLISHED VIDEOS</span>
+              <span class="doc-counter" id="docStageCounter">01 / 05</span>
+            </div>
+            <h3 id="docStageTitle">BeriSI Video Campaign Highlights</h3>
+            <p id="docStageDesc">Digital traction showcase from 14 engaging videos generating 88,000+ views and 5,000+ likes.</p>
+            <div class="doc-stage-actions">
+              <button type="button" class="doc-nav-btn" id="btnDocPrev" aria-label="Previous documentation">&lsaquo;</button>
+              <button type="button" class="doc-nav-btn" id="btnDocNext" aria-label="Next documentation">&rsaquo;</button>
+              <button type="button" class="btn-primary-castle" id="btnDocZoom">🔍 Zoom Fullscreen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-thumb-grid" id="docThumbGrid"></div>
+      </section>
+
+      <!-- 4. OFFICIAL PROJECT OFFICER CERTIFICATE -->
+      <section id="certificate" class="reveal-up">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Official Recognition</p>
+            <h2 class="section-title">Project Officer <span>Certificate</span></h2>
+            <p class="section-sub">Klik sertifikat untuk melihat tampilan layar penuh.</p>
+          </div>
+        </div>
+
+        <div class="cert-showcase">
+          <div class="cert-frame" onclick="openLightbox(5)" role="button" tabindex="0" aria-label="Zoom Project Officer Certificate">
+            <img id="certImg" src="Sertif berisi.png" alt="Project Officer Certificate - BeriSI" />
+            <span class="zoom-badge">🔍 Zoom</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <span class="badge-completed" style="width:fit-content;">✦ OFFICIAL CERTIFICATE OF APPRECIATION</span>
+            <h3 style="font-size:1.35rem;font-weight:800;line-height:1.25;">Project Officer — Berita Sistem Informasi (BeriSI)</h3>
+            <p style="font-size:0.88rem;color:var(--slate);">
+              Official recognition for serving as <strong>Staff of Student Welfare Division (ADKESMA)</strong> and leading <strong>BeriSI</strong> as Project Officer from August 2025 to April 2026 — driving 14 published videos and 88,000+ organic views.
+            </p>
+            <ul class="sparkle-list">
+              <li><span class="sparkle-dot">✓</span><span><strong>Division:</strong> Staff of Student Welfare Division (HIMSI UIN Jakarta)</span></li>
+              <li><span class="sparkle-dot">✓</span><span><strong>Project Role:</strong> Project Officer — BeriSI</span></li>
+              <li><span class="sparkle-dot">✓</span><span><strong>Tenure:</strong> Aug 2025 – Apr 2026</span></li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <button type="button" class="btn-primary-castle" onclick="openLightbox(5)">🔍 Preview Certificate Fullscreen</button>
+              <a href="detail-organization.html" class="btn-deck-chip">&larr; Back to Organization</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Khairunnisa Najla. Designed with passion.</p>
+        <p><strong>BeriSI (Berita Sistem Informasi)</strong> &bull; Project Officer Portfolio</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <div>
+          <small id="lbTag" style="color:#fde68a;font-weight:700;letter-spacing:0.12em;">DOCUMENTATION</small>
+          <h4 id="lbTitle" style="font-size:1rem;font-weight:700;">Title</h4>
+        </div>
+        <button class="close-circle" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lb-arrow lb-prev" onclick="stepLightbox(-1)" aria-label="Previous image">&lsaquo;</button>
+        <img id="lbImg" src="" alt="Preview" />
+        <button type="button" class="lb-arrow lb-next" onclick="stepLightbox(1)" aria-label="Next image">&rsaquo;</button>
+      </div>
+      <div class="lightbox-foot">
+        <p id="lbDesc" style="font-size:0.84rem;color:var(--slate);flex:1;min-width:180px;"></p>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-pill btn-pill-outline" onclick="stepLightbox(-1)">&larr; Prev</button>
+          <span id="lbCounter" style="font-size:0.78rem;font-weight:700;color:var(--muted);">1 / 6</span>
+          <button class="btn-pill btn-pill-castle" onclick="stepLightbox(1)">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // 0. Opsi 1 Page Curtain Transition
+    (function initPageTransition() {
+      const pt = document.getElementById("pageTransition");
+      const ptLabel = document.getElementById("ptLabel");
+      if (!pt) return;
+      window.addEventListener("load", () => setTimeout(() => pt.classList.add("hide"), 520));
+      setTimeout(() => pt.classList.add("hide"), 900);
+      document.addEventListener("click", e => {
+        const link = e.target.closest('a[href*=".html"]');
+        if (!link || link.target === "_blank" || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        const href = link.getAttribute("href");
+        if (ptLabel) ptLabel.textContent = "Opening " + (link.textContent.trim().replace(/[←→]/g, "").trim() || "Page") + "...";
+        pt.style.transition = "none"; pt.style.transform = "translateY(100%)";
+        void pt.offsetWidth; pt.style.transition = "";
+        pt.classList.remove("hide"); pt.style.transform = "translateY(0%)";
+        setTimeout(() => { window.location.href = href; }, 440);
+      });
+    })();
+
+    // 1. Auto-Start Upbeat Royal Castle Waltz + Crystal Click Sound
+    (function initSound() {
+      const btn = document.getElementById("soundToggleBtn");
+      let ctx = null, isPlaying = false, userMuted = localStorage.getItem("nisa_barbie_sound") === "off", timer = null, step = 0;
+      const melody = [783.99,987.77,1174.66,1318.51,1174.66,987.77,1046.50,987.77,880.00,783.99,880.00,987.77,1174.66,1318.51,1567.98,1479.98,1318.51,1174.66,1046.50,1174.66,987.77,880.00,783.99,987.77];
+      const bass = [196,293.66,392,261.63,329.63,392,220,329.63,440,196,293.66,392,293.66,369.99,440,246.94,369.99,493.88,261.63,329.63,392,293.66,220,196];
+      function ensureCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(f, d, t, v) {
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(v, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + d + 0.03);
+      }
+      function clickSfx() {
+        const c = ensureCtx(); if (!c) return;
+        const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(1480, now); o.frequency.exponentialRampToValueAtTime(2200, now + 0.045);
+        g.gain.setValueAtTime(0.055, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + 0.07);
+      }
+      function syncBtn() { btn.classList.toggle("is-on", isPlaying); btn.textContent = isPlaying ? "🔊 ON" : "🔇 OFF"; }
+      function start() {
+        const c = ensureCtx(); if (!c || isPlaying) return;
+        isPlaying = true; userMuted = false; localStorage.setItem("nisa_barbie_sound", "on"); syncBtn();
+        (function loop() {
+          if (!isPlaying) return;
+          const i = step % melody.length;
+          tone(melody[i], 0.36, "triangle", 0.03);
+          if (i % 3 === 0) { tone(melody[i] * 2, 0.24, "sine", 0.011); tone(bass[i], 0.4, "sine", 0.028); }
+          else tone(bass[i], 0.22, "triangle", 0.015);
+          step++; timer = setTimeout(loop, 310);
+        })();
+      }
+      function stop() { isPlaying = false; userMuted = true; clearTimeout(timer); localStorage.setItem("nisa_barbie_sound", "off"); syncBtn(); }
+      btn.addEventListener("click", () => { clickSfx(); isPlaying ? stop() : start(); });
+      document.addEventListener("click", e => { if (e.target.closest("button, a, .doc-thumb, .doc-stage-frame, .cert-frame") && !e.target.closest("#soundToggleBtn")) clickSfx(); });
+      if (!userMuted) {
+        start();
+        const unlock = () => {
+          if (!userMuted && ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          else if (!userMuted && !isPlaying) start();
+        };
+        window.addEventListener("pointerdown", unlock, { once: true });
+        window.addEventListener("keydown", unlock, { once: true });
+      } else { syncBtn(); }
+    })();
+
+    // 2. Scroll Reveal + KPI Count-Up
+    (function initRevealAndCounts() {
+      const els = document.querySelectorAll(".reveal-up");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in-view");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => io.observe(el));
+
+      document.querySelectorAll("[data-count]").forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || "";
+        const dur = 1100;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * eased);
+          el.textContent = (target >= 1000 ? val.toLocaleString("en-US") : val) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    })();
+
+    // 3. Interactive 3-Stage Pipeline
+    const STAGES = [
+      {
+        badge: "STAGE 01 • PRIMARY CONCEPTUALIZER",
+        title: "Content Strategy & Creative Concepting",
+        desc: "Acted as the primary conceptualizer for Berita Sistem Informasi (BeriSI), translating Information Systems campus stories and student welfare topics into engaging short-form video concepts.",
+        bullets: [
+          "Mapped editorial themes, storytelling hooks, and audience-relevant campus news angles.",
+          "Aligned every content plan with HIMSI's Student Welfare Division (ADKESMA) communication goals.",
+          "Maintained consistent brand voice and creative freshness across all 14 published episodes."
+        ],
+        tags: ["Content Strategy", "Creative Concept", "Editorial Planning", "Storytelling"]
+      },
+      {
+        badge: "STAGE 02 • PROJECT OFFICER EXECUTION",
+        title: "End-to-End Workflows & 20+ Team Supervision",
+        desc: "Developed clear timelines, production workflows, and task distribution plans across 20+ team members — keeping pre-production, filming, editing, and QC running smoothly on schedule.",
+        bullets: [
+          "Structured production timelines and clear role ownership for writers, talent, videographers, and editors.",
+          "Managed operational needs and quality checkpoints before every scheduled release.",
+          "Fostered smooth cross-member collaboration from initial pitch to final export."
+        ],
+        tags: ["Project Management", "Workflow Design", "20+ Team Members", "Quality Control"]
+      },
+      {
+        badge: "STAGE 03 • DIGITAL GROWTH",
+        title: "14 Published Videos & 88,000+ Organic Views",
+        desc: "Supervised the full digital publication cycle, driving massive organic traction across Information Systems students and the wider campus audience.",
+        bullets: [
+          "Successfully released 14 high-engagement videos during the Aug 2025 – Apr 2026 tenure.",
+          "Accumulated over 88,000+ total views and 5,000+ likes organically across digital channels.",
+          "Elevated BeriSI into one of HIMSI UIN Jakarta's most recognizable digital media initiatives."
+        ],
+        tags: ["14 Videos", "88,000+ Views", "5,000+ Likes", "Digital Traction"]
+      }
+    ];
+
+    const stageEl = document.getElementById("pipelineStage");
+    stageEl.addEventListener("pointermove", e => {
+      const r = stageEl.getBoundingClientRect();
+      stageEl.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      stageEl.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+
+    function selectStage(idx) {
+      const s = STAGES[idx];
+      stageEl.classList.remove("anim-in"); void stageEl.offsetWidth; stageEl.classList.add("anim-in");
+      stageEl.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:12px;position:relative;z-index:2;">
+          <span class="badge-completed" style="width:fit-content;">${s.badge}</span>
+          <h3 style="font-size:clamp(1.25rem,2.2vw,1.5rem);font-weight:800;line-height:1.25;">${s.title}</h3>
+          <p style="font-size:0.88rem;color:var(--slate);line-height:1.7;">${s.desc}</p>
+          <ul class="sparkle-list">${s.bullets.map(b => `<li><span class="sparkle-dot">✦</span><span>${b}</span></li>`).join("")}</ul>
+        </div>
+        <div class="tag-row" style="padding-top:12px;border-top:1px solid rgba(225,29,138,0.16);">${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      `;
+      document.querySelectorAll(".pillar-tab").forEach((t, i) => t.classList.toggle("active", i === idx));
+    }
+    selectStage(0);
+
+    // 4. SINGLE-SOURCE GALLERY (EXACT FILENAMES FIXED: .png / .jpeg MATCHED 100% SO ALL 6 ZOOM!)
+    const GALLERY = [
+      {
+        tag: "FEATURED • 14 PUBLISHED VIDEOS",
+        shortTag: "Featured",
+        title: "BeriSI Video Campaign Highlights",
+        src: "foto dokum berisi.png",
+        desc: "Digital traction showcase from 14 engaging videos generating 88,000+ views and 5,000+ likes."
+      },
+      {
+        tag: "PLANNING",
+        shortTag: "Planning",
+        title: "Editorial & Concept Briefing",
+        src: "foto-berisi-2.png",
+        desc: "Brainstorming hooks, storylines, and monthly content calendars."
+      },
+      {
+        tag: "PRODUCTION",
+        shortTag: "Production",
+        title: "On-Set Video Production",
+        src: "foto-berisi-3.jpeg",
+        desc: "Directing talent delivery and visual framing during filming sessions."
+      },
+      {
+        tag: "COORDINATION",
+        shortTag: "Coordination",
+        title: "Team Workflow & Review",
+        src: "foto-berisi-4.png",
+        desc: "Supervising task distribution across 20+ BeriSI contributors."
+      },
+      {
+        tag: "✦ APPRECIATION • TOP PERFORMANCE",
+        shortTag: "Appreciation",
+        title: "HIMSI Appreciation High Views & Likes",
+        src: "foto-berisi-5.png",
+        desc: "Received special appreciation from HIMSI UIN Jakarta (Best Escalions shoutout) for leading BeriSI to achieve high organic views and likes across published digital campaigns.",
+        isAward: true
+      },
+      {
+        tag: "OFFICIAL CERTIFICATE",
+        shortTag: "Certificate",
+        title: "Project Officer Certificate — BeriSI",
+        src: "Sertif berisi.png",
+        desc: "Official recognition of tenure as Staff of Student Welfare Division & Project Officer BeriSI."
+      }
+    ];
+
+    function makeFallbackSvg(src, idx) {
+      const colors = [
+        ["#fce7f3", "#e11d8a"],
+        ["#fdf2f8", "#e11d8a"],
+        ["#e0f2fe", "#2e1065"],
+        ["#f3e8ff", "#7c3aed"],
+        ["#fce7f3", "#be185d"],
+        ["#eff8ff", "#7c3aed"]
+      ];
+      const [bg, fg] = colors[idx % colors.length];
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="Poppins,sans-serif" font-size="22" font-weight="800">BeriSI Slot #${idx + 1}</text><text x="50%" y="59%" dominant-baseline="middle" text-anchor="middle" fill="#6d5a8e" font-family="Poppins,sans-serif" font-size="13" font-weight="600">${src}</text></svg>`
+      );
+    }
+
+    // Track resolved srcs (if an image fails in preview iframe, lightbox still displays cleanly)
+    const resolvedSrcs = GALLERY.map(g => g.src);
+    const DOC_COUNT = 5;
+    let activeDoc = 0;
+
+    const thumbGrid = document.getElementById("docThumbGrid");
+    const stageImg = document.getElementById("docStageImg");
+    const stageFrame = document.getElementById("docStageFrame");
+    const stageKicker = document.getElementById("docStageKicker");
+    const stageCounter = document.getElementById("docStageCounter");
+    const stageTitle = document.getElementById("docStageTitle");
+    const stageDesc = document.getElementById("docStageDesc");
+
+    thumbGrid.innerHTML = GALLERY.slice(0, DOC_COUNT).map((g, i) => `
+      <button type="button" class="doc-thumb ${i === 0 ? "active" : ""}" data-doc="${i}">
+        <div class="doc-thumb-img">
+          <img src="${g.src}" alt="${g.title}" loading="lazy" />
+          <span class="doc-thumb-num">0${i + 1}</span>
+        </div>
+        <div class="doc-thumb-label">
+          <small>${g.shortTag}</small>
+          <strong>${g.title}</strong>
+        </div>
+      </button>
+    `).join("");
+
+    const thumbEls = Array.from(thumbGrid.querySelectorAll(".doc-thumb"));
+    thumbEls.forEach((btn, i) => {
+      const img = btn.querySelector("img");
+      img.addEventListener("error", () => {
+        const fb = makeFallbackSvg(GALLERY[i].src, i);
+        resolvedSrcs[i] = fb;
+        img.src = fb;
+        if (activeDoc === i) stageImg.src = fb;
+      }, { once: true });
+      btn.addEventListener("click", () => selectDoc(i));
+    });
+
+    // Fallback handler for Certificate image too
+    const certImgEl = document.getElementById("certImg");
+    certImgEl.addEventListener("error", () => {
+      const fb = makeFallbackSvg(GALLERY[5].src, 5);
+      resolvedSrcs[5] = fb;
+      certImgEl.src = fb;
+    }, { once: true });
+
+    stageImg.addEventListener("error", () => {
+      const fb = makeFallbackSvg(GALLERY[activeDoc].src, activeDoc);
+      resolvedSrcs[activeDoc] = fb;
+      stageImg.src = fb;
+    });
+
+    function selectDoc(idx) {
+      activeDoc = ((idx % DOC_COUNT) + DOC_COUNT) % DOC_COUNT;
+      const g = GALLERY[activeDoc];
+      stageImg.src = resolvedSrcs[activeDoc];
+      stageImg.alt = g.title;
+      stageKicker.textContent = g.tag;
+      stageKicker.classList.toggle("is-award", !!g.isAward);
+      stageCounter.textContent = `0${activeDoc + 1} / 0${DOC_COUNT}`;
+      stageTitle.textContent = g.title;
+      stageDesc.textContent = g.desc;
+      thumbEls.forEach((b, i) => b.classList.toggle("active", i === activeDoc));
+    }
+
+    document.getElementById("btnDocPrev").addEventListener("click", () => selectDoc(activeDoc - 1));
+    document.getElementById("btnDocNext").addEventListener("click", () => selectDoc(activeDoc + 1));
+    document.getElementById("btnDocZoom").addEventListener("click", () => openLightbox(activeDoc));
+    stageFrame.addEventListener("click", () => openLightbox(activeDoc));
+    stageFrame.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(activeDoc); }
+    });
+    selectDoc(0);
+
+    // Lightbox (All 6 items: 5 Docs + 1 Certificate)
+    let curLb = 0;
+    function openLightbox(i) {
+      curLb = ((i % GALLERY.length) + GALLERY.length) % GALLERY.length;
+      renderLb();
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    function stepLightbox(d) {
+      curLb = (curLb + d + GALLERY.length) % GALLERY.length;
+      renderLb();
+    }
+    function renderLb() {
+      const g = GALLERY[curLb];
+      const lbImg = document.getElementById("lbImg");
+      document.getElementById("lbTag").textContent = g.tag;
+      document.getElementById("lbTitle").textContent = g.title;
+      lbImg.onerror = () => { lbImg.onerror = null; lbImg.src = makeFallbackSvg(g.src, curLb); };
+      lbImg.src = resolvedSrcs[curLb];
+      document.getElementById("lbDesc").textContent = g.desc;
+      document.getElementById("lbCounter").textContent = `${curLb + 1} / ${GALLERY.length}`;
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+      }
+    });
+
+    // 5. Scroll Progress + Back to Top
+    const topBtn = document.getElementById("backToTop");
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
+      topBtn.classList.toggle("visible", h.scrollTop > 260);
+    }, { passive: true });
+
+    // 6. EXACT Dashboard Twinkling Diamond Canvas
+    (function initDiamondCanvas() {
+      const canvas = document.getElementById("diamond-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [];
+      const mouse = { x: null, y: null, radius: 155 };
+      const COLORS = ["#e11d8a", "#9333ea", "#38bdf8", "#f59e0b"];
+      function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      function create() { const count = Math.min(58, Math.max(26, Math.floor((w*h)/23000))); stars = Array.from({length: count}, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, r: Math.random()*2.6+1.8, phase: Math.random()*Math.PI*2, sparkle: Math.random()>0.55, color: COLORS[Math.floor(Math.random()*COLORS.length)] })); }
+      function drawFourPointStar(x, y, size, color, alpha) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.beginPath(); for(let i=0;i<4;i++){ ctx.rotate(Math.PI/2); ctx.moveTo(0,-size*1.9); ctx.quadraticCurveTo(size*0.28,-size*0.28,size*1.9,0); } ctx.fill(); ctx.restore(); }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<stars.length;i++) {
+          const p = stars[i]; p.x += p.vx; p.y += p.vy; p.phase += 0.035;
+          if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+          const tw = 0.28 + 0.38*(0.5+0.5*Math.sin(p.phase));
+          if(p.sparkle) drawFourPointStar(p.x, p.y, p.r, p.color, tw);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.globalAlpha = tw; ctx.fill(); }
+          for (let j=i+1;j<stars.length;j++) {
+            const q = stars[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+            if(d<135){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="#c084fc"; ctx.globalAlpha=(1-d/135)*0.22; ctx.lineWidth=1; ctx.stroke(); }
+          }
+          if(mouse.x!==null&&mouse.y!==null){ const d=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(d<mouse.radius){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.strokeStyle="#e11d8a"; ctx.globalAlpha=(1-d/mouse.radius)*0.55; ctx.lineWidth=1.2; ctx.stroke(); } }
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
+      addEventListener("resize", () => { resize(); create(); });
+      resize(); create(); draw();
+    })();
+  </script>
+</body>
+</html>
